@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:id="@+id/layout"
+    android:background="@drawable/background_main"
+    tools:context=".NavigationPackage.WithdrawPointsFragment">
+
+    <RelativeLayout
+        android:id="@+id/parentRelativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="@drawable/edt_back"
+        android:visibility="gone">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/successwWithdraBat"
+            android:layout_width="match_parent"
+            android:layout_margin="@dimen/five"
+            android:layout_height="270sp"
+            android:layout_centerVertical="true"
+           >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical">
+                <ImageView
+                    android:id="@+id/successIconWithdraw"
+                    android:layout_width="wrap_content"
+                    android:layout_height="100dp"
+                    android:scaleType="fitCenter"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/double_pana"/>
+                <TextView
+                    android:id="@+id/successWithdrawLable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Success"
+                    android:textColor="@color/green_color"
+                    android:layout_below="@+id/successIconWithdraw"
+                    android:gravity="center"
+                    android:textSize="20sp"
+                    android:layout_marginTop="10dp" />
+                <TextView
+                    android:id="@+id/succesWithdrawDiscription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Request Successfully Send"
+                    android:layout_below="@id/successWithdrawLable"
+                    android:gravity="center"
+                    android:textSize="15sp"
+                    android:textColor="@color/green_color" />
+                <Button
+                    android:id="@+id/succesBtnWithdraw"
+                    android:layout_width="150dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/succesWithdrawDiscription"
+                    android:text="Done"
+                    android:textAllCaps="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:textColor="@color/white"
+                    android:background="@drawable/button" />
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/withdrawTxttime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/background_selection_green"
+        android:padding="13dp"
+        android:text="Withdraw time:11:30 AM to 3:30:PM"
+        android:textColor="@color/white"
+        android:textSize="15dp" />
+
+    <RelativeLayout
+        android:layout_below="@+id/withdrawTxttime"
+        android:padding="@dimen/margin_fifteen"
+        android:id="@+id/childRelativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/withdrawTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/five"
+            android:text="Withdraw point from your Wallet."
+            android:textColor="@color/black"
+            android:textSize="@dimen/fields_txt" />
+        <EditText
+            android:id="@+id/edt_withdrawPoints"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:background="@drawable/menu_back"
+            android:hint="Withdraw Points"
+            android:inputType="number"
+            android:maxLength="6"
+            android:maxLines="1"
+            android:padding="15dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/betting_hint"
+            android:layout_below="@+id/withdrawTxt"/>
+
+
+
+
+        <TextView
+            android:layout_below="@+id/edt_withdrawPoints"
+            android:id="@+id/txt_minamount"
+            android:textColor="@color/black"
+            android:textSize="15dp"
+            android:text=""
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/withdrawBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txt_minamount"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/button"
+            android:gravity="center"
+            android:maxLines="1"
+            android:padding="15dp"
+            android:text="Send Request"
+            android:textColor="@color/btn_text"
+            android:visibility="visible" />
+
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/game_list_linear_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/five"
+    app:cardElevation="2dp">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/market_back">
+
+
+                <TextView
+
+                    android:id="@+id/market_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="@dimen/padding_twenty"
+                    android:fontFamily="@font/robotomedium"
+                    android:maxLines="2"
+                    android:text="Game Name"
+                    android:textColor="@color/text_color"
+                    android:textSize="@dimen/chat"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/market_winning_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/market_name"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:fontFamily="@font/robotomedium"
+                    android:text="X-XX-XXX"
+                    android:textColor="@color/text_color"
+                    android:textSize="@dimen/edit_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:visibility="gone"
+                    android:id="@+id/timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginRight="@dimen/activity_margin"
+                    android:text=""
+                    android:textColor="@color/text_color"
+                    android:textSize="@dimen/time"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/layoutBetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/five"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/market_open_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/robotobold"
+                        android:gravity="center"
+                        android:text="OPEN BID"
+                        android:textColor="@color/text_color2"
+                        android:textSize="12dp" />
+
+
+                    <TextView
+
+                        android:id="@+id/market_close_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginLeft="@dimen/margin_fifteen"
+                        android:fontFamily="@font/robotobold"
+                        android:gravity="center"
+                        android:text="CLOSE BID"
+                        android:textColor="@color/text_color2"
+                        android:textSize="12dp" />
+
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/market_betting_status_title"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_below="@+id/layoutBetting"
+                    android:layout_marginStart="@dimen/activity_margin"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    android:background="@drawable/market_close"
+                    android:fontFamily="@font/robotomedium"
+                    android:gravity="center"
+                    android:text="Market \n close"
+                    android:textColor="@color/text_color"
+                    android:textSize="@dimen/betting_time" />
+
+
+                <RelativeLayout
+                    android:id="@+id/img_graph"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/market_winning_number"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:background="@color/chartt">
+
+                    <ImageView
+
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginStart="@dimen/five"
+                        android:layout_marginTop="@dimen/five"
+                        android:layout_marginEnd="@dimen/five"
+                        android:layout_marginBottom="@dimen/five"
+                        android:src="@drawable/paper"
+                        android:visibility="visible"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="click here to open chart"
+                        android:textColor="@color/text_color"
+                        android:textSize="@dimen/edit_text" />
+
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/layoutIngg"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/img_play"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/playstarline" />
+                    <ImageView
+                        android:visibility="gone"
+                        android:id="@+id/starLinestop"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/playstarline"
+                        />
+
+                </RelativeLayout>
+
+
+
+
+            </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

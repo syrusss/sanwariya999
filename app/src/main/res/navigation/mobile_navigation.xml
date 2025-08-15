@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" />
+
+
+    <fragment
+        android:id="@+id/nav_manageBank"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.ManageBankDetailsFragment"
+        android:label="GameRate"
+        tools:layout="@layout/fragment_manage_bank_details" />
+
+
+    <fragment
+        android:id="@+id/nav_managePayment"
+        android:name="com.kolkataffplayResultAp.Fragments.ManageAllPaymentFragment"
+        android:label="How To Play"
+        tools:layout="@layout/fragment_manage_all_payment" />
+
+    <fragment
+        android:id="@+id/nav_addFunds"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.AddFundsFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_add_funds" />
+
+    <fragment
+        android:id="@+id/nav_transferFunds"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.TransferMoneyFragment"
+        android:label="Transfer Points"
+        tools:layout="@layout/fragment_transfer_money" />
+
+    <fragment
+        android:id="@+id/nav_wallet_history"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.TransectionHistory"
+        android:label="Wallet History"
+        tools:layout="@layout/fragment_transection_history" />
+
+
+    <fragment
+        android:id="@+id/nav_withdrawFunds"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.WithdrawPointsFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_withdraw_points" />
+
+    <fragment
+        android:id="@+id/nav_winning_history"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.WinningHistoryFrgment"
+        android:label="History"
+        tools:layout="@layout/activity_login" />
+
+    <fragment
+        android:id="@+id/nav_bidHistory"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.BidHistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_bid_history" />
+
+    <fragment
+        android:id="@+id/nav_gameRate"
+        android:name="com.kolkataffplayResultAp.Fragments.GameRateFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_game_rate" />
+
+    <fragment
+        android:id="@+id/nav_howToPlay"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.HowToPlayFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_how_to_play" />
+    <fragment
+        android:id="@+id/nav_contactUs"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.ContactUsFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_contact_us" />
+
+    <fragment
+        android:id="@+id/nav_changePassword"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.ChangePasswordFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_change_password" />
+    <fragment
+        android:id="@+id/nav_logout"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.LogoutFragment"
+        android:label="History"
+        tools:layout="@layout/activity_login" />
+
+    <fragment
+        android:id="@+id/nav_RateApp"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.AppRateFragment"
+        android:label="AppRating"
+        tools:layout="@layout/fragment_app_rate" />
+
+    <fragment
+        android:id="@+id/nav_Refer"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.InviteEarnFragment"
+        android:label="Refer Earn"
+        tools:layout="@layout/fragment_invite_earn" />
+
+    <fragment
+        android:id="@+id/nav_share"
+        android:name="com.kolkataffplayResultAp.NavigationPackage.ShareAppFragment"
+        android:label="ShareApp"
+        tools:layout="@layout/fragment_share_app" />
+
+
+
+</navigation>

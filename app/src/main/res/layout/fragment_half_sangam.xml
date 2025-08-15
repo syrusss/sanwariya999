@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    tools:context=".BettingFramgnet.HalfSangamFragment">
+
+    <include layout="@layout/toolbar_layout" />
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/successHalfSangamBat"
+        android:layout_width="match_parent"
+        android:layout_height="270sp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:visibility="gone"
+        app:cardCornerRadius="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/successIconWithdraw"
+                android:layout_width="wrap_content"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/double_pana" />
+
+            <TextView
+                android:id="@+id/successWithdrawLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/successIconWithdraw"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Success"
+                android:textColor="@color/green_color"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/succesWithdrawDiscription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/successWithdrawLable"
+                android:gravity="center"
+                android:text="Your Bat Successfully Done"
+                android:textColor="@color/black"
+                android:textSize="15sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/succesBtnHalfSangam"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/succesWithdrawDiscription"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:text="Done"
+                android:textAllCaps="true"
+                android:textColor="@color/green_color"
+                android:background="@drawable/success_btn" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/toolbar"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/parentHalfSangam"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:text="Date"
+                android:textColor="@color/txt_color_other"
+                android:textSize="@dimen/fields_txt" />
+            <TextView
+                android:id="@+id/todayDateHalfSangam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/five"
+                android:background="@drawable/edt_back"
+                android:padding="@dimen/margin_fifteen"
+                android:text="29-Dec-2021"
+                android:textColor="@color/betting_txt"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:layout_marginTop="@dimen/margin_fifteen"
+                android:text="Choose Session"
+                android:textColor="@color/txt_color_other"
+                android:textSize="@dimen/fields_txt" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/five"
+             >
+
+                <RadioGroup
+                    android:weightSum="2"
+                    android:id="@+id/radioGroupHalfSangam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:layout_weight="1"
+                        android:background="@drawable/edt_back"
+                        android:id="@+id/radioBtnOpnHalfSangam"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/margin_fifteen"
+                        android:checked="true"
+                        android:drawableTint="@color/betting_txt"
+                        android:text="Open"
+                        android:textColor="@color/betting_txt" />
+
+                    <RadioButton
+                        android:layout_weight="1"
+                        android:background="@drawable/edt_back"
+                        android:id="@+id/radioBtnCloseHalfSangam"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableTint="@color/betting_txt"
+                        android:text="Close"
+                        android:textColor="@color/betting_txt" />
+                </RadioGroup>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:visibility="visible"
+                android:id="@+id/halfSangamOpenLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:id="@+id/txt1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Select Open Number"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+                <TextView
+                    android:layout_below="@+id/txt1"
+                    android:id="@+id/HalfSangamOpenDigite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Select Open Digit"
+                    android:padding="@dimen/margin_fifteen"
+                    android:textColorHint="@color/betting_hint"
+                    android:textColor="@color/betting_txt" />
+                <TextView
+                    android:id="@+id/txt2"
+                    android:layout_below="@+id/HalfSangamOpenDigite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Select Close Pana"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <TextView
+
+                    android:id="@+id/HalfSangmaClosePana"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/txt2"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:padding="@dimen/margin_fifteen"
+                    android:textColorHint="@color/betting_hint"
+                    android:hint="Select Close Pana"
+                    android:textColor="@color/betting_txt" />
+                <TextView
+                    android:id="@+id/txt3"
+                    android:layout_below="@+id/HalfSangmaClosePana"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Enter Point"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <EditText
+                    android:id="@+id/halfSangamOpenPoints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/txt3"
+               android:textColorHint="@color/betting_hint"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Enter The Points"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:maxLength="5"
+                    android:textSize="@dimen/game_title"
+                    android:padding="15dp"
+                    android:textColor="@color/betting_txt"
+                     />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/halfSangamOpenBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/halfSangamOpenPoints"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/button"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:padding="15dp"
+                    android:text="Open Batting"
+                    android:textColor="@color/white" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/halfSangamCloseLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/txt4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Select Close Number"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <TextView
+                    android:layout_below="@+id/txt4"
+                    android:id="@+id/HalfSangamCloseDigite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Select Close Digit"
+                    android:padding="@dimen/margin_fifteen"
+                    android:textColorHint="@color/betting_hint"
+                    android:textColor="@color/betting_txt" />
+                <TextView
+                    android:id="@+id/txt5"
+                    android:layout_below="@+id/HalfSangamCloseDigite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Select Open Pana"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <TextView
+                    android:id="@+id/HalfSangmaOpenPana"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/txt5"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Select Open Pana"
+                    android:padding="@dimen/margin_fifteen"
+                    android:textColorHint="@color/betting_hint"
+                    android:textColor="@color/betting_txt" />
+                <TextView
+                    android:id="@+id/txt6"
+                    android:layout_below="@+id/HalfSangmaOpenPana"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Enter Point"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <EditText
+                    android:id="@+id/halfSangamClosePoints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/txt6"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Enter The Points"
+                    android:textColorHint="@color/betting_hint"
+                    android:inputType="number"
+                    android:maxLines="6"
+                    android:textSize="@dimen/game_title"
+                    android:padding="15dp"
+                    android:textColor="@color/betting_txt"
+                    />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/halfCloseSangamBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/halfSangamClosePoints"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/button"
+                    android:backgroundTint="#002844"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:padding="15dp"
+                    android:text="Close Betting"
+                    android:textColor="@color/white" />
+
+            </RelativeLayout>
+        </LinearLayout>
+
+
+
+    </ScrollView>
+
+
+</RelativeLayout>

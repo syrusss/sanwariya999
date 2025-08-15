@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_centerVertical="true"
+    android:background="@color/background"
+    tools:context=".Activity.MainActivity">
+    <LinearLayout
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:background="@drawable/circle_back_login">
+
+        <ImageView
+           android:layout_marginLeft="06dp"
+            android:id="@+id/img_logo"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:src="@drawable/satta_logo" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/circle_back_login_bottom">
+
+
+    </LinearLayout>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:id="@+id/animation_view"
+            android:layout_centerInParent="true"
+            app:lottie_rawRes="@raw/loading"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"/>
+        <ImageView
+            android:id="@+id/splash_img"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_centerInParent="true"
+            android:src="@drawable/satta_logo"
+            android:visibility="gone" />
+
+        <TextView
+
+            android:id="@+id/desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/splash_img"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/hind_regular"
+            android:text="Kolkata Fatafat"
+            android:textColor="@color/text_color2"
+            android:textSize="30dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_marginBottom="50dp"
+            android:layout_alignParentBottom="true"
+            android:id="@+id/txtTrusted"
+            android:visibility="gone"
+            android:fontFamily="@font/hind_regular"
+            android:textColor="@color/text_color"
+            android:textSize="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trusted Matka Play App"
+            android:layout_centerHorizontal="true"/>
+
+    </RelativeLayout>
+</RelativeLayout>

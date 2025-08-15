@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    tools:context=".Activity.BettingRouletteActivity">
+
+    <include layout="@layout/toolbar_layout" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/successRouletteBat"
+        android:layout_width="match_parent"
+        android:layout_height="270sp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:visibility="gone"
+        app:cardCornerRadius="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/successIconWithdraw"
+                android:layout_width="wrap_content"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/spinne" />
+
+            <TextView
+                android:id="@+id/successWithdrawLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/successIconWithdraw"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Success"
+                android:textColor="@color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/succesWithdrawDiscription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/successWithdrawLable"
+                android:gravity="center"
+                android:text="Your Bet Successfully Done"
+                android:textColor="@color/background"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/succesBtnRoulette"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/succesWithdrawDiscription"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/backgrountcongratulation"
+                android:text="Done"
+                android:textAllCaps="true"
+                android:textColor="@color/text_color" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/toolbar"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/parentRouletteLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="10dp"
+                app:tint="@color/white"
+                android:src="@drawable/ic_alarms"
+                />
+
+            <TextView
+                android:id="@+id/timerRoulette"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:textSize="20sp"
+           />
+
+            <TextView
+                android:id="@+id/roulletNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/menu_back"
+                android:hint="Enter Bet Number"
+                android:padding="20dp"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/hint_color"/>
+
+
+            <EditText
+                android:id="@+id/roulettePointEdt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/phone_num_login"
+                android:layout_margin="10dp"
+                android:background="@drawable/menu_back"
+                android:hint="Enter Points"
+                android:inputType="number"
+                android:maxLines="1"
+                android:maxLength="6"
+                android:padding="15dp"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/hint_color"  />
+
+            <TextView
+                android:id="@+id/rouletteBatBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/password_login"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/button"
+                android:gravity="center"
+                android:padding="15dp"
+                android:text="Submit"
+                android:textColor="@color/btn_text" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+</RelativeLayout>

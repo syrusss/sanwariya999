@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".TabFragments.CategoriesGameFragment">
+    <include layout="@layout/toolbar_layout"/>
+
+<!--    <ScrollView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:fillViewport="true">-->
+
+        <RelativeLayout
+            android:layout_below="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="@dimen/padding_twenty">
+
+            <ImageView
+                android:id="@+id/imgstarLineSingelDigite"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginStart="@dimen/padding_twenty"
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_marginEnd="@dimen/padding_twenty"
+                android:layout_marginBottom="@dimen/padding_twenty"
+                android:src="@drawable/sd" />
+
+            <ImageView
+                android:id="@+id/imgstarLineSinglePana"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginStart="@dimen/padding_twenty"
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_marginEnd="@dimen/padding_twenty"
+                android:layout_marginBottom="@dimen/padding_twenty"
+                android:src="@drawable/spp" />
+
+            <ImageView
+                android:id="@+id/imgstarLineDoublePana"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_below="@+id/imgstarLineSingelDigite"
+                android:src="@drawable/dpp"
+                android:layout_margin="@dimen/padding_twenty" />
+
+            <ImageView
+                android:id="@+id/imgstarLineTriplePana"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/tpp"
+                android:layout_below="@+id/imgstarLineSinglePana"
+                android:layout_alignParentRight="true"
+                android:layout_margin="@dimen/padding_twenty" />
+
+        </RelativeLayout>
+
+<!--    </ScrollView>-->
+</RelativeLayout>

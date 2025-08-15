@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "916846064891",
+    "project_id": "kolkata-ff-dk",
+    "storage_bucket": "kolkata-ff-dk.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:916846064891:android:5e43dbd71d7f976e922c5e",
+        "android_client_info": {
+          "package_name": "com.kolkataffplayResultAp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "916846064891-0p7k0iqc7t6p7o5hbbdgvqes1g1plnd5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kolkataffplayResultAp",
+            "certificate_hash": "659c4d7d1cfa5292ac41a9ba59d5b753ef55d26d"
+          }
+        },
+        {
+          "client_id": "916846064891-8vaecckr0kpnnsaj5jo5d4fcbfsav0ol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYdeNRmnkeGddMofA8Suib8cK7e5IX7jg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "916846064891-8vaecckr0kpnnsaj5jo5d4fcbfsav0ol.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

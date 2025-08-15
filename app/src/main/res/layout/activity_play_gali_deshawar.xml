@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:id="@+id/swipeRefreshLayout"
+    android:background="#E4E0E0"
+
+    tools:context=".Activity.PlayGaliDeshawarActivity">
+
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <include layout="@layout/toolbar_layout"/>
+
+
+
+
+
+
+
+
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <TextView
+                android:id="@+id/historyGaliDeshawar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gali Deshawar Bid History"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:padding="@dimen/activity_margin"
+                android:textColor="@color/list_back"
+                android:background="@drawable/routted_xml"
+                android:layout_margin="@dimen/five" />
+
+<!--
+            <TextView
+                android:id="@+id/starlinemarket"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Star Line Chart"
+                android:gravity="center"
+                android:padding="@dimen/activity_margin"
+                android:textSize="12sp"
+                android:textColor="@color/list_back"
+                android:layout_margin="@dimen/five"
+                android:background="@drawable/routted_xml"
+                />
+-->
+
+            <TextView
+                android:id="@+id/galiDeshawarWinningHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gali Deshawar Winning History"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:padding="@dimen/activity_margin"
+                android:textColor="@color/list_back"
+                android:background="@drawable/routted_xml"
+                android:layout_margin="@dimen/five" />
+
+        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/relativeLayoutstar"
+        android:layout_below="@+id/toolbar">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+
+                android:id="@+id/txt_delhirate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fields_background"
+                android:text="GALI DESHAWAR MARKET"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:padding="@dimen/activity_margin"
+                android:gravity="center"
+                android:layout_margin="@dimen/activity_margin"/>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycleViewGaliDwshawar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

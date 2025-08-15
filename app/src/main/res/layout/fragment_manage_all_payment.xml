@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/activity_margin"
+    android:id="@+id/layout"
+    android:background="@drawable/background_main"
+    tools:context=".Fragments.ManageAllPaymentFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtManagePaytm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edt_back"
+            android:textColor="@color/black"
+
+            android:padding="20dp"
+            android:text="Manage Paytm"
+            />
+
+        <TextView
+            android:id="@+id/txtManageGooglePay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtManagePaytm"
+            android:layout_marginTop="@dimen/padding_twenty"
+            android:background="@drawable/edt_back"
+            android:textColor="@color/black"
+            android:padding="20dp"
+            android:text="Manage Google Pay"
+           />
+
+        <TextView
+            android:id="@+id/txtManagePhonePe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/txtManageGooglePay"
+            android:layout_marginTop="@dimen/padding_twenty"
+            android:background="@drawable/edt_back"
+            android:textColor="@color/black"
+            android:padding="20dp"
+            android:text="Manage Phone Pe"
+/>
+    </RelativeLayout>
+
+</RelativeLayout>

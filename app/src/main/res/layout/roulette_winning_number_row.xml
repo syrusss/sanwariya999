@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/routted_xml"
+    android:layout_margin="@dimen/activity_margin"
+    android:padding="15dp">
+
+    <TextView
+        android:id="@+id/winnigDateRoulette"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Winning Date"
+        android:textColor="@color/list_back" />
+
+    <LinearLayout
+        android:layout_below="@+id/winnigDateRoulette"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        >
+
+        <TextView
+            android:id="@+id/winnigTimeRoulette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Winning Time"
+            android:textColor="@color/list_back"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/winnigNumberRoulette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="@color/list_back"
+            android:textSize="20sp"
+            />
+    </LinearLayout>
+</RelativeLayout>

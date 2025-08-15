@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_main"
+    android:id="@+id/layout"
+    tools:context=".NavigationPackage.ManageBankDetailsFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="70dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/activity_margin">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Account Holder Name*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:id="@+id/edt_HolderName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/marginTopTen"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"
+                android:singleLine="true" />
+
+
+            <TextView
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Account Number*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:layout_below="@+id/edt_HolderName"
+                android:id="@+id/edt_AccountNumber"
+                android:inputType="number"
+                android:singleLine="true"
+                android:drawablePadding="@dimen/activity_margin"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"/>
+            <TextView
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Confirm Account Number*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:layout_below="@+id/edt_AccountNumber"
+                android:id="@+id/edt_ConfirmAccountNumber"
+                android:inputType="number"
+                android:singleLine="true"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"/>
+            <TextView
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="IFSC Code*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:layout_below="@+id/edt_ConfirmAccountNumber"
+                android:id="@+id/edt_IFSCCode"
+                android:singleLine="true"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:inputType="textCapCharacters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"/>
+            <TextView
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bank Name*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:layout_below="@+id/edt_IFSCCode"
+                android:id="@+id/edt_BankName"
+                android:singleLine="true"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Branch Address*"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/text_color2"/>
+
+            <EditText
+                android:cursorVisible="true"
+                android:textCursorDrawable="@null"
+                android:layout_below="@+id/edt_IFSCCode"
+                android:id="@+id/edt_BranchAddress"
+                android:singleLine="true"
+                android:textColor="@color/betting_txt"
+                android:textColorHint="@color/betting_hint"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/menu_back"
+                android:padding="@dimen/activity_margin"/>
+
+
+        </LinearLayout>
+
+    </ScrollView>
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_margin="20dp"
+        android:id="@+id/btnSave"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="@dimen/padding_twenty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#e4ac24"
+        android:background="@drawable/button"
+        android:text="SAVE"
+        android:textColor="@color/btn_text"/>
+
+
+</RelativeLayout>

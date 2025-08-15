@@ -1,0 +1,41 @@
+<androidx.gridlayout.widget.GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_column="5"
+    android:layout_marginLeft="0.5dp"
+    android:layout_marginTop="2dp"
+    android:layout_marginRight="0.5dp"
+    android:layout_marginBottom="2dp"
+
+    tools:context=".TabFragments.JantariFragment">
+    <!--    <include layout="@layout/toolbar_layout"/>-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/listCounting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:gravity="center_horizontal"
+            android:padding="10dp"
+            android:text="01"
+            android:textColor="@color/white" />
+
+        <EditText
+            android:id="@+id/jan_enumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/back_jantari_edit"
+            android:gravity="center"
+            android:hint=""
+            android:inputType="number"
+            android:maxLength="5"
+            android:maxLines="1"
+            android:padding="10dp"
+            />
+    </LinearLayout>
+</androidx.gridlayout.widget.GridLayout>

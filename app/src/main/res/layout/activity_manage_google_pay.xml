@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@drawable/background_main"
+   >
+    <include layout="@layout/toolbar_layout"/>
+    <ImageView
+        android:id="@+id/googlePayImg"
+        android:layout_marginTop="@dimen/padding_twenty"
+        android:layout_gravity="center"
+        android:scaleType="fitXY"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/googlepay_icon"
+        android:layout_centerHorizontal="true"/>
+
+    <RelativeLayout
+        android:layout_marginTop="@dimen/padding_twenty"
+        android:padding="@dimen/activity_margin"
+         android:layout_below="@+id/googlePayImg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+>
+
+        <EditText
+            android:id="@+id/googlePayEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/menu_back"
+            android:cursorVisible="true"
+            android:hint="@string/google_pay_tx"
+            android:inputType="number"
+            android:maxLength="10"
+            android:maxLines="1"
+            android:padding="15dp"
+            android:textColor="@color/betting_txt"
+            android:textColorHint="@color/betting_hint"
+            android:textCursorDrawable="@null" />
+        <TextView
+            android:id="@+id/googlePaySaveBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/googlePayEdit"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/button"
+            android:backgroundTint="#e4ac24"
+            android:gravity="center"
+            android:padding="15dp"
+            android:text="Save"
+            android:textColor="@color/btn_text"
+           />
+
+    </RelativeLayout>
+
+
+
+</LinearLayout>

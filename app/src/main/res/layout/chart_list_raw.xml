@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/chart_back"
+    android:orientation="vertical">
+
+    <TextView
+        android:textSize="@dimen/chart"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:id="@+id/txtWeek"
+        android:layout_gravity="center"
+        android:layout_width="35dp"
+        android:layout_height="wrap_content"
+        android:text="Sun (24 Jan 2021)" />
+
+    <View
+        android:layout_marginTop="@dimen/activity_margin"
+        android:layout_width="50dp"
+        android:layout_height="0.2dp"
+        android:background="@color/black" />
+
+
+    <LinearLayout
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:weightSum="5"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+      <LinearLayout
+          android:layout_gravity="center"
+          android:layout_weight="1"
+          android:layout_width="0dp"
+          android:layout_height="match_parent">
+
+          <TextView
+              android:layout_gravity="center"
+              android:textSize="@dimen/chart"
+              android:textColor="@color/black"
+              android:id="@+id/txtOneNumber"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="230" />
+
+      </LinearLayout>
+        <View
+            android:layout_marginLeft="@dimen/five"
+            android:layout_weight="0.1"
+            android:layout_width="0.1dp"
+            android:layout_height="60dp"
+            android:background="@color/black"
+            android:gravity="center" />
+        <TextView
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:textSize="@dimen/chart"
+            android:textColor="@color/black"
+            android:id="@+id/txtWinningNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="62" />
+
+        <View
+            android:layout_weight="0.1"
+            android:layout_width="0.1dp"
+            android:layout_height="60dp"
+            android:background="@color/black"
+            android:gravity="center" />
+        <LinearLayout
+            android:layout_gravity="center"
+            android:layout_marginLeft="@dimen/five"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent">
+        <TextView
+            android:layout_gravity="center"
+            android:textSize="@dimen/chart"
+            android:textColor="@color/black"
+            android:id="@+id/txtRightNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="660" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+</LinearLayout>

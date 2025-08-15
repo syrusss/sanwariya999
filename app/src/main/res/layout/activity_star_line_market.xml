@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    tools:context=".Activity.StarLineMarketActivity">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarStarline"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/toolbarback"
+        android:elevation="0dp"
+        android:orientation="horizontal"
+        app:contentInsetLeft="0dp"
+        app:contentInsetStart="0dp"
+        app:contentInsetStartWithNavigation="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="5dp">
+
+            <TextView
+                android:id="@+id/toolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text=""
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textSize="@dimen/activity_vertical_margin"
+                android:textStyle="bold" />
+
+            <RelativeLayout
+
+                android:id="@+id/wallet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_gravity="center"
+                android:layout_marginRight="@dimen/activity_margin"
+                android:padding="5dp">
+
+                <ImageView
+                    android:visibility="gone"
+                    android:id="@+id/chartStarline"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_marginLeft="10dp"
+                    android:src="@drawable/chartstarline"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:visibility="gone"
+                    android:id="@+id/wallet_balanceToolbar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_toRightOf="@+id/chartStarline"
+                    android:text=""
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/time"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+
+
+    <androidx.cardview.widget.CardView
+        app:cardCornerRadius="@dimen/activity_margin"
+        app:cardElevation="@dimen/five"
+        android:layout_margin="@dimen/five"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:background="@drawable/toolhome"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/txt_gamerate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Starline Game Rate"
+        android:layout_gravity="center"
+        android:textColor="@color/text_color"
+        android:textSize="@dimen/chat"
+        android:layout_margin="@dimen/activity_margin"
+        android:fontFamily="@font/robotobold"/>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/backother"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/starRateRecycler"
+                android:layout_below="@+id/relativeLayoutstar"
+                />
+
+
+        </LinearLayout>
+
+
+
+
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:layout_below="@+id/historyStarLineBid"
+        android:id="@+id/starlinemarket"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GAME RESULT"
+        android:letterSpacing="0.6"
+        android:gravity="center"
+        android:fontFamily="@font/robotomedium"
+        android:textSize="14sp"
+        android:paddingTop="15dp"
+        android:paddingRight="10dp"
+        android:paddingLeft="10dp"
+        android:paddingBottom="15dp"
+        android:textColor="@color/list_back"
+        android:background="@drawable/routted_xml"
+        android:layout_margin="@dimen/five" />
+
+    <LinearLayout
+        android:weightSum="2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/historyStarLineBid"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="BID HISTORY"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:paddingTop="15dp"
+            android:paddingRight="10dp"
+            android:paddingLeft="10dp"
+            android:paddingBottom="15dp"
+            android:textColor="@color/text_color"
+            android:fontFamily="@font/robotolight"
+            android:background="@drawable/button"
+            android:layout_margin="@dimen/five" />
+        <TextView
+            android:id="@+id/starLineWinningNumberHistory"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="WINNING HISTORY"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:paddingTop="15dp"
+            android:paddingRight="10dp"
+            android:paddingLeft="10dp"
+            android:paddingBottom="15dp"
+            android:textColor="@color/text_color"
+            android:fontFamily="@font/robotolight"
+            android:background="@drawable/button"
+            android:layout_margin="@dimen/five" />
+
+
+
+    </LinearLayout>
+
+
+    <RelativeLayout
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/relativeLayoutstar"
+        android:layout_below="@+id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2">
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/starLineRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/historyStarLineBid"
+                    android:layout_margin="@dimen/five"
+                    android:background="@drawable/routted_xml"
+                    android:drawableLeft="@drawable/ic_favoritesstar"
+                    android:drawableTint="@color/white"
+                    android:gravity="center"
+                    android:padding="@dimen/activity_margin"
+                    android:text="Star Line Game Rate"
+                    android:textColor="@color/list_back"
+                    android:textSize="12sp" />
+
+
+            </LinearLayout>
+        </LinearLayout>
+
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/starLineMarketRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/relativeLayoutstar" />
+
+
+
+</LinearLayout>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/startLineTopLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/five"
+    app:cardElevation="2dp"
+    app:cardCornerRadius="@dimen/activity_margin"
+    >
+
+
+
+    <RelativeLayout
+        android:background="@drawable/market_back"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/percentLayoutRelativeStarLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/txt_marketname"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:text="Start Line Game"
+                android:textColor="@color/white"
+                android:textSize="@dimen/chat"
+                android:textStyle="bold"
+                android:visibility="visible" />
+
+
+            <TextView
+                android:layout_below="@+id/txt_marketname"
+                android:id="@+id/bettingTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="@font/robotobold"
+                android:text="10:00 am"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/txt_info"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/starLineWinningNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/bettingTime"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="@font/robotomedium"
+                android:text="X-XX-XXX"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/edit_text" />
+
+            <RelativeLayout
+                android:id="@+id/layoutTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/starLineWinningNumber"
+                android:visibility="gone">
+
+                <TextView
+
+                    android:id="@+id/bettingDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="2021-10-10"
+                    android:textColor="@color/market"
+                    android:textSize="@dimen/fields_txt" />
+
+
+            </RelativeLayout>
+
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="match_parent"
+                android:layout_height="0.2dp"
+                android:layout_below="@+id/layoutTime"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:background="@color/market"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/starLineGameStatus"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/market_close"
+            android:fontFamily="@font/robotomedium"
+            android:gravity="center"
+            android:text="Market \n close"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/betting_time" />
+
+        <ImageView
+            android:id="@+id/playstarline"
+            android:layout_width="50dp"
+            android:layout_height="45dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginRight="10dp"
+            android:src="@drawable/playstarline" />
+        <ImageView
+            android:visibility="gone"
+            android:id="@+id/starLinestop"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginRight="10dp"
+            android:src="@drawable/playstarline"
+            />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/timerRouletteMarket"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="5dp"
+            android:gravity="end"
+            android:padding="5dp"
+            android:text=""
+            android:textColor="@color/market"
+            android:textSize="18sp" />
+
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

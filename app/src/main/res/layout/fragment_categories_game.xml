@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    tools:context=".TabFragments.CategoriesGameFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/activity_margin">
+
+        <ImageView
+            android:id="@+id/imgSingleDigit"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/sd" />
+
+        <ImageView
+            android:id="@+id/imgJodiDigit"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_alignParentRight="true"
+
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/jdd" />
+
+        <ImageView
+            android:id="@+id/imgSinglePanna"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_below="@+id/imgSingleDigit"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:src="@drawable/spp" />
+
+        <ImageView
+            android:id="@+id/imgDoublePanna"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_below="@+id/imgJodiDigit"
+            android:layout_alignParentRight="true"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/dpp" />
+
+        <ImageView
+            android:id="@+id/imgTriplePanna"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_below="@+id/imgSinglePanna"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/tpp" />
+
+        <ImageView
+            android:id="@+id/imgHalfSangam"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_below="@+id/imgTriplePanna"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/hss" />
+
+        <ImageView
+            android:id="@+id/imgFullSangam"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_below="@id/imgTriplePanna"
+            android:layout_alignParentRight="true"
+            android:layout_marginStart="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_marginEnd="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:src="@drawable/fss" />
+    </RelativeLayout>
+    </ScrollView>
+</LinearLayout>

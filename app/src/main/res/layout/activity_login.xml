@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    tools:context=".Activity.LoginActivity">
+
+    <include layout="@layout/toolbar_layout_login"
+        android:visibility="gone"/>
+
+
+    <LinearLayout
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:background="@drawable/circle_back_login">
+
+        <ImageView
+            android:layout_marginLeft="06dp"
+            android:id="@+id/img_logo"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:src="@drawable/satta_logo" />
+    </LinearLayout>
+
+
+
+
+
+    <TextView
+        android:id="@+id/newRegistrationTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/container"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/five"
+        android:layout_marginEnd="@dimen/five"
+        android:layout_marginBottom="@dimen/five"
+        android:padding="@dimen/activity_margin"
+        android:text="Sign Up"
+        android:textColor="@color/text_color2"
+        android:textSize="25sp"
+        android:textStyle="bold" />
+
+
+    <LinearLayout
+        android:visibility="gone"
+        android:padding="@dimen/activity_margin"
+        android:weightSum="2"
+        android:orientation="horizontal"
+        android:id="@+id/layoutInfooo"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:padding="@dimen/five"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_whatsapp" />
+            <TextView
+                android:id="@+id/adminWhatsapp"
+                android:visibility="visible"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/text_color2"
+                android:textSize="@dimen/game_rate"/>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:padding="@dimen/five"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/call_regi" />
+            <TextView
+                android:visibility="visible"
+                android:id="@+id/txtAddminMobile"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/text_color2"
+                android:textSize="@dimen/game_rate"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/circle_back_login_bottom">
+
+
+    </LinearLayout>
+    <RelativeLayout
+
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginStart="@dimen/activity_margin"
+        android:layout_marginTop="@dimen/activity_margin"
+        android:layout_marginEnd="@dimen/activity_margin"
+        android:layout_marginBottom="@dimen/activity_margin"
+        android:background="@drawable/page_back"
+        android:orientation="vertical"
+        android:padding="@dimen/margin_fifteen">
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/forgatePasswordTextView"
+            android:layout_marginLeft="@dimen/padding_twenty"
+            android:layout_marginTop="@dimen/margin_fifteen"
+            android:text="Log In"
+            android:textColor="@color/text_color"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtAddminEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="@dimen/game_rate"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+
+        <LinearLayout
+            android:id="@+id/layoutNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:background="@drawable/fields_background"
+            android:padding="@dimen/margin_fifteen">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:padding="@dimen/five"
+                android:src="@drawable/phoneee" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:background="@color/view" />
+
+            <EditText
+
+                android:id="@+id/phone_num_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:background="@null"
+                android:hint="Phone Number"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/txt_color_other"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/edit_text" />
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/layoutPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/layoutNumber"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/fields_background">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/margin_fifteen"
+
+
+                >
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:padding="@dimen/five"
+                    android:src="@drawable/passwordd" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:background="@color/view" />
+
+                <EditText
+                    android:id="@+id/password_login"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:background="@null"
+                    android:hint="Password"
+                    android:inputType="textPassword"
+                    android:maxLength="10"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:textColor="@color/txt_color_other"
+                    android:textColorHint="@color/hint_color"
+                    android:textSize="@dimen/edit_text" />
+
+
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/checkPassowrd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:textColor="@color/txt_color_other"
+                android:textSize="@dimen/betting_time"
+                app:buttonTint="@color/txt_color_other" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/forgatePasswordTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/layoutPassword"
+            android:layout_alignParentRight="true"
+            android:layout_gravity="right"
+            android:layout_marginStart="@dimen/five"
+            android:layout_marginTop="@dimen/five"
+            android:layout_marginEnd="@dimen/five"
+            android:layout_marginBottom="@dimen/five"
+            android:padding="@dimen/activity_margin"
+            android:text="Forgot Password?"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/login_text"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/loginBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/forgatePasswordTextView"
+            android:layout_alignParentRight="true"
+            android:layout_gravity="right"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:background="@drawable/login_button"
+            android:padding="@dimen/margin_fifteen"
+            android:src="@drawable/ic_baseline_arrow_forward_24" />
+
+        <LinearLayout
+            android:layout_marginTop="@dimen/activity_margin"
+            android:id="@+id/layoutContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/loginBtn"
+            android:gravity="center">
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center"
+                android:layout_marginRight="@dimen/margin_fifteen"
+                android:background="@color/vieww" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="@dimen/five"
+                android:text="Contact with us"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/game_rate"
+                android:textStyle="bold"
+                android:visibility="visible" />
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/margin_fifteen"
+                android:background="@color/vieww" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imgLoginCall"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_below="@+id/layoutContact"
+            android:layout_marginRight="@dimen/margin_fifteen"
+            android:layout_toLeftOf="@+id/imgLoginTelegram"
+            android:src="@drawable/call_login" />
+
+        <ImageView
+            android:id="@+id/imgLoginTelegram"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_below="@+id/layoutContact"
+            android:layout_centerHorizontal="true"
+            android:src="@drawable/telegram" />
+
+        <ImageView
+            android:id="@+id/imgLoginWhatsapp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_below="@+id/layoutContact"
+            android:layout_marginLeft="@dimen/margin_fifteen"
+            android:layout_toRightOf="@+id/imgLoginTelegram"
+            android:src="@drawable/whatsaap_login" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

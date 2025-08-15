@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_main"
+    android:id="@+id/layout"
+    tools:context=".NavigationPackage.TransectionHistory">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+       >
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/transectionHistoryRecycler"/>
+    </RelativeLayout>
+    <TextView
+        android:id="@+id/txt_history"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="No Any Transaction With in Date"
+        android:gravity="center"
+        android:textColor="@color/text_color"
+        android:textSize="15sp"
+        android:visibility="gone"/>
+</RelativeLayout>

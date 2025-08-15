@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    tools:context=".Activity.SpinnerGameActivity"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar_layout"/>
+
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/title_offers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center"
+        android:padding="@dimen/activity_margin"
+        android:text="Welcome To Lucky Spinner Game"
+        android:textSize="@dimen/batting_number_txt" />
+
+    <TextView
+        android:id="@+id/txtOther"
+        android:layout_below="@+id/title_offers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center"
+        android:text="10 Pe 100"
+        android:textSize="@dimen/batting_number_txt" />
+
+    <TextView
+    android:layout_below="@+id/txtOther"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:textStyle="bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        />
+    <rubikstudio.library.LuckyWheelView
+        
+        android:layout_centerInParent="true"
+        android:layout_gravity="center_vertical"
+        app:lkwBackgroundColor="#FF9800"
+        app:lkwTopTextColor="#263238"
+        app:lkwCenterImage="@drawable/wheell"
+        app:lkwCursor="@drawable/ic_cursor"
+        app:lkwTopTextPadding="10dp"
+        android:id="@+id/luckyWheel"
+        android:layout_width="300dp"
+        android:layout_height="300dp" >
+    </rubikstudio.library.LuckyWheelView>
+
+
+
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_marginTop="@dimen/activity_margin"
+      android:layout_below="@+id/luckyWheel"
+        android:layout_marginRight="50dp"
+        android:layout_marginLeft="50dp"
+        android:id="@+id/btnPlayNow"
+        android:background="@drawable/button"
+        android:text="play now"
+        android:textColor="@color/btn_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"/>
+</RelativeLayout>
+</LinearLayout>

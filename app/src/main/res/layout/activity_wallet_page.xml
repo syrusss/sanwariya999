@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+
+    tools:context=".Activity.WalletPageActivity">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/toolhome"
+        android:elevation="0dp"
+        android:orientation="horizontal"
+        app:contentInsetLeft="0dp"
+        app:contentInsetStart="0dp"
+        app:contentInsetStartWithNavigation="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="5dp">
+
+            <TextView
+                android:id="@+id/toolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginLeft="10dp"
+                android:text=""
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textSize="@dimen/activity_vertical_margin"
+                android:textStyle="bold" />
+
+            <RelativeLayout
+
+                android:id="@+id/wallet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_gravity="center"
+                android:layout_marginRight="@dimen/activity_margin"
+                android:background="@drawable/add_point"
+                android:backgroundTint="@color/chartt"
+                android:padding="8dp">
+
+
+                <TextView
+                    android:id="@+id/wallet_balanceToolbar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/robotobold"
+                    android:text="Add Fund"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/time" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+
+    <LinearLayout
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/txtWalletBlnc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:text="100"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:fontFamily="@font/robotobold"
+                android:textColor="@color/txt_color_other"
+                android:textSize="18dp" />
+
+            <TextView
+                android:id="@+id/txtWallepts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/txtWalletBlnc"
+                android:layout_centerHorizontal="true"
+                android:text="Current Point"
+                android:textColor="@color/txt_color_other"
+                android:fontFamily="@font/robotobold" />
+
+            <LinearLayout
+                android:weightSum="2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/layout_transfer"
+                    android:padding="@dimen/activity_margin"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@color/background"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_width="0dp"
+                    android:letterSpacing="0.2"
+                    android:textStyle="bold"
+                    android:layout_height="wrap_content"
+                    android:text="TRANSFER"
+                    android:textSize="@dimen/chat"
+                    android:textColor="@color/text_color"/>
+                <TextView
+                    android:id="@+id/layout_withdraw"
+                    android:padding="@dimen/activity_margin"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="@color/chartt"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_width="0dp"
+                    android:textStyle="bold"
+                    android:layout_height="wrap_content"
+                    android:text="WITHDRAW"
+                    android:letterSpacing="0.2"
+                    android:textSize="@dimen/chat"
+                    android:textColor="@color/text_color"/>
+
+            </LinearLayout>
+        <LinearLayout
+            android:weightSum="3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/layout_phonepe"
+                android:layout_margin="@dimen/five"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:src="@drawable/pa"/>
+
+            <ImageView
+                android:id="@+id/layout_paytm"
+                android:padding="@dimen/activity_margin"
+                android:layout_margin="@dimen/five"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:src="@drawable/paytmmmm"/>
+
+
+            <ImageView
+                android:id="@+id/layout_googlepay"
+                android:padding="@dimen/activity_margin"
+                android:layout_margin="@dimen/five"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:src="@drawable/gpayyyy"/>
+
+        </LinearLayout>
+
+
+            <androidx.cardview.widget.CardView
+                android:visibility="gone"
+                android:id="@+id/cardMoneyInfo"
+                android:layout_below="@+id/txtWallepts"
+                app:cardCornerRadius="@dimen/activity_margin"
+                app:cardElevation="@dimen/five"
+                android:layout_margin="@dimen/margin_fifteen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:padding="@dimen/five"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Other Option"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/chat"
+                        android:textColor="@color/text_color2"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.2dp"
+                        android:background="@color/text_color2"/>
+
+
+                    <LinearLayout
+                        android:weightSum="3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/plus"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Transfer"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/withdraw_icon"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Withdraw"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/layout_addFunds"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/af"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Add Fund"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+
+
+                        </LinearLayout>
+
+
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:weightSum="3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/phonepe2"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Phone Pe"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/paytm_icon"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Paytm"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="@dimen/activity_margin"
+                            android:orientation="vertical"
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:background="@drawable/icon_background"
+                                android:padding="@dimen/five"
+                                android:layout_width="35dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/googlepay_icon"
+                                />
+                            <TextView
+                                android:layout_marginTop="@dimen/activity_margin"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Google Pay"
+                                android:textSize="@dimen/betting_time"
+                                android:textColor="@color/text_color"/>
+
+
+                        </LinearLayout>
+
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+
+
+            </androidx.cardview.widget.CardView>
+
+
+
+
+            <LinearLayout
+                android:visibility="gone"
+                android:orientation="vertical"
+                android:padding="@dimen/margin_fifteen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <LinearLayout
+
+                    android:weightSum="2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:id="@+id/layout_wallethistory"
+                        android:layout_margin="@dimen/activity_margin"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:padding="@dimen/padding_twenty"
+                        android:orientation="vertical"
+                        android:background="@drawable/wallet_menu_back"
+                        android:layout_width="0dp"
+                        android:layout_height="110dp">
+
+                        <ImageView
+                            android:background="@drawable/icon_background"
+                            android:padding="@dimen/five"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/history_icon"
+                            />
+                        <TextView
+                            android:layout_marginTop="@dimen/activity_margin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Wallet History"
+                            android:textSize="@dimen/wallet_menu"
+                            android:textColor="@color/white"/>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+                <LinearLayout
+                    android:visibility="gone"
+                    android:weightSum="2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:id="@+id/layout_bank"
+                        android:layout_margin="@dimen/activity_margin"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:padding="@dimen/padding_twenty"
+                        android:orientation="vertical"
+                        android:background="@drawable/wallet_menu_back"
+                        android:layout_width="0dp"
+                        android:layout_height="110dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/bank"
+                            />
+                        <TextView
+                            android:layout_marginTop="@dimen/activity_margin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bank"
+                            android:textSize="@dimen/wallet_menu"
+                            android:textColor="@color/white"/>
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/cardMoneyInfo"
+                android:background="@color/white">
+                <TextView
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:fontFamily="@font/robotobold"
+                    android:layout_margin="@dimen/five"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="My Transactions"
+                    android:textSize="@dimen/chat"
+                    android:textColor="@color/txt_color_other"/>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_margin="@dimen/five"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/transectionHistoryRecycler"/>
+                <TextView
+                    android:id="@+id/txt_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="No Any Transaction With in Date"
+                    android:gravity="center"
+                    android:textColor="@color/text_color"
+                    android:textSize="15sp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+
+
+
+
+        </LinearLayout>
+
+
+
+
+
+
+
+</LinearLayout>

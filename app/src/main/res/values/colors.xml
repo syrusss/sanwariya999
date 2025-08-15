@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<!--    <color name="teal_200">#333c45</color>-->
+    <color name="teal_200">#002844</color>
+    //for statusbar color
+    <color name="toolbarback">#002844</color>
+
+    <color name="icon_color">#FF000000</color>
+    <color name="icon_back">#fbad36</color>
+
+    <color name="background">#002844</color>
+    <color name="iconback">#01487b</color>
+
+
+
+    <color name="backother">#ff870d</color>
+    <color name="details">#81a0b9</color>
+
+    <color name="chartt">#fbad36</color>
+
+
+
+    <color name="text_color2">#ff870d</color>
+
+
+
+    <color name="btn_text">#FFFFFF</color>
+    <color name="btn_back">#01487b</color>
+
+    <color name="time">#121111</color>
+
+    <color name="hint_color">#494848</color>
+    <color name="text_color">#FFFFFF</color>
+
+
+    <color name="txt_color_other">#FF000000</color>
+
+    <color name="vieww">#FFFFFF</color>
+
+    <color name="edit_field">#FFFFFF</color>
+    <color name="view">#FF000000</color>
+    <color name="market">#FF000000</color>
+
+    <color name="betting_txt">#FF000000</color>
+    <color name="betting_hint">#757171</color>
+
+
+
+
+
+   <color name="contact_btn">#D8E6B743</color>
+
+    <color name="green">#10A116</color>
+    <color name="red">#E32011</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="green_color">#4C8E4E</color>
+    <color name="blue">#118ab2</color>
+<!--    <color name="background">#333c45</color>-->
+
+    <color name="list_back">#FFFFFF</color>
+
+
+
+
+
+    <color name="green_col">#4C8E4E</color>
+
+
+
+</resources>

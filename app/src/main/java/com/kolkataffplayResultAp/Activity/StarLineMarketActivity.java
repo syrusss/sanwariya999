@@ -1,0 +1,311 @@
+package com.kolkataffplayResultAp.Activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+import com.kolkataffplayResultAp.AdapterClasses.StarLineMarketAdapter;
+import com.kolkataffplayResultAp.AdapterClasses.StarLineRateAdapter;
+import com.kolkataffplayResultAp.Classes.ProgressBar;
+import com.kolkataffplayResultAp.Connection.ApiConfig;
+import com.kolkataffplayResultAp.Connection.AppConfig;
+import com.kolkataffplayResultAp.Models.AdminDetaisModel;
+import com.kolkataffplayResultAp.Models.DataResponse;
+import com.kolkataffplayResultAp.Models.ProfileDetailsModal;
+import com.kolkataffplayResultAp.Models.StarLineMarketModel;
+import com.kolkataffplayResultAp.Models.StarLineRateModel;
+import com.kolkataffplayResultAp.Mvvm.DataViewModel;
+import com.kolkataffplayResultAp.Mvvm.FetchDataRepository;
+import com.kolkataffplayResultAp.R;
+import com.kolkataffplayResultAp.RoomDatabase.ProfileDetailListTable;
+import com.kolkataffplayResultAp.RoomDatabase.RoomViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class StarLineMarketActivity extends AppCompatActivity implements View.OnClickListener {
+
+    StarLineRateAdapter adapterRate;
+    List<StarLineRateModel> listRate = new ArrayList<>();
+    LinearLayoutManager llmm;
+    RecyclerView recyclerViewRate;
+
+
+    StarLineMarketAdapter adapter;
+    List<StarLineMarketModel> list = new ArrayList<>();
+    LinearLayoutManager llm;
+    RecyclerView recyclerView;
+    int position;
+    ProgressBar progressBar;
+    String status;
+    String bettingTimeStarLine, statusStarLine;
+    View.OnClickListener onClickListener;
+    String marketName="StarLineGame";
+    TextView historyStarLineBid,starLineWinningNumberHistory,starLineRate;
+    DataViewModel mainViewModel;
+    private RoomViewModel noteViewModel;
+    public static TextView wallet_balanceToolbar;
+    TextView toolbarTitle,starlinemarket;
+    ImageView chartStarline;
+    public  static String str_markettype;
+    Toolbar toolbar;
+    TextView txt_gamerate;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_star_line_market);
+        init();
+        mutablelivedata();
+        getRateListStarLine();
+        roomdatabase();
+    }
+
+    private void init() {
+         toolbar = (Toolbar) findViewById(R.id.toolbarStarline);
+        chartStarline = toolbar.findViewById(R.id.chartStarline);
+        chartStarline.setOnClickListener(this);
+        toolbarTitle = toolbar.findViewById(R.id.toolbarTitle);
+//        toolbarTitle.setText("STARLINE GAME");
+        noteViewModel = new ViewModelProvider(this).get(RoomViewModel.class);
+        onClickListener=this::onClick;
+        progressBar = new ProgressBar(this);
+        recyclerView = findViewById(R.id.starLineMarketRecyclerView);
+        txt_gamerate = findViewById(R.id.txt_gamerate);
+        recyclerViewRate = findViewById(R.id.starRateRecycler);
+        str_markettype= getIntent().getStringExtra("MarketType");
+        starlinemarket= findViewById(R.id.starlinemarket);
+        historyStarLineBid = findViewById(R.id.historyStarLineBid);
+        starLineWinningNumberHistory = findViewById(R.id.starLineWinningNumberHistory);
+        starLineRate = findViewById(R.id.starLineRate);
+        historyStarLineBid.setOnClickListener(this);
+        starLineWinningNumberHistory.setOnClickListener(this);
+        starLineRate.setOnClickListener(this);
+        starlinemarket.setOnClickListener(this::onClick);
+//        getGameList();
+
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
+        getSupportActionBar().setDisplayShowTitleEnabled(false);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+    }
+    private void getRateListStarLine() {
+        progressBar.showDialog();
+        ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
+        Call<DataResponse> call = apiConfig.getStarLineRate(str_markettype);
+        call.enqueue(new Callback<DataResponse>() {
+            @Override
+            public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                if (response.isSuccessful()) {
+                    progressBar.hideDiaolg();
+                    status = response.body().getStatus();
+                    if (status.equalsIgnoreCase("success")) {
+                        listRate = response.body().getStarLineRateModels();
+                        llmm = new LinearLayoutManager(getApplicationContext());
+                        recyclerViewRate.setLayoutManager(llmm);
+                        adapterRate = new StarLineRateAdapter(getApplicationContext(), listRate);
+                        recyclerViewRate.setAdapter(adapterRate);
+                        adapterRate.notifyDataSetChanged();
+                    }
+
+                    else {
+                        Toast.makeText(getApplicationContext(), "List Can't Fetch", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<DataResponse> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                progressBar.hideDiaolg();
+            }
+        });
+    }
+    private void getGameList() {
+        progressBar.showDialog();
+        ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
+        Call<DataResponse> call = apiConfig.getStarLineMarket(str_markettype);
+        call.enqueue(new Callback<DataResponse>() {
+            @Override
+            public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                progressBar.hideDiaolg();
+                if (response.isSuccessful())
+                {
+                    status = response.body().getStatus();
+                    if (status.equalsIgnoreCase("success")) {
+                        list = response.body().getStarLineMarketList();
+                        llm = new LinearLayoutManager(getApplicationContext());
+                        recyclerView.setLayoutManager(llm);
+                        adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
+                        recyclerView.setAdapter(adapter);
+                        adapter.notifyDataSetChanged();
+                    } else {
+                        Toast.makeText(getApplicationContext(), "List Can't Fetch", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<DataResponse> call, Throwable t) {
+                Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                progressBar.hideDiaolg();
+            }
+        });
+    }
+
+    @Override
+    public void onClick(View v) {
+        if (v.getId() == R.id.startLineTopLayout) {
+            position = (Integer) v.getTag();
+            bettingTimeStarLine = String.valueOf(list.get(position).getMarket_time());
+            statusStarLine = String.valueOf(list.get(position).getActive_status());
+            String marketId = String.valueOf(list.get(position).getMarket_id());
+            if (list.get(position).getActive_status().equalsIgnoreCase("Active")) {
+                Intent intent = new Intent(this, StarLineCategoryActivity.class);
+                intent.putExtra("bettingTimeStarLine", bettingTimeStarLine);
+                intent.putExtra("MarketId", marketId);
+                intent.putExtra("MarketType",str_markettype);
+                intent.putExtra("statusStarLine", statusStarLine);
+                startActivity(intent);
+                //TODO go next Activity
+            }
+            else if (list.get(position).getActive_status().equalsIgnoreCase("Close")) {
+                Toast.makeText(getApplicationContext(), "Betting Open Coming Soon Please Wait", Toast.LENGTH_LONG).show();
+                //Todo set message close game
+            }
+        }
+        else if(v.getId() == R.id.historyStarLineBid){
+            Intent intent = new Intent(StarLineMarketActivity.this,StarLineTransectionHistoryAcitvity.class);
+            intent.putExtra("MarketType",str_markettype);
+            startActivity(intent);
+        }
+        else if(v.getId() == R.id.starLineWinningNumberHistory){
+            Intent intent = new Intent(StarLineMarketActivity.this,StarLineWinningHistoryActivity.class);
+            intent.putExtra("MarketType",str_markettype);
+            startActivity(intent);
+        }
+        else if (v.getId() == R.id.starLineRate){
+            Intent intent = new Intent(StarLineMarketActivity.this,StarLineRateActivity.class);
+            intent.putExtra("MarketType",str_markettype);
+            startActivity(intent);
+        }
+        else if (v.getId() == R.id.chartStarline){
+            Intent intent = new Intent(StarLineMarketActivity.this,StarLineChartActivity.class);
+            startActivity(intent);
+        }
+        else if (v.getId() == R.id.starlinemarket) {
+            Intent intent = new Intent(StarLineMarketActivity.this, StarLineChartActivity.class);
+            intent.putExtra("MarketType",str_markettype);
+            startActivity(intent);
+        }
+
+
+
+
+    }
+
+
+
+
+    public void mutablelivedata() {
+        try {
+            FetchDataRepository.starlinemarketlist.setValue(null);
+        }catch (Exception e)
+        {
+
+        }
+        mainViewModel = new ViewModelProvider(this).get(DataViewModel.class);
+        mainViewModel.profileDetails().observe(this, new Observer<List<ProfileDetailsModal>>()
+        {
+            @Override
+            public void onChanged(List<ProfileDetailsModal> profileDetailsModals) {
+                if (profileDetailsModals != null) {
+                    if (profileDetailsModals.size() > 0) {
+                        ProfileDetailListTable profileDetailListTable = new ProfileDetailListTable(profileDetailsModals);
+                        noteViewModel.InsertProfileDetailList(profileDetailListTable);
+                    }
+                }
+            }
+        });
+        mainViewModel.getstarlinemarketlist(str_markettype).observe(this, new Observer<List<StarLineMarketModel>>() {
+            @Override
+            public void onChanged(List<StarLineMarketModel> starLineMarketModels) {
+                if(starLineMarketModels!=null)
+                {
+                    if(starLineMarketModels.size()>0)
+                    {
+                        list=starLineMarketModels;
+                        llm = new LinearLayoutManager(getApplicationContext());
+                        recyclerView.setLayoutManager(llm);
+                        adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
+                        recyclerView.setAdapter(adapter);
+                        adapter.notifyDataSetChanged();
+                    }
+                }
+            }
+        });
+        mainViewModel.getAdminDetailsall().observe(this, new Observer<List<AdminDetaisModel>>() {
+            @Override
+            public void onChanged(List<AdminDetaisModel> adminDetaisModels1) {
+                if (adminDetaisModels1 != null)
+                {
+                    if (adminDetaisModels1.size() > 0)
+                    {
+                        if(str_markettype.equalsIgnoreCase("starline_market"))
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename()+"");
+                        else if(str_markettype.equalsIgnoreCase("starline_market_one"))
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename2()+"");
+                        else if(str_markettype.equalsIgnoreCase("starline_market_two"))
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+"");
+
+
+                        if(str_markettype.equalsIgnoreCase("starline_market"))
+                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename()+" Game Rates");
+                        else if(str_markettype.equalsIgnoreCase("starline_market_one"))
+                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename2()+" Game Rates");
+                        else if(str_markettype.equalsIgnoreCase("starline_market_two"))
+                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename3()+" Game Rates");
+
+
+                    }
+                }
+            }
+        });
+    }
+
+    public void roomdatabase() {
+        noteViewModel.getprofiledetailslist().observe(this, new Observer<List<ProfileDetailListTable>>() {
+            @Override
+            public void onChanged(List<ProfileDetailListTable> profileDetailListTables) {
+                if (profileDetailListTables != null) {
+                    if (profileDetailListTables.size() > 0) {
+                        HomePageActivity.wallet_amt = profileDetailListTables.get(0).getProfileDetailsModals().get(0).getMember_wallet_balance();
+//                        wallet_balanceToolbar.setText(HomePageActivity.wallet_amt);
+                    }
+                }
+            }
+        });
+    }
+
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+}

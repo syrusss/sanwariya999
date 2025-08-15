@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/layout_click"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".Fragments.RegistrationFragment">
+
+    <include layout="@layout/toolbar_layout_login"
+        android:visibility="gone"/>
+
+    <LinearLayout
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:background="@drawable/circle_back_login">
+
+        <ImageView
+            android:layout_marginLeft="06dp"
+
+            android:id="@+id/img_logo"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:src="@drawable/satta_logo" />
+
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/circle_back_login_bottom">
+
+
+    </LinearLayout>
+    <TextView
+        android:id="@+id/txtAddminEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="@dimen/game_rate"
+        android:textStyle="bold"
+        android:visibility="gone" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_centerInParent="true"
+        android:fillViewport="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <RelativeLayout
+                android:visibility="visible"
+                android:id="@+id/layout_registration"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="@dimen/activity_margin"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_marginEnd="@dimen/activity_margin"
+                android:layout_marginBottom="@dimen/activity_margin"
+                android:background="@drawable/page_back"
+                android:padding="@dimen/margin_fifteen"
+                android:orientation="vertical"
+               >
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true">
+
+                    <LinearLayout
+                        android:id="@+id/layoutName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/fields_background"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/margin_fifteen">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:padding="@dimen/five"
+                            android:src="@drawable/boy" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@color/view" />
+
+                        <EditText
+                            android:id="@+id/nameRegistration"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@null"
+                            android:hint="Enter Full Name"
+                            android:singleLine="true"
+                            android:textColor="@color/txt_color_other"
+                            android:textColorHint="@color/hint_color"
+                            android:textSize="@dimen/edit_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutName"
+                        android:layout_marginTop="@dimen/activity_margin"
+                        android:background="@drawable/fields_background"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/margin_fifteen">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:padding="@dimen/five"
+                            android:src="@drawable/phoneee" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@color/view" />
+
+                        <EditText
+                            android:id="@+id/phone_num_registration"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@null"
+                            android:hint="@string/hintPhoneNumber"
+                            android:inputType="number"
+                            android:maxLength="10"
+                            android:singleLine="true"
+                            android:textColor="@color/txt_color_other"
+                            android:textColorHint="@color/hint_color"
+                            android:textSize="@dimen/edit_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutNumber"
+                        android:layout_marginTop="@dimen/activity_margin"
+                        android:background="@drawable/fields_background"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/margin_fifteen">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:padding="@dimen/five"
+                            android:src="@drawable/passwordd" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@color/view" />
+
+                        <EditText
+                            android:id="@+id/pass_registration"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@null"
+                            android:hint="Password"
+                            android:singleLine="true"
+                            android:textColor="@color/txt_color_other"
+                            android:textColorHint="@color/hint_color"
+                            android:textSize="@dimen/edit_text" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutPasscode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutPassword"
+                        android:layout_marginTop="@dimen/activity_margin"
+                        android:background="@drawable/fields_background"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/margin_fifteen">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:padding="@dimen/five"
+                            android:src="@drawable/passwordd" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@color/view" />
+
+                        <EditText
+                            android:id="@+id/passcode_registration"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="@dimen/activity_margin"
+                            android:background="@null"
+                            android:hint="Set Passcode"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:textColor="@color/txt_color_other"
+                            android:textColorHint="@color/hint_color"
+                            android:textSize="@dimen/edit_text" />
+
+                    </LinearLayout>
+
+
+                    <ImageView
+                        android:id="@+id/sendOtpRegistration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutPasscode"
+                        android:layout_alignParentRight="true"
+                        android:layout_gravity="right"
+                        android:layout_marginTop="@dimen/margin_fifteen"
+                        android:background="@drawable/login_button"
+                        android:padding="@dimen/margin_fifteen"
+                        android:src="@drawable/ic_baseline_arrow_forward_24" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutPasscode"
+                        android:layout_marginLeft="@dimen/padding_twenty"
+                        android:layout_marginTop="@dimen/padding_twenty"
+                        android:text="Sign Up"
+                        android:textColor="@color/text_color"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+
+                </RelativeLayout>
+
+
+
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/newRegistrationTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/layout_registration"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/five"
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_marginEnd="@dimen/five"
+                android:layout_marginBottom="@dimen/five"
+                android:padding="@dimen/activity_margin"
+                android:text="Log in"
+                android:textColor="@color/text_color2"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/layout_otp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="@dimen/activity_margin"
+                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_marginEnd="@dimen/activity_margin"
+                android:layout_marginBottom="@dimen/activity_margin"
+                android:background="@drawable/page_back"
+                android:orientation="vertical"
+                android:padding="@dimen/margin_fifteen"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:fontFamily="@font/robotobold"
+                    android:text="Enter Verification Code"
+                    android:textColor="@color/text_color2"
+                    android:textSize="@dimen/text_pin"
+                    android:visibility="visible" />
+
+
+                <com.chaos.view.PinView
+                    android:id="@+id/registerPinOtp"
+                    style="@style/PinWidget.PinView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:cursorVisible="true"
+                    android:inputType="numberDecimal"
+                    android:itemBackground="@drawable/otp"
+                    android:maxLength="4"
+                    android:minLines="1"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="15sp"
+                    app:cursorColor="@color/txt_color_other"
+                    app:cursorWidth="1dp"
+                    app:hideLineWhenFilled="false"
+                    app:itemCount="4"
+                    app:itemSpacing="15dp" />
+
+                <RelativeLayout
+                    android:id="@+id/tResend"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/registerPinOtp">
+
+                    <TextView
+                        android:id="@+id/timerOtpRegistration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="@dimen/margin_fifteen"
+                        android:text="Timer"
+
+                        android:textColor="@color/text_color"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/resendOtpRegistration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/timerOtpRegistration"
+                        android:layout_centerHorizontal="true"
+                        android:text="ResendOtp"
+                        android:textColor="@color/text_color"
+                        android:visibility="visible" />
+                </RelativeLayout>
+
+                <ImageView
+                    android:id="@+id/verifyotpRegistration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/forgatePasswordTextView"
+                    android:layout_alignParentRight="true"
+                    android:layout_gravity="right"
+                    android:layout_marginTop="@dimen/activity_margin"
+                    android:background="@drawable/login_button"
+                    android:padding="@dimen/margin_fifteen"
+                    android:src="@drawable/ic_baseline_arrow_forward_24" />
+
+
+            </LinearLayout>
+
+
+
+        </RelativeLayout>
+
+
+
+
+
+
+
+    </androidx.core.widget.NestedScrollView>
+
+    <TextView
+
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/viewInfoo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/five"
+        android:text="Contact Us"
+        android:textColor="@color/text_color2"
+        android:textSize="@dimen/game_rate"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <View
+        android:visibility="gone"
+        android:id="@+id/viewInfoo"
+        android:layout_width="match_parent"
+        android:layout_height="0.2dp"
+        android:layout_above="@+id/layoutInfooo"
+        android:background="@color/black" />
+    <LinearLayout
+        android:visibility="gone"
+        android:padding="@dimen/activity_margin"
+        android:weightSum="2"
+        android:orientation="horizontal"
+        android:id="@+id/layoutInfooo"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:padding="@dimen/five"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_whatsapp" />
+            <TextView
+                android:id="@+id/adminWhatsapp"
+                android:visibility="visible"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/text_color2"
+                android:textSize="@dimen/game_rate"/>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:padding="@dimen/five"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/call_regi" />
+            <TextView
+                android:visibility="visible"
+                android:id="@+id/txtAddminMobile"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/text_color2"
+                android:textSize="@dimen/game_rate"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgLoginCall"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="@dimen/margin_fifteen"
+        android:layout_marginBottom="@dimen/five"
+        android:layout_toLeftOf="@+id/imgLoginTelegram"
+        android:src="@drawable/call_login" />
+
+    <ImageView
+        android:id="@+id/imgLoginTelegram"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/five"
+        android:src="@drawable/telegram" />
+
+    <ImageView
+        android:id="@+id/imgLoginWhatsapp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="@dimen/margin_fifteen"
+        android:layout_marginBottom="@dimen/five"
+        android:layout_toRightOf="@+id/imgLoginTelegram"
+        android:src="@drawable/whatsaap_login" />
+
+    <LinearLayout
+        android:id="@+id/layoutContact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/imgLoginTelegram"
+        android:layout_below="@+id/loginBtn"
+        android:gravity="center">
+
+        <View
+            android:layout_width="50dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center"
+            android:layout_marginRight="@dimen/margin_fifteen"
+            android:background="@color/vieww" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:text="Contact with us"
+
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/game_rate"
+            android:textStyle="bold"
+            android:visibility="visible" />
+
+        <View
+            android:layout_width="50dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center"
+            android:layout_marginLeft="@dimen/margin_fifteen"
+            android:background="@color/vieww" />
+    </LinearLayout>
+
+</RelativeLayout>

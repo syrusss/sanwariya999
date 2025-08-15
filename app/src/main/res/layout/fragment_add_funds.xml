@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="@dimen/margin_fifteen"
+    android:background="@color/white"
+    android:id="@+id/addMoneytopLayout"
+    tools:context=".NavigationPackage.AddFundsFragment">
+    <androidx.cardview.widget.CardView
+        android:id="@+id/successAddmoneyCard"
+        android:layout_width="match_parent"
+        android:layout_height="270sp"
+        app:cardCornerRadius="20dp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            >
+            <ImageView
+                android:id="@+id/successIconWithdraw"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/double_pana"
+                android:layout_centerHorizontal="true" />
+            <TextView
+                android:id="@+id/successWithdrawLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Money"
+                android:layout_below="@+id/successIconWithdraw"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="10dp" />
+            <TextView
+                android:id="@+id/succesWithdrawDiscription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Money Request Successfully Send"
+                android:layout_below="@id/successWithdrawLable"
+                android:gravity="center"
+                android:textSize="@dimen/txt_details"
+                android:textColor="@color/green_color" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/successAddMoneyBtn"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/succesWithdrawDiscription"
+                android:text="Done"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:textColor="@color/green_color"
+                android:background="@drawable/success_btn" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <LinearLayout
+        android:id="@+id/layout_addFunds"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <LinearLayout
+            android:visibility="gone"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="@dimen/activity_margin"
+            android:background="@drawable/wallet_menu_back"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_twenty">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/wallet"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/txtWalletBalance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/padding_twenty"
+                android:layout_marginTop="@dimen/padding_twenty"
+                android:layout_marginRight="@dimen/padding_twenty"
+                android:text=""
+                android:textColor="@color/white"
+                android:textSize="@dimen/wallet_menu" />
+
+
+        </LinearLayout>
+        <TextView
+            android:layout_marginTop="@dimen/margin_fifteen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Point"
+            android:textSize="@dimen/wallet_menu"
+            android:textColor="@color/black"/>
+
+
+        <EditText
+            android:cursorVisible="true"
+            android:textCursorDrawable="@null"
+            android:paddingLeft="@dimen/activity_margin"
+            android:id="@+id/wallet_amount_add"
+            android:singleLine="true"
+            android:layout_marginTop="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Amount"
+            android:inputType="number"
+            android:maxLength="10"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textColorHint="@color/betting_hint"
+            android:background="@drawable/edt_back"
+            android:padding="@dimen/margin_fifteen"/>
+
+
+        <TextView
+            android:id="@+id/txt_minamount"
+            android:textColor="@color/black"
+            android:textSize="15dp"
+            android:text=""
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <RelativeLayout
+            android:id="@+id/ralativeLayoutGroupViewSinglepana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/five"
+            android:background="@drawable/edt_back"
+            >
+
+            <RadioGroup
+                android:id="@+id/radiogropPaymetMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioGooglePay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/margin_fifteen"
+                    android:drawableTint="@color/betting_txt"
+                    android:text="Google Pay"
+                    android:textColor="@color/betting_txt" />
+
+                <RadioButton
+                    android:id="@+id/radioPhonePe"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableTint="@color/betting_txt"
+                    android:text="PhonePe"
+                    android:textColor="@color/betting_txt" />
+                <RadioButton
+                    android:id="@+id/radioOther"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableTint="@color/betting_txt"
+                    android:text="Other"
+                    android:textColor="@color/betting_txt" />
+            </RadioGroup>
+        </RelativeLayout>
+        <androidx.cardview.widget.CardView
+            android:visibility="gone"
+            android:layout_margin="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/margin_fifteen"
+            app:cardCornerRadius="@dimen/five"
+            app:cardElevation="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/layoutGoogle"
+                android:padding="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/googlepay_icon"/>
+
+                <LinearLayout
+                    android:layout_marginLeft="@dimen/padding_twenty"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Google Pay"
+                        android:textSize="@dimen/wallet_menu"
+                        android:textColor="@color/black"/>
+                    <TextView
+                        android:id="@+id/txt_googlepaynote"
+                        android:layout_gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/time"
+                        android:textColor="@color/betting_hint"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:visibility="gone"
+            android:layout_margin="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/margin_fifteen"
+            app:cardCornerRadius="@dimen/five"
+            app:cardElevation="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/layoutPhonepe"
+                android:padding="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/phonepe2"/>
+                <LinearLayout
+                    android:layout_marginLeft="@dimen/padding_twenty"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PhonePe"
+                        android:textSize="@dimen/wallet_menu"
+                        android:textColor="@color/black"/>
+                    <TextView
+                        android:id="@+id/txt_phonepenote"
+                        android:layout_gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/time"
+                        android:textColor="@color/betting_hint"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:visibility="gone"
+            android:layout_margin="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/margin_fifteen"
+            app:cardCornerRadius="@dimen/five"
+            app:cardElevation="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/layoutPaytm"
+                android:padding="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/paytm_icon"
+                    />
+
+
+                <LinearLayout
+                    android:layout_marginLeft="@dimen/padding_twenty"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paytm"
+                        android:textSize="@dimen/wallet_menu"
+                        android:textColor="@color/black"/>
+                    <TextView
+                        android:id="@+id/txt_paytmnote"
+                        android:layout_gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/time"
+                        android:textColor="@color/betting_hint"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:visibility="gone"
+            android:layout_margin="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/margin_fifteen"
+            app:cardCornerRadius="@dimen/five"
+            app:cardElevation="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:id="@+id/layoutOther"
+                android:padding="@dimen/activity_margin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/upi" />
+                <LinearLayout
+                    android:layout_marginLeft="@dimen/padding_twenty"
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Other"
+                        android:textSize="@dimen/wallet_menu"
+                        android:textColor="@color/black"/>
+                    <TextView
+                        android:id="@+id/txt_othernote"
+                        android:layout_gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/time"
+                        android:textColor="@color/betting_hint"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    <TextView
+        android:visibility="visible"
+        android:id="@+id/addmoney"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/txt_minamount"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/button"
+        android:gravity="center"
+        android:maxLines="1"
+        android:padding="15dp"
+        android:text="PROCEED"
+        android:textColor="@color/btn_text"/>
+
+    </LinearLayout>
+</RelativeLayout>

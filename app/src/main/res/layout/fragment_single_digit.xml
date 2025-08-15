@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    tools:context=".BettingFramgnet.SingleDigitFragment">
+
+    <include layout="@layout/toolbar_layout" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/successSingleDigiteBat"
+        android:layout_width="match_parent"
+        android:layout_height="270sp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:visibility="gone"
+        app:cardCornerRadius="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/successIconWithdraw"
+                android:layout_width="wrap_content"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/double_pana" />
+
+            <TextView
+                android:id="@+id/successWithdrawLable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/successIconWithdraw"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Success"
+                android:textColor="@color/green_color"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/succesWithdrawDiscription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/successWithdrawLable"
+                android:gravity="center"
+                android:text="Your Bat Successfully Done"
+                android:textColor="@color/black"
+                android:textSize="15sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/succesBtnSingleDigite"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/succesWithdrawDiscription"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/success_btn"
+                android:text="Done"
+                android:textAllCaps="true"
+                android:textColor="@color/green_color" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <RelativeLayout
+        android:id="@+id/scrollview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/toolbar">
+
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/layout"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/parentSingleDigite"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="@dimen/activity_margin">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:text="Date"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <TextView
+                    android:id="@+id/todayDateSingleDigite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:padding="@dimen/margin_fifteen"
+                    android:text=""
+                    android:textColor="@color/betting_txt" />
+
+                <TextView
+                    android:id="@+id/layoutRadioSingle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Choose Session"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <RelativeLayout
+                    android:id="@+id/ralativeLayoutGroupViewSingleDigite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five">
+
+                    <RadioGroup
+                        android:weightSum="2"
+                        android:id="@+id/radioGroupSingleDigite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:layout_weight="1"
+                            android:background="@drawable/edt_back"
+                            android:id="@+id/radioBtnOpenSingleDigite"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/margin_fifteen"
+
+                            android:drawableTint="@color/betting_txt"
+                            android:text="Open"
+                            android:textColor="@color/betting_txt" />
+
+                        <RadioButton
+                            android:layout_weight="1"
+                            android:id="@+id/radioBtnCloseSingleDigite"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/edt_back"
+                            android:drawableTint="@color/betting_txt"
+                            android:text="Close"
+                            android:textColor="@color/betting_txt" />
+                    </RadioGroup>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Select Number"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <TextView
+                    android:id="@+id/SingleDigitetextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Select Bat Number"
+                    android:padding="@dimen/margin_fifteen"
+                    android:textColor="@color/betting_txt"
+                    android:textColorHint="@color/betting_hint" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen"
+                    android:text="Enter Point"
+                    android:textColor="@color/txt_color_other"
+                    android:textSize="@dimen/fields_txt" />
+
+                <EditText
+                    android:id="@+id/edtSinglePoints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/five"
+                    android:background="@drawable/edt_back"
+                    android:hint="Enter The Points"
+                    android:inputType="number"
+                    android:maxLength="5"
+                    android:maxLines="1"
+                    android:padding="15dp"
+                    android:textColor="@color/betting_txt"
+                    android:textColorHint="@color/betting_hint"
+                    android:textSize="@dimen/game_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/padding_twenty"
+                    android:background="@color/background"
+                    android:orientation="horizontal"
+                    android:padding="5dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Number"
+                        android:textColor="@color/text_color" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Amount"
+                        android:textColor="@color/text_color" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/game_list_recycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/activity_margin" />
+
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+
+        <LinearLayout
+            android:id="@+id/layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/total"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/openGameTotalAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingTop="5dp"
+                    android:text="₹0/-"
+                    android:textColor="@color/black"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center"
+                    android:text="Total Amount"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/submitSingleDigite"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/total"
+                android:gravity="center"
+                android:text="Continue"
+                android:backgroundTint="#002844"
+                android:textColor="@color/text_color"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

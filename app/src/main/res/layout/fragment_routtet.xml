@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Fragments.RouttetFragment">
+    <include layout="@layout/toolbar_layout"/>
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/layoutRouletteRow">
+
+    <TextView
+        android:id="@+id/historyRouletteBid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Roulette Game Bid History"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:padding="10dp"
+        android:background="@drawable/routted_xml"
+        android:layout_margin="10dp"
+        android:layout_below="@+id/toolbar"
+        android:textColor="@color/list_back"
+
+        android:drawableTint="@color/text_color"
+        android:drawableLeft="@drawable/ic_alarms"/>
+
+
+    <TextView
+        android:id="@+id/rouletteWinningNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Roulette Game Winning Number"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:padding="10dp"
+        android:background="@drawable/routted_xml"
+        android:layout_margin="10dp"
+        android:layout_below="@+id/historyRouletteBid"
+        android:textColor="@color/list_back"
+
+        android:drawableTint="@color/text_color"
+        android:drawableLeft="@drawable/ic_alarms"/>
+
+</RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_below="@+id/layoutRouletteRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/routtetRecyclerView" />
+
+</LinearLayout>

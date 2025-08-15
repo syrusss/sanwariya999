@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <queries>
+        <package android:name="in.amazon.mShop.android.shopping" />
+        <package android:name="com.google.android.apps.nbu.paisa.user" />
+        <package android:name="in.org.npci.upiapp" />
+        <package android:name="com.phonepe.app" />
+        <package android:name="net.one97.paytm" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DisawarKing"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.MarketChartListActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.WalletReplaceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.WalletPageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.GaliDeshwarActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.NotificationActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.HomePageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Fragments.RegistrationFragment"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.RouletteWinnigNumberHistory"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.ForgatePasscodeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Chat.ChatActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.PinLoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.GaliDeshawarWinningHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.GaliDeshawarBidHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.PlayGaliDeshawarActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineChartActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineRateActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineWinningHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.RouletteTransactionHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineTransectionHistoryAcitvity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineCategoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.StarLineMarketActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.BettingRouletteActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.kolkataffplayResultAp.Activity.SpinnerGameActivity" />
+        <activity
+            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManagePaytmActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManagePhonePayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManageGooglePayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.GameCategoriesActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.BettingNumberActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.ReplaceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.ChartActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kolkataffplayResultAp.Activity.MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:screenOrientation="portrait"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.kolkataffplayResultAp.NotificationManager.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>
