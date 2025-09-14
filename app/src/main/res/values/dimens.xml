@@ -26,4 +26,9 @@
     <dimen name="game_title">14sp</dimen>
     <dimen name="betting_time">12sp</dimen>
     <dimen name="time">12sp</dimen>
+    
+    <!-- Navigation Drawer Dimensions -->
+    <dimen name="nav_drawer_width">280dp</dimen>
+    <dimen name="nav_drawer_width_collapsed">56dp</dimen>
+    <dimen name="nav_drawer_header_height">160dp</dimen>
 </resources>

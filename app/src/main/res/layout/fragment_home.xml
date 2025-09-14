@@ -5,7 +5,7 @@
     android:id="@+id/homePageSwipe"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/background"
     android:orientation="vertical"
     tools:context=".NavigationPackage.HomeFragment">
 
@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_toRightOf="@+id/userImageee"
-                android:singleLine="true"
+                android:maxLines="2"
                 android:text="User Name"
                 android:textColor="@color/white"
                 android:textSize="@dimen/edit_text"
@@ -47,7 +47,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/userNamee"
                 android:layout_toRightOf="@+id/userImageee"
-                android:singleLine="true"
+                android:maxLines="2"
                 android:text="Mobile Number"
                 android:textColor="@color/white"
                 android:textSize="@dimen/edit_text" />
@@ -65,7 +65,7 @@
                 android:background="@drawable/add_point"
                 android:fontFamily="@font/robotobold"
                 android:padding="@dimen/five"
-                android:singleLine="true"
+                android:maxLines="2"
                 android:text="Add POINT"
                 android:textColor="@color/txt_color_other"
                 android:textSize="@dimen/betting_time" />
@@ -94,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:singleLine="true"
+                    android:maxLines="2"
                     android:text=""
                     android:textColor="@color/market"
                     android:textSize="@dimen/edit_text" />
@@ -105,7 +105,7 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="150dp">
+                android:layout_height="180dp">
 
 
                 <androidx.cardview.widget.CardView
@@ -113,8 +113,9 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentTop="true"
                     android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/five"
                     android:layout_marginRight="@dimen/five"
+                    android:layout_marginBottom="@dimen/five"
                     android:visibility="visible"
                     app:cardCornerRadius="@dimen/activity_margin"
                     tools:ignore="MissingClass">
@@ -122,7 +123,7 @@
                     <ViewFlipper
                         android:id="@+id/imageSlider"
                         android:layout_width="match_parent"
-                        android:layout_height="200dp" />
+                        android:layout_height="160dp" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -160,7 +161,7 @@
                     android:marqueeRepeatLimit="marquee_forever"
                     android:padding="10dp"
                     android:scrollHorizontally="false"
-                    android:singleLine="true"
+                    android:maxLines="2"
                     android:text="@string/string_marquee"
                     android:textColor="@color/background" />
 
@@ -171,49 +172,41 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/five"
-                android:weightSum="3">
+                android:layout_marginStart="@dimen/five"
+                android:layout_marginEnd="@dimen/five"
+                android:weightSum="3"
+                android:orientation="horizontal">
 
+                <!-- WhatsApp Button -->
                 <RelativeLayout
-
                     android:id="@+id/linear_layoutWhatsapp"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="@dimen/five"
                     android:layout_weight="1"
-                    android:background="@drawable/whatsappback"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/five">
+                    android:background="@drawable/gaming_contact_ripple"
+                    android:gravity="center"
+                    android:padding="@dimen/activity_margin"
+                    android:elevation="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <LinearLayout
                         android:id="@+id/layout"
-                        android:layout_width="45dp"
-                        android:layout_height="45dp"
-                        android:layout_alignParentRight="true"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_centerInParent="true"
-                        android:layout_marginBottom="@dimen/activity_margin"
-                        android:background="@drawable/icon_background"
+                        android:background="@drawable/gaming_icon_background"
                         android:gravity="center">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:src="@drawable/whatsshome"
+                            android:alpha="1.0"
                             app:tint="@color/white" />
 
                     </LinearLayout>
-
-
-                    <TextView
-                        android:layout_alignParentStart="true"
-                        android:layout_toLeftOf="@+id/layout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/activity_margin"
-                        android:fontFamily="@font/robotomedium"
-                        android:singleLine="true"
-                        android:text="Whatsapp"
-                        android:textColor="@color/txt_color_other"
-                        android:textSize="@dimen/fields_txt" />
 
                     <TextView
                         android:id="@+id/chatWhatsappNumber"
@@ -221,85 +214,74 @@
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
                         android:fontFamily="@font/robotomedium"
-                        android:singleLine="true"
+                        android:maxLines="2"
                         android:text="fddgdgfd"
-                        android:textColor="@color/text_color"
+                        android:textColor="@color/white"
                         android:textSize="@dimen/contact_txt"
                         android:visibility="gone" />
                 </RelativeLayout>
 
-
+                <!-- Telegram Button -->
                 <RelativeLayout
                     android:id="@+id/layoutTelegram"
-
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="@dimen/five"
                     android:layout_weight="1"
-                    android:background="@drawable/telegramm"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/activity_margin">
+                    android:background="@drawable/gaming_contact_ripple"
+                    android:gravity="center"
+                    android:padding="@dimen/activity_margin"
+                    android:elevation="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <LinearLayout
-                        android:layout_width="45dp"
-                        android:layout_height="45dp"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_centerInParent="true"
-                        android:background="@drawable/icon_background"
+                        android:background="@drawable/gaming_icon_background"
                         android:gravity="center">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:src="@drawable/tele"
+                            android:alpha="1.0"
                             app:tint="@color/white" />
 
                     </LinearLayout>
-
 
                 </RelativeLayout>
 
-
+                <!-- Phone Button -->
                 <RelativeLayout
                     android:id="@+id/dailPhoneNumberLinearLayout"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
+                    android:layout_height="60dp"
                     android:layout_weight="1"
-                    android:background="@drawable/callbackkk"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/five">
-
+                    android:background="@drawable/gaming_contact_ripple"
+                    android:gravity="center"
+                    android:padding="@dimen/activity_margin"
+                    android:elevation="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <LinearLayout
                         android:id="@+id/layout2"
-                        android:layout_width="45dp"
-                        android:layout_height="45dp"
-                        android:layout_centerVertical="true"
-                        android:layout_marginBottom="@dimen/activity_margin"
-                        android:background="@drawable/icon_background"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/gaming_icon_background"
                         android:gravity="center">
 
                         <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:src="@drawable/ch"
+                            android:alpha="1.0"
                             app:tint="@color/white" />
 
                     </LinearLayout>
-
-
-                    <TextView
-                        android:textAlignment="viewEnd"
-                        android:layout_alignParentEnd="true"
-                        android:layout_toRightOf="@+id/layout2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentRight="true"
-                        android:layout_marginTop="@dimen/activity_margin"
-                        android:fontFamily="@font/robotomedium"
-                        android:singleLine="true"
-                        android:text="Phone"
-                        android:textColor="@color/txt_color_other"
-                        android:textSize="@dimen/fields_txt" />
 
                     <TextView
                         android:id="@+id/dailNumber"
@@ -307,13 +289,12 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:fontFamily="@font/robotomedium"
-                        android:singleLine="true"
+                        android:maxLines="2"
                         android:text=""
                         android:textColor="@color/text_color2"
                         android:textSize="@dimen/contact_txt"
                         android:visibility="gone" />
                 </RelativeLayout>
-
 
             </LinearLayout>
 
@@ -322,40 +303,32 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:weightSum="2">
+                android:weightSum="3"
+                android:layout_marginTop="12dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp">
 
                 <LinearLayout
-
                     android:id="@+id/galideshwar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/gali_backk"
-                    android:padding="@dimen/activity_margin"
-                    android:visibility="gone">
+                    android:background="@drawable/modern_button_primary"
+                    android:padding="16dp"
+                    android:minHeight="70dp"
+                    android:visibility="visible"
+                    android:gravity="center">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-
-                        android:background="@drawable/gali_fronttt"
-                        android:drawableLeft="@drawable/ic_baseline_star_24"
-                        android:drawableRight="@drawable/ic_baseline_star_24"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/robotobold"
+                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
-
-                        android:paddingTop="@dimen/five"
-
-                        android:paddingBottom="@dimen/five"
-                        android:singleLine="true"
-                        android:text="Play Gali Deshawar"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/chat"
+                        android:maxLines="2"
+                        android:text="PLAY GALI DESHAWAR"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -363,33 +336,24 @@
                     android:id="@+id/layout_addpoint"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/gali_backk"
-                    android:padding="@dimen/activity_margin"
-                    android:visibility="visible">
+                    android:background="@drawable/modern_button_primary"
+                    android:padding="16dp"
+                    android:minHeight="70dp"
+                    android:visibility="visible"
+                    android:gravity="center">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-
-                        android:background="@drawable/gali_fronttt"
-                        android:drawableLeft="@drawable/ic_baseline_star_24"
-                        android:drawableRight="@drawable/ic_baseline_star_24"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/robotobold"
+                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
-
-                        android:paddingTop="@dimen/five"
-
-                        android:paddingBottom="@dimen/five"
-                        android:singleLine="true"
-                        android:text="Add point"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/chat"
+                        android:maxLines="2"
+                        android:text="ADD FUNDS"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -397,31 +361,24 @@
                     android:id="@+id/startLineLayout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/gali_backk"
-                    android:padding="@dimen/activity_margin"
-                    android:visibility="visible">
+                    android:background="@drawable/modern_button_primary"
+                    android:padding="16dp"
+                    android:minHeight="70dp"
+                    android:visibility="visible"
+                    android:gravity="center">
 
                     <TextView
                         android:id="@+id/txt_gamename"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:background="@drawable/gali_fronttt"
-                        android:drawableLeft="@drawable/ic_baseline_star_24"
-                        android:drawableRight="@drawable/ic_baseline_star_24"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/robotobold"
+                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
-                        android:paddingTop="@dimen/five"
-                        android:paddingBottom="@dimen/five"
-                        android:singleLine="true"
-                        android:text="Play Starline"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/chat"
+                        android:maxLines="2"
+                        android:text="PLAY STARLINE"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -431,37 +388,33 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:weightSum="2">
+                android:weightSum="2"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp">
 
                 <LinearLayout
                     android:id="@+id/btn_starline2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/gali_backk"
-                    android:padding="@dimen/activity_margin"
-                    android:visibility="visible">
+                    android:background="@drawable/modern_button_primary"
+                    android:padding="16dp"
+                    android:minHeight="70dp"
+                    android:visibility="visible"
+                    android:gravity="center">
 
                     <TextView
                         android:id="@+id/gamename2"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:background="@drawable/gali_fronttt"
-                        android:drawableLeft="@drawable/ic_baseline_star_24"
-                        android:drawableRight="@drawable/ic_baseline_star_24"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/robotobold"
+                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
-                        android:paddingTop="@dimen/five"
-                        android:paddingBottom="@dimen/five"
-                        android:singleLine="true"
-                        android:text="Play Gali Deshawar"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/chat"
+                        android:maxLines="2"
+                        android:text="KOLKATA FATAFAT"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -469,31 +422,24 @@
                     android:id="@+id/btn_starline3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/gali_backk"
-                    android:padding="@dimen/activity_margin"
-                    android:visibility="visible">
+                    android:background="@drawable/modern_button_primary"
+                    android:padding="16dp"
+                    android:minHeight="70dp"
+                    android:visibility="visible"
+                    android:gravity="center">
 
                     <TextView
                         android:id="@+id/gamename3"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:background="@drawable/gali_fronttt"
-                        android:drawableLeft="@drawable/ic_baseline_star_24"
-                        android:drawableRight="@drawable/ic_baseline_star_24"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/robotobold"
+                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
-                        android:paddingTop="@dimen/five"
-                        android:paddingBottom="@dimen/five"
-                        android:singleLine="true"
-                        android:text="Play Starline"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/chat"
+                        android:maxLines="2"
+                        android:text="MUMBAI FATAFAT"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -540,7 +486,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_marginLeft="@dimen/activity_margin"
-                        android:singleLine="true"
+                        android:maxLines="2"
                         android:text="Circle Game"
                         android:textColor="@color/white"
                         android:textSize="@dimen/contact_txt" />

@@ -267,7 +267,7 @@
                     android:layout_height="wrap_content"
                     android:text="Enter Verification Code"
                     android:textColor="@color/text_color2"
-                    android:fontFamily="@font/robotobold"
+                    android:fontFamily="@font/robotomedium"
                     android:textSize="@dimen/text_pin"
                     android:visibility="visible" />
 

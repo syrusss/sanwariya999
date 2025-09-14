@@ -34,7 +34,7 @@
                 android:layout_marginLeft="@dimen/activity_margin"
                 android:layout_toRightOf="@+id/iconswa"
                 android:text="aaaaaa"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:layout_marginRight="@dimen/activity_margin"
                 android:textColor="@color/text_color" />
             <TextView
@@ -43,7 +43,7 @@
                 android:layout_below="@+id/transection_title"
                 android:id="@+id/history_bat_date"
                 android:textColor="@color/text_color"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginRight="5dp"
                 android:gravity="end"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:text=""
                 android:textColor="@color/text_color"
                 android:textStyle="bold" />
@@ -71,7 +71,7 @@
             <TextView
                 android:layout_marginLeft="@dimen/activity_margin"
                 android:textSize="@dimen/time"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:layout_marginRight="@dimen/activity_margin"
                 android:visibility="visible"
                 android:id="@+id/history_bat_number"
@@ -84,7 +84,7 @@
             <TextView
                 android:layout_marginLeft="@dimen/activity_margin"
                 android:textSize="@dimen/time"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:layout_marginRight="@dimen/activity_margin"
                 android:visibility="visible"
                 android:id="@+id/history_trasection_id"

@@ -6,92 +6,58 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_home"
-            android:icon="@drawable/home"
-            android:title="@string/menu_home" />
+            android:icon="@drawable/user"
+            android:title="User Profile" />
         <item
-            android:visible="false"
-            android:id="@+id/nav_manageBank"
-            android:icon="@drawable/bank"
-            android:title="Manage Bank Details" />
+            android:id="@+id/nav_wallet_history"
+            android:icon="@drawable/wallet_icon"
+            android:title="Wallet" />
         <item
-            android:visible="false"
-            android:id="@+id/nav_managePayment"
-            android:icon="@drawable/payment_icon"
-            android:title="Manage Payment" />
-        <item
-            android:visible="false"
-            android:id="@+id/nav_addFunds"
-            android:icon="@drawable/payment_icon"
-            android:title="Add Point" />
-
-
-        <item
-            android:visible="false"
-            android:id="@+id/nav_transferFunds"
-            android:icon="@drawable/transfer"
-            android:title="Transfer Point" />
-
-        <item
-            android:visible="false"
             android:id="@+id/nav_withdrawFunds"
             android:icon="@drawable/withdraw_icon"
-            android:title="Withdraw Points" />
-
-
+            android:title="Withdraw" />
         <item
-            android:id="@+id/nav_changePassword"
-            android:icon="@drawable/privacy"
-            android:title="Change Password" />
-
+            android:id="@+id/nav_winning_history"
+            android:icon="@drawable/history_icon"
+            android:title="Win History" />
         <item
             android:id="@+id/nav_bidHistory"
             android:icon="@drawable/bh"
             android:title="Bid History" />
-
-        <item
-            android:id="@+id/nav_winning_history"
-            android:icon="@drawable/history_icon"
-            android:title="Winning History" />
-
-        <item
-            android:visible="false"
-            android:id="@+id/nav_wallet_history"
-            android:icon="@drawable/wallet_icon"
-            android:title="Wallet History" />
-
         <item
             android:id="@+id/nav_gameRate"
-            android:icon="@drawable/ruppe_icon"
-            android:title="Game Rate" />
-        <item
-            android:id="@+id/nav_howToPlay"
-            android:icon="@drawable/ic_play_button"
-            android:title="How To Play" />
-        <item
-            android:id="@+id/nav_contactUs"
-            android:icon="@drawable/contactus_icon"
-            android:title="Contact Us" />
-
+            android:icon="@drawable/rateicon"
+            android:title="Game Rates" />
         <item
             android:id="@+id/nav_share"
             android:icon="@drawable/share_icon"
-            android:title="Share" />
+            android:title="Offers" />
         <item
-            android:id="@+id/nav_RateApp"
-            android:icon="@drawable/rateicon"
-            android:title="Rate App" />
-
-
+            android:id="@+id/nav_contactUs"
+            android:icon="@drawable/contactus_icon"
+            android:title="Messages" />
         <item
-            android:visible="false"
+            android:id="@+id/nav_howToPlay"
+            android:icon="@drawable/ic_play_button"
+            android:title="Support" />
+        <item
             android:id="@+id/nav_Refer"
             android:icon="@drawable/reffer_icon"
-            android:title="Refer Earn" />
-
+            android:title="Invite Friends" />
+        <item
+            android:id="@+id/nav_changePassword"
+            android:icon="@drawable/privacy"
+            android:title="Settings" />
+        <item
+            android:id="@+id/nav_language"
+            android:icon="@drawable/ic_baseline_language_24"
+            android:title="@string/language" />
+    </group>
+    
+    <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_logout"
             android:icon="@drawable/logout_icon"
-            android:title="Logout" />
-
+            android:title="Sign Out" />
     </group>
 </menu>

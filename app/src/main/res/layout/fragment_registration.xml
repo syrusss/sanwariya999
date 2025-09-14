@@ -294,7 +294,7 @@
                     android:layout_centerHorizontal="true"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_fifteen"
-                    android:fontFamily="@font/robotobold"
+                    android:fontFamily="@font/robotomedium"
                     android:text="Enter Verification Code"
                     android:textColor="@color/text_color2"
                     android:textSize="@dimen/text_pin"

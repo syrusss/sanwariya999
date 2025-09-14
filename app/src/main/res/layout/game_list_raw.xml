@@ -4,26 +4,76 @@
     android:id="@+id/game_list_linear_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/five"
-    app:cardElevation="2dp">
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/white">
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/market_back">
+                android:background="@drawable/modern_game_card_background"
+                android:padding="16dp">
 
+
+                <LinearLayout
+                    android:id="@+id/layoutBetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/market_open_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/robotomedium"
+                        android:gravity="center"
+                        android:text="OPEN BID"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:alpha="0.9" />
+
+                    <View
+                        android:layout_width="35dp"
+                        android:layout_height="1dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/white"
+                        android:alpha="0.5" />
+
+                    <TextView
+                        android:id="@+id/market_close_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/robotomedium"
+                        android:gravity="center"
+                        android:text="CLOSE BID"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:alpha="0.9" />
+
+                </LinearLayout>
 
                 <TextView
-
                     android:id="@+id/market_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/padding_twenty"
-                    android:fontFamily="@font/robotomedium"
-                    android:maxLines="2"
+                    android:layout_below="@+id/layoutBetting"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:fontFamily="@font/robotobold"
+                    android:maxLines="1"
+                    android:ellipsize="end"
                     android:text="Game Name"
-                    android:textColor="@color/text_color"
-                    android:textSize="@dimen/chat"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -32,11 +82,11 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/market_name"
                     android:layout_centerHorizontal="true"
-                    android:layout_marginTop="@dimen/activity_margin"
+                    android:layout_marginTop="8dp"
                     android:fontFamily="@font/robotomedium"
                     android:text="X-XX-XXX"
-                    android:textColor="@color/text_color"
-                    android:textSize="@dimen/edit_text"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -52,61 +102,50 @@
                     android:textStyle="bold" />
 
                 <LinearLayout
-                    android:id="@+id/layoutBetting"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="@dimen/five"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/market_open_time"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotobold"
-                        android:gravity="center"
-                        android:text="OPEN BID"
-                        android:textColor="@color/text_color2"
-                        android:textSize="12dp" />
-
-
-                    <TextView
-
-                        android:id="@+id/market_close_time"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentRight="true"
-                        android:layout_marginLeft="@dimen/margin_fifteen"
-                        android:fontFamily="@font/robotobold"
-                        android:gravity="center"
-                        android:text="CLOSE BID"
-                        android:textColor="@color/text_color2"
-                        android:textSize="12dp" />
-
-
-                </LinearLayout>
-
-                <TextView
                     android:id="@+id/market_betting_status_title"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_below="@+id/layoutBetting"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/market_close"
-                    android:fontFamily="@font/robotomedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/modern_status_background"
+                    android:orientation="horizontal"
                     android:gravity="center"
-                    android:text="Market \n close"
-                    android:textColor="@color/text_color"
-                    android:textSize="@dimen/betting_time" />
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:minWidth="60dp">
+                    
+                    <View
+                        android:id="@+id/status_dot"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:background="@drawable/status_dot_running"
+                        android:layout_marginEnd="6dp" />
+                    
+                    <TextView
+                        android:id="@+id/status_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Running"
+                        android:textColor="@android:color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/robotomedium"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+                </LinearLayout>
 
 
                 <RelativeLayout
                     android:id="@+id/img_graph"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_below="@+id/market_winning_number"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:background="@color/chartt">
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/modern_button_primary"
+                    android:gravity="center_vertical">
 
                     <ImageView
 
@@ -125,18 +164,19 @@
                         android:layout_height="wrap_content"
                         android:layout_centerInParent="true"
                         android:fontFamily="@font/robotomedium"
-                        android:text="click here to open chart"
-                        android:textColor="@color/text_color"
-                        android:textSize="@dimen/edit_text" />
+                        android:text="Click Here To Open Chart"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/edit_text"
+                        android:alpha="1.0" />
 
 
                 </RelativeLayout>
 
                 <RelativeLayout
                     android:id="@+id/layoutIngg"
-                    android:layout_marginTop="@dimen/margin_fifteen"
                     android:layout_alignParentRight="true"
-                    android:layout_marginRight="10dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="8dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content">
 

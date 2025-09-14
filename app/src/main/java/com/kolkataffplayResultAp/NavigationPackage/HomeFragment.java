@@ -124,7 +124,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.VISIBLE);
             startLineLayout.setVisibility(View.VISIBLE);
-            galideshwar.setVisibility(View.GONE);
+            galideshwar.setVisibility(View.VISIBLE);
             layout_addpoint.setVisibility(View.VISIBLE);
             fab.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.VISIBLE);
@@ -136,7 +136,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.GONE);
             startLineLayout.setVisibility(View.GONE);
-            galideshwar.setVisibility(View.GONE);
+            galideshwar.setVisibility(View.VISIBLE);
             layout_addpoint.setVisibility(View.GONE);
             fab.setVisibility(View.GONE);
             btnAddPoint.setVisibility(View.GONE);
@@ -279,7 +279,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
                 Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
                 vibrator.vibrate(500);
-                Toast.makeText(getActivity(), "Batting Closed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Betting Closed", Toast.LENGTH_SHORT).show();
             }
         }
         else if (v.getId() == R.id.roulatteGame)
@@ -465,9 +465,13 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         mobileNum=adminDetaisModels1.get(0).getMobile();
                         whatsappNumber=adminDetaisModels1.get(0).getWhatsappNumber();
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
-                        txt_gamename.setText(adminDetaisModels1.get(0).getGamename());
-                        gamename2.setText(adminDetaisModels1.get(0).getGamename2());
-                        gamename3.setText(adminDetaisModels1.get(0).getGamename3());
+                        txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
+                        gamename2.setText(adminDetaisModels1.get(0).getGamename2().toUpperCase());
+                        String game3Text = adminDetaisModels1.get(0).getGamename3().toUpperCase();
+                        if (game3Text.contains("FF")) {
+                            game3Text = game3Text.replace("FF", "FATAFAT");
+                        }
+                        gamename3.setText(game3Text);
                         if (HomePageActivity.member_status.equalsIgnoreCase("pending"))
                         {
                             txt_hometitle2.setText(adminDetaisModels.get(0).getPending_account_message());
@@ -556,6 +560,52 @@ catch (Exception e)
                 FetchDataRepository.profileDetails();
             }
         });
+    }
+
+    @Override
+    public void onPause()
+    {
+        super.onPause();
+        try
+        {
+            if(homePageSwipe != null)
+            {
+                homePageSwipe.setRefreshing(false);
+                homePageSwipe.setEnabled(false);
+            }
+        }
+        catch (Exception ignored) { }
+        try { if (progressBar != null) progressBar.hideDiaolg(); } catch (Exception ignored) { }
+    }
+
+    @Override
+    public void onResume()
+    {
+        super.onResume();
+        try
+        {
+            if(homePageSwipe != null)
+            {
+                homePageSwipe.setEnabled(true);
+            }
+        }
+        catch (Exception ignored) { }
+    }
+
+    @Override
+    public void onDestroyView()
+    {
+        try
+        {
+            if(homePageSwipe != null)
+            {
+                homePageSwipe.setOnRefreshListener(null);
+                homePageSwipe.setRefreshing(false);
+            }
+        }
+        catch (Exception ignored) { }
+        try { if (progressBar != null) progressBar.hideDiaolg(); } catch (Exception ignored) { }
+        super.onDestroyView();
     }
 }*/
 
@@ -686,7 +736,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.VISIBLE);
             startLineLayout.setVisibility(View.VISIBLE);
-            galideshwar.setVisibility(View.GONE);
+            galideshwar.setVisibility(View.VISIBLE);
             layout_addpoint.setVisibility(View.VISIBLE);
             fab.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.VISIBLE);
@@ -698,7 +748,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.GONE);
             startLineLayout.setVisibility(View.GONE);
-            galideshwar.setVisibility(View.GONE);
+            galideshwar.setVisibility(View.VISIBLE);
             layout_addpoint.setVisibility(View.GONE);
             fab.setVisibility(View.GONE);
             btnAddPoint.setVisibility(View.GONE);
@@ -857,7 +907,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
                 Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
                 vibrator.vibrate(500);
-                Toast.makeText(getActivity(), "Batting Closed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Betting Closed", Toast.LENGTH_SHORT).show();
             }
         }
         else if (v.getId() == R.id.roulatteGame)
@@ -1047,9 +1097,13 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         mobileNum=adminDetaisModels1.get(0).getMobile();
                         whatsappNumber=adminDetaisModels1.get(0).getWhatsappNumber();
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
-                        txt_gamename.setText(adminDetaisModels1.get(0).getGamename());
-                        gamename2.setText(adminDetaisModels1.get(0).getGamename2());
-                        gamename3.setText(adminDetaisModels1.get(0).getGamename3());
+                        txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
+                        gamename2.setText(adminDetaisModels1.get(0).getGamename2().toUpperCase());
+                        String game3Text = adminDetaisModels1.get(0).getGamename3().toUpperCase();
+                        if (game3Text.contains("FF")) {
+                            game3Text = game3Text.replace("FF", "FATAFAT");
+                        }
+                        gamename3.setText(game3Text);
 
                         // Re-apply rainbow effect after text change
                         applyRainbowEffect(txt_hometitle1);
@@ -1072,6 +1126,8 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             @Override
             public void onChanged(List<MarketListModel> marketListModels)
             {
+                System.out.println("🔍 HomeFragment: Market data received - " + (marketListModels != null ? marketListModels.size() : "null"));
+                
                 try {
                     progressBar.hideDiaolg();
                 }
@@ -1084,8 +1140,16 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 {
                     if(marketListModels.size()>0)
                     {
+                        System.out.println("🔍 HomeFragment: Setting market list with " + marketListModels.size() + " items");
                         marketList = marketListModels;
                         marketId = marketList.get(0).getMarketId();
+                        
+                        // Update UI immediately
+                        if (adapter != null) {
+                            adapter.setData(marketList);
+                            adapter.notifyDataSetChanged();
+                        }
+                        
                         AsyncTask.execute(new Runnable() {
                             @Override
                             public void run() {
@@ -1093,7 +1157,11 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                                 noteViewModel.InsertMarketDetailListTable(marketDetailsListTable);
                             }
                         });
+                    } else {
+                        System.out.println("❌ HomeFragment: Market list is empty");
                     }
+                } else {
+                    System.out.println("❌ HomeFragment: Market list is null");
                 }
             }
         });

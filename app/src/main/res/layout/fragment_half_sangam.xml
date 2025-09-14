@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/successWithdrawLable"
                 android:gravity="center"
-                android:text="Your Bat Successfully Done"
+                android:text="Bet Confirmed Successfully!"
                 android:textColor="@color/black"
                 android:textSize="15sp" />
 
@@ -238,7 +238,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:padding="15dp"
-                    android:text="Open Batting"
+                    android:text="Open Betting"
                     android:textColor="@color/white" />
 
             </RelativeLayout>

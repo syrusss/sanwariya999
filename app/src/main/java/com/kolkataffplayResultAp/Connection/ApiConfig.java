@@ -180,7 +180,7 @@ public interface ApiConfig
 
     @POST("starLineBat.php")
     @FormUrlEncoded
-    Call<DataResponse> setBattingStarLine(
+    Call<DataResponse> setBettingStarLine(
             @Field("member_id") String member_id,
             @Field("game_name") String game_name,
             @Field("game_id") String game_id,

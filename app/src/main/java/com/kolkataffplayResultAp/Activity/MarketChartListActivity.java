@@ -46,7 +46,7 @@ public class MarketChartListActivity extends AppCompatActivity
 
         webView.getSettings().setDisplayZoomControls(true);
         initWebView();
-        webView.loadUrl(AppConfig.BASE_URL+"chart.php?market_id="+marketid);
+        webView.loadUrl("http://matkajunction.online/AdminPanel/adminkolkataff/chart.php?market_id="+marketid);
     }
 
     public void showProgressDialog()

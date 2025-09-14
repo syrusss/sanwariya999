@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">ధన కల్యాణ MTK</string>
+    <string name="notification">నోటిఫికేషన్లు</string>
+    <string name="marketchart">మార్కెట్ చార్ట్</string>
+    <string name="gali_bid">గలి దేశావర్ బిడ్ చరిత్ర</string>
+
+    <string name="gali_winning">గలి దేశావర్ గెలుపు చరిత్ర</string>
+    <string name="game">గేమ్ వర్గాలు</string>
+    <string name="google_pay_tx">Google Pay నంబర్ నమోదు చేయండి</string>
+    <string name="paytm_txt">Paytm నంబర్ నమోదు చేయండి</string>
+    <string name="phonpe_txt">PhonePe నంబర్ నమోదు చేయండి</string>
+    <string name="googlepay">Google Pay</string>
+    <string name="gali">గలి దేశావర్</string>
+    <string name="star">స్టార్ లైన్ గెలుపు చరిత్ర</string>
+    <string name="star_game_rate">స్టార్ లైన్ గేమ్ రేట్</string>
+    <string name="star_game_rate_history">స్టార్ లైన్ లావాదేవీ చరిత్ర</string>
+
+    <string name="my_wallet">వాలెట్</string>
+    <string name="wheel">రూలెట్ గెలుపు చరిత్ర</string>
+    <string name="wheel_his">రూలెట్ లావాదేవీ</string>
+    <string name="paytm">Paytm</string>
+    <string name="forgate_tex">పాస్‌వర్డ్ మర్చిపోయారా?</string>
+    <string name="phonepe">Phone Pe</string>
+    <string name="howtoplay">Google Play Store నుండి మా యాప్‌ను డౌన్‌లోడ్ చేయండి।
+                             మీ మొబైల్ నంబర్, వినియోగదారు పేరు, ఇమెయిల్ ఐడీతో నమోదు చేయండి।
+                             మొబైల్ నంబర్ పాస్‌వర్డ్ మరియు PIN కోడ్ ఉపయోగించి యాప్‌లో లాగిన్ చేయండి।
+                             గేమ్ రకాన్ని ఎంచుకోండి, నంబర్‌ను ఎంచుకోండి మరియు గేమ్‌ను ప్రారంభించండి।
+                             పాయింట్లను గెలవడానికి అవకాశం పొందండి</string>
+
+    <string name="hintPhoneNumber">ఫోన్ నంబర్ నమోదు చేయండి</string>
+
+    <string name="menu_home">హోమ్</string>
+    <string name="string_marquee"></string>
+    <string name="text_size">15</string>
+
+    <!-- Language Support -->
+    <string name="language">భాష</string>
+    <string name="select_language">భాషను ఎంచుకోండి</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_bengali">বাংলা</string>
+    <string name="language_telugu">తెలుగు</string>
+    <string name="language_marathi">मराठी</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_kannada">ಕನ್ನಡ</string>
+    <string name="language_odia">ଓଡ଼ିଆ</string>
+    <string name="language_punjabi">ਪੰਜਾਬੀ</string>
+    <string name="language_malayalam">മലയാളം</string>
+    <string name="language_assamese">অসমীয়া</string>
+    
+    <!-- Common UI Strings -->
+    <string name="ok">సరే</string>
+    <string name="cancel">రద్దు</string>
+    <string name="save">సేవ్</string>
+    <string name="close">మూసివేయి</string>
+    <string name="back">వెనుకకు</string>
+    <string name="next">తదుపరి</string>
+    <string name="previous">మునుపటి</string>
+    <string name="done">పూర్తయింది</string>
+    <string name="yes">అవును</string>
+    <string name="no">కాదు</string>
+    <string name="loading">లోడ్ అవుతోంది...</string>
+    <string name="error">లోపం</string>
+    <string name="success">విజయం</string>
+    <string name="warning">హెచ్చరిక</string>
+    <string name="info">సమాచారం</string>
+    
+    <!-- Navigation Menu -->
+    <string name="menu_dashboard">డాష్‌బోర్డ్</string>
+    <string name="menu_profile">ప్రొఫైల్</string>
+    <string name="menu_settings">సెట్టింగ్‌లు</string>
+    <string name="menu_help">సహాయం</string>
+    <string name="menu_about">గురించి</string>
+    <string name="menu_logout">లాగ్‌అవుట్</string>
+    <string name="menu_contact">సంప్రదించండి</string>
+    <string name="menu_share">యాప్‌ను షేర్ చేయండి</string>
+    <string name="menu_rate">యాప్‌ను రేట్ చేయండి</string>
+    
+    <!-- Wallet Related -->
+    <string name="wallet_balance">వాలెట్ బ్యాలెన్స్</string>
+    <string name="add_money">డబ్బు జోడించండి</string>
+    <string name="withdraw_money">డబ్బు తీసుకోండి</string>
+    <string name="transfer_money">డబ్బు బదిలీ</string>
+    <string name="transaction_history">లావాదేవీ చరిత్ర</string>
+    <string name="current_points">ప్రస్తుత పాయింట్లు</string>
+    <string name="my_transactions">నా లావాదేవీలు</string>
+    
+    <!-- Game Related -->
+    <string name="play_game">గేమ్ ఆడండి</string>
+    <string name="game_rules">గేమ్ నియమాలు</string>
+    <string name="winning_numbers">గెలిచే నంబర్లు</string>
+    <string name="bet_amount">బెట్ మొత్తం</string>
+    <string name="select_number">నంబర్‌ను ఎంచుకోండి</string>
+    <string name="place_bet">బెట్ వేయండి</string>
+    
+    <!-- Login/Registration -->
+    <string name="login">లాగిన్</string>
+    <string name="register">నమోదు</string>
+    <string name="username">వినియోగదారు పేరు</string>
+    <string name="password">పాస్‌వర్డ్</string>
+    <string name="confirm_password">పాస్‌వర్డ్‌ను నిర్ధారించండి</string>
+    <string name="email">ఇమెయిల్</string>
+    <string name="mobile_number">మొబైల్ నంబర్</string>
+    <string name="forgot_password">పాస్‌వర్డ్ మర్చిపోయారా?</string>
+    <string name="create_account">ఖాతా సృష్టించండి</string>
+    <string name="already_have_account">ఇప్పటికే ఖాతా ఉందా?</string>
+    <string name="dont_have_account">ఖాతా లేదా?</string>
+    <string name="apply">వర్తింపజేయండి</string>
+    <string name="language_changed_successfully">భాష విజయవంతంగా మార్చబడింది</string>
+
+</resources>

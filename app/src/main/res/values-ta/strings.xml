@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">தன கல்யாண MTK</string>
+    <string name="notification">அறிவிப்புகள்</string>
+    <string name="marketchart">மார்க்கெட் சார்ட்</string>
+    <string name="gali_bid">கலி தேசாவர் பிட் வரலாறு</string>
+
+    <string name="gali_winning">கலி தேசாவர் வெற்றி வரலாறு</string>
+    <string name="game">விளையாட்டு வகைகள்</string>
+    <string name="google_pay_tx">Google Pay எண்ணை உள்ளிடவும்</string>
+    <string name="paytm_txt">Paytm எண்ணை உள்ளிடவும்</string>
+    <string name="phonpe_txt">PhonePe எண்ணை உள்ளிடவும்</string>
+    <string name="googlepay">Google Pay</string>
+    <string name="gali">கலி தேசாவர்</string>
+    <string name="star">ஸ்டார் லைன் வெற்றி வரலாறு</string>
+    <string name="star_game_rate">ஸ்டார் லைன் விளையாட்டு விகிதம்</string>
+    <string name="star_game_rate_history">ஸ்டார் லைன் பரிவர்த்தனை வரலாறு</string>
+
+    <string name="my_wallet">பணப்பை</string>
+    <string name="wheel">ரூலெட் வெற்றி வரலாறு</string>
+    <string name="wheel_his">ரூலெட் பரிவர்த்தனை</string>
+    <string name="paytm">Paytm</string>
+    <string name="forgate_tex">கடவுச்சொல் மறந்துவிட்டீர்களா?</string>
+    <string name="phonepe">Phone Pe</string>
+    <string name="howtoplay">Google Play Store-இலிருந்து எங்கள் ஆப்-ஐ பதிவிறக்கவும்।
+                             உங்கள் மொபைல் எண், பயனர் பெயர், மின்னஞ்சல் ஐடி மூலம் பதிவு செய்யவும்।
+                             மொபைல் எண் கடவுச்சொல் மற்றும் PIN குறியீடு பயன்படுத்தி ஆப்பில் உள்நுழையவும்।
+                             விளையாட்டு வகையைத் தேர்ந்தெடுக்கவும், எண்ணைத் தேர்ந்தெடுக்கவும், விளையாட்டைத் தொடங்கவும்।
+                             புள்ளிகளை வெல்வதற்கான வாய்ப்பைப் பெறுங்கள்</string>
+
+    <string name="hintPhoneNumber">தொலைபேசி எண்ணை உள்ளிடவும்</string>
+
+    <string name="menu_home">முகப்பு</string>
+    <string name="string_marquee"></string>
+    <string name="text_size">15</string>
+
+    <!-- Language Support -->
+    <string name="language">மொழி</string>
+    <string name="select_language">மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_bengali">বাংলা</string>
+    <string name="language_telugu">తెలుగు</string>
+    <string name="language_marathi">मराठी</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_kannada">ಕನ್ನಡ</string>
+    <string name="language_odia">ଓଡ଼ିଆ</string>
+    <string name="language_punjabi">ਪੰਜਾਬੀ</string>
+    <string name="language_malayalam">മലയാളം</string>
+    <string name="language_assamese">অসমীয়া</string>
+    
+    <!-- Common UI Strings -->
+    <string name="ok">சரி</string>
+    <string name="cancel">ரத்து</string>
+    <string name="save">சேமி</string>
+    <string name="close">மூடு</string>
+    <string name="back">பின்</string>
+    <string name="next">அடுத்து</string>
+    <string name="previous">முந்தைய</string>
+    <string name="done">முடிந்தது</string>
+    <string name="yes">ஆம்</string>
+    <string name="no">இல்லை</string>
+    <string name="loading">ஏற்றுகிறது...</string>
+    <string name="error">பிழை</string>
+    <string name="success">வெற்றி</string>
+    <string name="warning">எச்சரிக்கை</string>
+    <string name="info">தகவல்</string>
+    
+    <!-- Navigation Menu -->
+    <string name="menu_dashboard">டாஷ்போர்டு</string>
+    <string name="menu_profile">சுயவிவரம்</string>
+    <string name="menu_settings">அமைப்புகள்</string>
+    <string name="menu_help">உதவி</string>
+    <string name="menu_about">பற்றி</string>
+    <string name="menu_logout">வெளியேறு</string>
+    <string name="menu_contact">தொடர்பு கொள்ளுங்கள்</string>
+    <string name="menu_share">ஆப் பகிரவும்</string>
+    <string name="menu_rate">ஆப் மதிப்பிடவும்</string>
+    
+    <!-- Wallet Related -->
+    <string name="wallet_balance">பணப்பை இருப்பு</string>
+    <string name="add_money">பணம் சேர்க்கவும்</string>
+    <string name="withdraw_money">பணம் எடுக்கவும்</string>
+    <string name="transfer_money">பணம் மாற்றவும்</string>
+    <string name="transaction_history">பரிவர்த்தனை வரலாறு</string>
+    <string name="current_points">தற்போதைய புள்ளிகள்</string>
+    <string name="my_transactions">எனது பரிவர்த்தனைகள்</string>
+    
+    <!-- Game Related -->
+    <string name="play_game">விளையாட்டு விளையாடுங்கள்</string>
+    <string name="game_rules">விளையாட்டு விதிகள்</string>
+    <string name="winning_numbers">வெற்றி எண்கள்</string>
+    <string name="bet_amount">பந்தயத் தொகை</string>
+    <string name="select_number">எண்ணைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="place_bet">பந்தயம் வைக்கவும்</string>
+    
+    <!-- Login/Registration -->
+    <string name="login">உள்நுழைய</string>
+    <string name="register">பதிவு</string>
+    <string name="username">பயனர் பெயர்</string>
+    <string name="password">கடவுச்சொல்</string>
+    <string name="confirm_password">கடவுச்சொல்லை உறுதிப்படுத்தவும்</string>
+    <string name="email">மின்னஞ்சல்</string>
+    <string name="mobile_number">மொபைல் எண்</string>
+    <string name="forgot_password">கடவுச்சொல் மறந்துவிட்டீர்களா?</string>
+    <string name="create_account">கணக்கு உருவாக்கவும்</string>
+    <string name="already_have_account">ஏற்கனவே கணக்கு உள்ளதா?</string>
+    <string name="dont_have_account">கணக்கு இல்லையா?</string>
+    <string name="apply">பயன்படுத்தவும்</string>
+    <string name="language_changed_successfully">மொழி வெற்றிகரமாக மாற்றப்பட்டது</string>
+
+</resources>

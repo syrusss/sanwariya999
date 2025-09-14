@@ -119,8 +119,8 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
         else
         {
                 holder.marketName.setText(model.getMarketName());
-                holder.marketOpenTime.setText("Open " +  model.getMarketOpenTime());
-                holder.marketCloseTime.setText("Close " + model.getMarketCloseTime());
+                holder.marketOpenTime.setText("Open - " +  formatTime(model.getMarketOpenTime()));
+                holder.marketCloseTime.setText("Close - " + formatTime(model.getMarketCloseTime()));
                 bettingStatus = model.getMarketActiveStatus();
                 market_type_string = model.getMarket_type();
                 holder.img_graph.setOnClickListener(onClickListener);
@@ -134,9 +134,10 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
 
 
                 if (bettingStatus.equalsIgnoreCase("Active") || bettingStatus.equalsIgnoreCase("active")) {
-                    holder.marketBettingStatus.setText("Market \n Running");
-                    holder.marketBettingStatus.setTextColor(ContextCompat.getColor(context,R.color.white));
-                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_open));
+                    holder.marketBettingStatusText.setText("Running");
+                    holder.marketBettingStatusText.setTextColor(ContextCompat.getColor(context,R.color.white));
+                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_running_modern));
+                    holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_running));
 
 //                    holder.layoutStatusBack.setBackgroundColor(Color.parseColor("#4C8E4E"));
                     holder.img_play.setVisibility(View.VISIBLE);
@@ -144,19 +145,20 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
 
 
                 } else if (bettingStatus.equalsIgnoreCase("Close") || bettingStatus.equalsIgnoreCase("close")) {
-                    holder.marketBettingStatus.setText("Close \n Time");
-//                    holder.marketBettingStatus.setTextColor(Color.parseColor("#FF2B2B"));
-                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_close));
-                    holder.marketBettingStatus.setTextColor(ContextCompat.getColor(context,R.color.text_color));
+                    holder.marketBettingStatusText.setText("Closed");
+                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
+                    holder.marketBettingStatusText.setTextColor(ContextCompat.getColor(context,R.color.white));
+                    holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));
 
                     holder.img_play.setVisibility(View.VISIBLE);
                     holder.starLinestop.setVisibility(View.GONE);
 
 
                 } else if (bettingStatus.equalsIgnoreCase("Removed") || bettingStatus.equalsIgnoreCase("betting")) {
-                    holder.marketBettingStatus.setText("Market \n Close");
-                    holder.marketBettingStatus.setTextColor(Color.parseColor("#FFFFFF"));
-                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_close));
+                    holder.marketBettingStatusText.setText("Closed");
+                    holder.marketBettingStatusText.setTextColor(Color.parseColor("#FFFFFF"));
+                    holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
+                    holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));
 
 //                    holder.layoutStatusBack.setBackgroundColor(Color.parseColor("#E32011"));
 
@@ -202,6 +204,22 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
         return marketList.size();
     }
 
+    // Method to format time with proper AM/PM capitalization
+    private String formatTime(String time) {
+        if (time == null || time.isEmpty()) {
+            return time;
+        }
+        
+        // Convert to proper case: "11:15 am" -> "11:15 AM"
+        if (time.toLowerCase().contains("am")) {
+            return time.toLowerCase().replace("am", "AM");
+        } else if (time.toLowerCase().contains("pm")) {
+            return time.toLowerCase().replace("pm", "PM");
+        }
+        
+        return time;
+    }
+
     public static class Holder extends RecyclerView.ViewHolder {
         TextView marketName,marketWinningNumber,marketOpenTime,marketCloseTime;
         TextView timer;
@@ -209,7 +227,9 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
         CountDownTimer counttimer;
         RelativeLayout img_graph;
         LinearLayout layout_relative;
-      TextView marketBettingStatus;
+        LinearLayout marketBettingStatus;
+        TextView marketBettingStatusText;
+        View marketBettingStatusDot;
 //        Shimmer shimmer;
         ImageView img_play,starLinestop;
         RelativeLayout layoutStatusBack;
@@ -220,6 +240,8 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
             marketOpenTime = itemView.findViewById(R.id.market_open_time);
             marketCloseTime = itemView.findViewById(R.id.market_close_time);
             marketBettingStatus = itemView.findViewById(R.id.market_betting_status_title);
+            marketBettingStatusText = itemView.findViewById(R.id.status_text);
+            marketBettingStatusDot = itemView.findViewById(R.id.status_dot);
             game_list_linear_layout =itemView.findViewById(R.id.game_list_linear_layout);
             img_graph =itemView.findViewById(R.id.img_graph);
             timer = itemView.findViewById(R.id.timer);

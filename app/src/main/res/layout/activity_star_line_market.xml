@@ -92,7 +92,7 @@
         android:textColor="@color/text_color"
         android:textSize="@dimen/chat"
         android:layout_margin="@dimen/activity_margin"
-        android:fontFamily="@font/robotobold"/>
+        android:fontFamily="@font/robotomedium"/>
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"

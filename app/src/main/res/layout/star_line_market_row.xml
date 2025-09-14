@@ -41,7 +41,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
-                android:fontFamily="@font/robotobold"
+                android:fontFamily="@font/robotomedium"
                 android:text="10:00 am"
                 android:textColor="@color/text_color"
                 android:textSize="@dimen/txt_info"
@@ -91,19 +91,42 @@
 
         </RelativeLayout>
 
-        <TextView
+        <LinearLayout
             android:id="@+id/starLineGameStatus"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="@dimen/activity_margin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/activity_margin"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/market_close"
-            android:fontFamily="@font/robotomedium"
+            android:layout_marginTop="-25dp"
+            android:background="@drawable/market_closed_modern"
+            android:orientation="horizontal"
             android:gravity="center"
-            android:text="Market \n close"
-            android:textColor="@color/text_color"
-            android:textSize="@dimen/betting_time" />
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:minWidth="60dp">
+            
+            <View
+                android:id="@+id/status_dot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:background="@drawable/status_dot_running"
+                android:layout_marginEnd="6dp" />
+            
+            <TextView
+                android:id="@+id/status_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Running"
+                android:textColor="@android:color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/robotomedium"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/playstarline"

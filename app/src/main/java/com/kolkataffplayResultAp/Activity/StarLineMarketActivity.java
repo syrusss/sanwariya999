@@ -105,14 +105,13 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
 
     }
     private void getRateListStarLine() {
-        progressBar.showDialog();
+        // Don't show progress bar here - let getGameList handle it
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.getStarLineRate(str_markettype);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
                 if (response.isSuccessful()) {
-                    progressBar.hideDiaolg();
                     status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success")) {
                         listRate = response.body().getStarLineRateModels();
@@ -132,7 +131,6 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
                 Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
-                progressBar.hideDiaolg();
             }
         });
     }
@@ -219,7 +217,17 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
 
     }
 
+    @Override
+    protected void onPause() {
+        try { if (progressBar != null) progressBar.hideDiaolg(); } catch (Exception ignored) { }
+        super.onPause();
+    }
 
+    @Override
+    protected void onStop() {
+        try { if (progressBar != null) progressBar.hideDiaolg(); } catch (Exception ignored) { }
+        super.onStop();
+    }
 
 
     public void mutablelivedata() {
@@ -245,6 +253,15 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
         mainViewModel.getstarlinemarketlist(str_markettype).observe(this, new Observer<List<StarLineMarketModel>>() {
             @Override
             public void onChanged(List<StarLineMarketModel> starLineMarketModels) {
+                // Hide progress bar when data is received (regardless of success/failure)
+                try {
+                    if (progressBar != null) {
+                        progressBar.hideDiaolg();
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                
                 if(starLineMarketModels!=null)
                 {
                     if(starLineMarketModels.size()>0)

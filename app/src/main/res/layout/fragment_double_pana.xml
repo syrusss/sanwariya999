@@ -44,7 +44,7 @@
                 android:id="@+id/succesWithdrawDiscription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Your Bat Successfully Done"
+                android:text="Bet Confirmed Successfully!"
                 android:layout_below="@id/successWithdrawLable"
                 android:gravity="center"
                 android:textSize="15sp"

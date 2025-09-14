@@ -163,13 +163,14 @@ public class FetchDataRepository {
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                if (response.isSuccessful()) {
+                if (response.isSuccessful() && response.body() != null) {
 
-                    if (response.body().getStatus().equalsIgnoreCase("success")) {
+                    if (response.body().getStatus() != null && response.body().getStatus().equalsIgnoreCase("success")) {
                         paymentdetailmodel.setValue(response.body().getMemberPaymentList());;
 
                     } else {
-                        Toast.makeText(context, "List Can't Fetch", Toast.LENGTH_SHORT).show();
+                        // Don't show error for payment details as it's not critical for dashboard
+                        // Toast.makeText(context, "List Can't Fetch", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -298,26 +299,34 @@ public class FetchDataRepository {
     }
     public static void marketListModel()
     {
-
+        // Add debugging
+        System.out.println("🔍 FetchDataRepository.marketListModel() called");
 
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.getMarketDetailsList();
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                System.out.println("🔍 Market API Response: " + response.isSuccessful());
                 if (response.isSuccessful()) {
                     String status = response.body().getStatus();
+                    System.out.println("🔍 Market API Status: " + status);
                     if (status.equalsIgnoreCase("success")) {
+                        System.out.println("🔍 Market List Size: " + response.body().getMarketList().size());
                         marketlistmodel.setValue(response.body().getMarketList());
                     } else {
+                        System.out.println("❌ Market API Error: " + response.body().getMessage());
                         Toast.makeText(context, "No Any Market", Toast.LENGTH_SHORT).show();
                     }
+                } else {
+                    System.out.println("❌ Market API Failed: " + response.code());
                 }
             }
 
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
-//                Toast.makeText(getContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                System.out.println("❌ Market API Network Error: " + t.getMessage());
+                Toast.makeText(context, "Network Connection Failure", Toast.LENGTH_SHORT).show();
             }
         });
 

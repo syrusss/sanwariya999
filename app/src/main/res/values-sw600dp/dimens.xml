@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation Drawer Dimensions for Tablets -->
+    <dimen name="nav_drawer_width">320dp</dimen>
+    <dimen name="nav_drawer_width_collapsed">64dp</dimen>
+    <dimen name="nav_drawer_header_height">180dp</dimen>
+</resources>

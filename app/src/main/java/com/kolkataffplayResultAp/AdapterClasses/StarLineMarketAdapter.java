@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -74,9 +75,9 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
             activeStatus = model.getActive_status();
             if(activeStatus.equalsIgnoreCase("active") || activeStatus.equalsIgnoreCase("Active"))
             {
-                holder.starLineGameStatus.setText("Market Running");
-//                holder.layoutStatusBack.setBackgroundColor(Color.parseColor("#4C8E4E"));
-                holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_open));
+                holder.starLineGameStatusText.setText("Running");
+                holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_running_modern));
+                holder.starLineGameStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_running));
 
                 holder.playstarline.setVisibility(View.VISIBLE);
                 holder.starLinestop.setVisibility(View.GONE);
@@ -85,8 +86,9 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
             }
             else if (activeStatus.equalsIgnoreCase("close") || activeStatus.equalsIgnoreCase("Close"))
             {
-                holder.starLineGameStatus.setText("Market Closed");
-                holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_close));
+                holder.starLineGameStatusText.setText("Closed");
+                holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
+                holder.starLineGameStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));
 
 //                holder.layoutStatusBack.setBackgroundColor(Color.parseColor("#E32011"));
                 holder.playstarline.setVisibility(View.GONE);
@@ -106,7 +108,10 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
     }
 
     public class Holder extends RecyclerView.ViewHolder {
-        TextView bettingTime,bettingDate,starLineWinningNumber,starLineGameStatus,timerRouletteMarket,txt_marketname;
+        TextView bettingTime,bettingDate,starLineWinningNumber,timerRouletteMarket,txt_marketname;
+        LinearLayout starLineGameStatus;
+        TextView starLineGameStatusText;
+        View starLineGameStatusDot;
         CardView layout;
         CountDownTimer counttimer;
         RelativeLayout layoutStatusBack;
@@ -117,6 +122,8 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
             bettingDate = itemView.findViewById(R.id.bettingDate);
             starLineWinningNumber = itemView.findViewById(R.id.starLineWinningNumber);
             starLineGameStatus = itemView.findViewById(R.id.starLineGameStatus);
+            starLineGameStatusText = itemView.findViewById(R.id.status_text);
+            starLineGameStatusDot = itemView.findViewById(R.id.status_dot);
             timerRouletteMarket = itemView.findViewById(R.id.timerRouletteMarket);
             layout = itemView.findViewById(R.id.startLineTopLayout);
 //            layoutStatusBack= itemView.findViewById(R.id.layoutStatusBack);

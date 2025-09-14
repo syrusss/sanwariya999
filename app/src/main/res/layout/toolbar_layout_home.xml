@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/toolbar"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="?attr/actionBarSize"
     android:background="@drawable/toolhome"
+    android:elevation="0dp"
     android:orientation="horizontal"
     app:contentInsetLeft="0dp"
-    app:elevation="0dp"
     app:contentInsetStart="0dp"
     app:contentInsetStartWithNavigation="0dp">
 
@@ -15,62 +15,77 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="5dp">
+
+        <TextView
+            android:id="@+id/toolbarTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="10dp"
+            android:text="Kolkata Fatafat"
+            android:singleLine="true"
+            android:textColor="@color/white"
+            android:textSize="@dimen/activity_vertical_margin"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/titleMarquee"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginRight="100dp"
             android:layout_centerVertical="true"
-            android:ellipsize="marquee"
-            android:fadingEdge="horizontal"
-            android:marqueeRepeatLimit="marquee_forever"
-            android:padding="10dp"
-            android:fontFamily="@font/robotobold"
-            android:scrollHorizontally="false"
+            android:layout_marginLeft="10dp"
+            android:text=""
             android:singleLine="true"
-            android:textSize="@dimen/text_pin"
-            android:textStyle="bold"
-            android:text="Kolkata Fatafat"
-            android:textColor="@color/white" />
+            android:textColor="@color/white"
+            android:textSize="@dimen/activity_vertical_margin"
+            android:textStyle="bold" />
+
         <ImageView
-            android:visibility="gone"
             android:id="@+id/notification_icon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_alignParentRight="true"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
             android:layout_centerVertical="true"
-            android:layout_marginRight="@dimen/marginTopTen"
-            android:src="@drawable/noti"
-            app:tint="@color/white" />
+            android:layout_marginRight="10dp"
+            android:layout_toLeftOf="@+id/wallet"
+            android:src="@drawable/noti_yellow" />
 
         <RelativeLayout
             android:id="@+id/layoutWallettt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
-            android:layout_toLeftOf="@+id/notification_icon">
+            android:layout_marginRight="10dp"
+            android:padding="5dp" />
+
+        <RelativeLayout
+            android:id="@+id/wallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="@dimen/activity_margin"
+            android:padding="5dp">
 
             <ImageView
                 android:id="@+id/wallet_icon"
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:layout_marginRight="10dp"
-                android:layout_toLeftOf="@+id/wallet_balanceToolbar"
-                android:src="@drawable/wh" />
+                android:layout_centerVertical="true"
+                android:src="@drawable/wh"/>
 
             <TextView
                 android:id="@+id/wallet_balanceToolbar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
-                android:layout_marginRight="05dp"
-                android:fontFamily="@font/robotobold"
-                android:singleLine="true"
+                android:layout_toRightOf="@+id/wallet_icon"
+                android:layout_marginLeft="5dp"
                 android:text=""
                 android:textColor="@color/white"
-                android:textSize="@dimen/game_title"
+                android:textSize="@dimen/time"
                 android:textStyle="bold" />
         </RelativeLayout>
+
     </RelativeLayout>
 </androidx.appcompat.widget.Toolbar>

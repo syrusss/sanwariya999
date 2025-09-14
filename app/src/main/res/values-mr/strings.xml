@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">धन कल्याण MTK</string>
+    <string name="notification">सूचना</string>
+    <string name="marketchart">मार्केट चार्ट</string>
+    <string name="gali_bid">गली देशावर बिड इतिहास</string>
+
+    <string name="gali_winning">गली देशावर जिंकण्याचा इतिहास</string>
+    <string name="game">गेम श्रेणी</string>
+    <string name="google_pay_tx">Google Pay नंबर प्रविष्ट करा</string>
+    <string name="paytm_txt">Paytm नंबर प्रविष्ट करा</string>
+    <string name="phonpe_txt">PhonePe नंबर प्रविष्ट करा</string>
+    <string name="googlepay">Google Pay</string>
+    <string name="gali">गली देशावर</string>
+    <string name="star">स्टार लाइन जिंकण्याचा इतिहास</string>
+    <string name="star_game_rate">स्टार लाइन गेम रेट</string>
+    <string name="star_game_rate_history">स्टार लाइन व्यवहार इतिहास</string>
+
+    <string name="my_wallet">वॉलेट</string>
+    <string name="wheel">रूलेट जिंकण्याचा इतिहास</string>
+    <string name="wheel_his">रूलेट व्यवहार</string>
+    <string name="paytm">Paytm</string>
+    <string name="forgate_tex">पासवर्ड विसरलात?</string>
+    <string name="phonepe">Phone Pe</string>
+    <string name="howtoplay">फक्त Google Play Store वरून आमचे अॅप डाउनलोड करा।
+                             आपला मोबाइल नंबर, वापरकर्ता नाव, ईमेल आयडी सह नोंदणी करा।
+                             मोबाइल नंबर पासवर्ड आणि PIN कोड वापरून अॅपमध्ये लॉग इन करा।
+                             गेम प्रकार निवडा, नंबर निवडा आणि गेम सुरू करा।
+                             पॉइंट्स जिंकण्याची संधी मिळवा</string>
+
+    <string name="hintPhoneNumber">फोन नंबर प्रविष्ट करा</string>
+
+    <string name="menu_home">होम</string>
+    <string name="string_marquee"></string>
+    <string name="text_size">15</string>
+
+    <!-- Language Support -->
+    <string name="language">भाषा</string>
+    <string name="select_language">भाषा निवडा</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_bengali">বাংলা</string>
+    <string name="language_telugu">తెలుగు</string>
+    <string name="language_marathi">मराठी</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_kannada">ಕನ್ನಡ</string>
+    <string name="language_odia">ଓଡ଼ିଆ</string>
+    <string name="language_punjabi">ਪੰਜਾਬੀ</string>
+    <string name="language_malayalam">മലയാളം</string>
+    <string name="language_assamese">অসমীয়া</string>
+    
+    <!-- Common UI Strings -->
+    <string name="ok">ठीक आहे</string>
+    <string name="cancel">रद्द करा</string>
+    <string name="save">जतन करा</string>
+    <string name="close">बंद करा</string>
+    <string name="back">मागे</string>
+    <string name="next">पुढे</string>
+    <string name="previous">मागील</string>
+    <string name="done">झाले</string>
+    <string name="yes">होय</string>
+    <string name="no">नाही</string>
+    <string name="loading">लोड होत आहे...</string>
+    <string name="error">त्रुटी</string>
+    <string name="success">यश</string>
+    <string name="warning">चेतावणी</string>
+    <string name="info">माहिती</string>
+    
+    <!-- Navigation Menu -->
+    <string name="menu_dashboard">डॅशबोर्ड</string>
+    <string name="menu_profile">प्रोफाइल</string>
+    <string name="menu_settings">सेटिंग्ज</string>
+    <string name="menu_help">मदत</string>
+    <string name="menu_about">बद्दल</string>
+    <string name="menu_logout">लॉग आउट</string>
+    <string name="menu_contact">संपर्क करा</string>
+    <string name="menu_share">अॅप शेअर करा</string>
+    <string name="menu_rate">अॅप रेट करा</string>
+    
+    <!-- Wallet Related -->
+    <string name="wallet_balance">वॉलेट बॅलन्स</string>
+    <string name="add_money">पैसे जोडा</string>
+    <string name="withdraw_money">पैसे काढा</string>
+    <string name="transfer_money">पैसे हस्तांतरित करा</string>
+    <string name="transaction_history">व्यवहार इतिहास</string>
+    <string name="current_points">सध्याचे पॉइंट्स</string>
+    <string name="my_transactions">माझे व्यवहार</string>
+    
+    <!-- Game Related -->
+    <string name="play_game">गेम खेळा</string>
+    <string name="game_rules">गेम नियम</string>
+    <string name="winning_numbers">जिंकणारे नंबर</string>
+    <string name="bet_amount">बेट रक्कम</string>
+    <string name="select_number">नंबर निवडा</string>
+    <string name="place_bet">बेट लावा</string>
+    
+    <!-- Login/Registration -->
+    <string name="login">लॉग इन</string>
+    <string name="register">नोंदणी</string>
+    <string name="username">वापरकर्ता नाव</string>
+    <string name="password">पासवर्ड</string>
+    <string name="confirm_password">पासवर्ड पुष्टी करा</string>
+    <string name="email">ईमेल</string>
+    <string name="mobile_number">मोबाइल नंबर</string>
+    <string name="forgot_password">पासवर्ड विसरलात?</string>
+    <string name="create_account">खाते तयार करा</string>
+    <string name="already_have_account">आधीपासून खाते आहे?</string>
+    <string name="dont_have_account">खाते नाही?</string>
+    <string name="apply">लागू करा</string>
+    <string name="language_changed_successfully">भाषा यशस्वीरित्या बदलली</string>
+
+</resources>

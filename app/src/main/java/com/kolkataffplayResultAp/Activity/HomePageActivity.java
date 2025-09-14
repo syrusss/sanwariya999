@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.text.Html;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -25,6 +26,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+
+import com.kolkataffplayResultAp.Base.BaseActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
@@ -37,6 +40,8 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.kolkataffplayResultAp.Models.AdminDetaisModel;
 import com.kolkataffplayResultAp.Mvvm.DataViewModel;
+import com.kolkataffplayResultAp.Dialogs.LanguageSelectionDialog;
+import com.kolkataffplayResultAp.Utils.LanguageManager;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.navigation.NavigationView;
@@ -69,7 +74,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 
-public class HomePageActivity extends AppCompatActivity implements View.OnClickListener
+public class HomePageActivity extends BaseActivity implements View.OnClickListener
 {
 
     private static final int SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR = 0;
@@ -98,6 +103,7 @@ public class HomePageActivity extends AppCompatActivity implements View.OnClickL
 
     String referid;
     String referstatus;
+    private LanguageManager languageManager;
     ImageView notification_icon,chat_icon;
     String token;
     private AppUpdateManager mAppUpdateManager;
@@ -113,6 +119,12 @@ public class HomePageActivity extends AppCompatActivity implements View.OnClickL
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_page);
+        
+        // Initialize language manager and apply current language
+        languageManager = LanguageManager.getInstance(this);
+        String currentLanguage = languageManager.getCurrentLanguage();
+        languageManager.updateLanguage(this, currentLanguage);
+        
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
         {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR); //For setting material color into black of the navigation bar
@@ -246,6 +258,24 @@ public class HomePageActivity extends AppCompatActivity implements View.OnClickL
         NavigationUI.setupActionBarWithNavController(
                 context, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+        
+        // Set up custom navigation listener AFTER NavigationUI setup
+        navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                int id = item.getItemId();
+                
+                if (id == R.id.nav_language) {
+                    android.util.Log.d("HomePageActivity", "Language menu item clicked");
+                    showLanguageSelectionDialog();
+                    drawer.closeDrawers();
+                    return true;
+                }
+                
+                // Let Navigation Component handle other items
+                return NavigationUI.onNavDestinationSelected(item, navController);
+            }
+        });
     }
 
     public static void setpendingmembernavigation()
@@ -262,6 +292,24 @@ public class HomePageActivity extends AppCompatActivity implements View.OnClickL
         NavigationUI.setupActionBarWithNavController(
                 context, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+        
+        // Set up custom navigation listener AFTER NavigationUI setup
+        navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                int id = item.getItemId();
+                
+                if (id == R.id.nav_language) {
+                    android.util.Log.d("HomePageActivity", "Language menu item clicked");
+                    showLanguageSelectionDialog();
+                    drawer.closeDrawers();
+                    return true;
+                }
+                
+                // Let Navigation Component handle other items
+                return NavigationUI.onNavDestinationSelected(item, navController);
+            }
+        });
     }
 
     public static void mutablelivedata()
@@ -495,20 +543,113 @@ public class HomePageActivity extends AppCompatActivity implements View.OnClickL
     }
 
 
-    public void showToast(String message)
+    public static void showToast(String message)
     {
-        Toast toast = Toast.makeText(getApplicationContext(),message , Toast.LENGTH_LONG);
-        View view = toast.getView();
+        try {
+            Toast toast = Toast.makeText(context, message, Toast.LENGTH_LONG);
+            View view = toast.getView();
 
-        //To change the Background of Toast
-        view.setBackgroundColor(Color.WHITE);
-        TextView text = (TextView) view.findViewById(android.R.id.message);
+            if (view != null) {
+                //To change the Background of Toast
+                view.setBackgroundColor(Color.WHITE);
+                TextView text = (TextView) view.findViewById(android.R.id.message);
 
-        //Shadow of the Of the Text Color
-        text.setShadowLayer(0, 0, 0, Color.TRANSPARENT);
-        text.setTextColor(Color.BLACK);
-        text.setTextSize(Integer.valueOf(getResources().getString(R.string.text_size)));
-        toast.show();
+                if (text != null) {
+                    //Shadow of the Of the Text Color
+                    text.setShadowLayer(0, 0, 0, Color.TRANSPARENT);
+                    text.setTextColor(Color.BLACK);
+                    text.setTextSize(Integer.valueOf(context.getResources().getString(R.string.text_size)));
+                }
+            }
+            toast.show();
+        } catch (Exception e) {
+            // Fallback to simple toast if customization fails
+            android.util.Log.e("HomePageActivity", "Error showing custom toast: " + e.getMessage());
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private static void showLanguageSelectionDialog() {
+        android.util.Log.d("HomePageActivity", "Showing language selection dialog");
+        LanguageSelectionDialog dialog = new LanguageSelectionDialog(context, new LanguageSelectionDialog.OnLanguageSelectedListener() {
+            @Override
+            public void onLanguageSelected(String languageCode) {
+                android.util.Log.d("HomePageActivity", "Language selected: " + languageCode);
+                
+                // Apply the selected language immediately
+                LanguageManager languageManager = LanguageManager.getInstance(context);
+                languageManager.setLanguage(context, languageCode);
+                
+                // Update all UI elements immediately without restart
+                updateAllUIElements();
+                
+                // Show success message
+                showToast(context.getString(R.string.language_changed_successfully));
+                
+                android.util.Log.d("HomePageActivity", "Language changed successfully without restart");
+            }
+        });
+        
+        dialog.show();
+    }
+
+    private static void updateAllUIElements() {
+        try {
+            // Update navigation menu items
+            if (navigationView != null) {
+                // Clear and re-inflate menu to get updated strings
+                navigationView.getMenu().clear();
+                if (member_status != null && member_status.equalsIgnoreCase("Active")) {
+                    navigationView.inflateMenu(R.menu.activity_main_drawer);
+                } else {
+                    navigationView.inflateMenu(R.menu.activity_main_drawer_pending);
+                }
+            }
+
+            // Update toolbar title
+            if (context.titleMarquee != null) {
+                context.titleMarquee.setText(context.getString(R.string.string_marquee));
+            }
+
+            // Update wallet balance text
+            if (wallet_balanceToolbar != null) {
+                // This will be updated when data is refreshed
+            }
+
+            // Update all text views that use string resources
+            updateTextViewTexts();
+
+            // Force refresh of current fragment
+            refreshCurrentFragment();
+
+            android.util.Log.d("HomePageActivity", "All UI elements updated with new language");
+        } catch (Exception e) {
+            android.util.Log.e("HomePageActivity", "Error updating UI elements: " + e.getMessage());
+        }
+    }
+
+    private static void updateTextViewTexts() {
+        // Update any hardcoded text views that need language change
+        // This method can be expanded based on your specific UI elements
+    }
+
+    private static void refreshCurrentFragment() {
+        try {
+            // Get current fragment and refresh it
+            androidx.fragment.app.Fragment currentFragment = context.getSupportFragmentManager()
+                    .findFragmentById(R.id.nav_host_fragment);
+            
+            if (currentFragment != null) {
+                // Force the fragment to recreate its view
+                androidx.fragment.app.FragmentTransaction transaction = 
+                        context.getSupportFragmentManager().beginTransaction();
+                transaction.detach(currentFragment);
+                transaction.attach(currentFragment);
+                transaction.commit();
+            }
+        } catch (Exception e) {
+            android.util.Log.e("HomePageActivity", "Error refreshing fragment: " + e.getMessage());
+        }
     }
 
     public void logout()

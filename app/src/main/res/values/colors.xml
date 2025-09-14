@@ -8,15 +8,15 @@
     <color name="icon_color">#FF000000</color>
     <color name="icon_back">#fbad36</color>
 
-    <color name="background">#002844</color>
-    <color name="iconback">#01487b</color>
+    <color name="background">#f8f9fa</color>
+    <color name="iconback">#0d47a1</color>
 
 
 
     <color name="backother">#ff870d</color>
     <color name="details">#81a0b9</color>
 
-    <color name="chartt">#fbad36</color>
+    <color name="chartt">#e3f2fd</color>
 
 
 
@@ -66,7 +66,8 @@
 
 
     <color name="green_col">#4C8E4E</color>
-
-
+    
+    <!-- Orange color for navigation drawer icons -->
+    <color name="orange">#FF6B35</color>
 
 </resources>

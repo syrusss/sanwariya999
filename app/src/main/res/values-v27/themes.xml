@@ -20,7 +20,7 @@
         <item name="android:statusBarColor" tools:targetApi="l">@color/teal_200</item>
     </style>
     <style name="TitilliumWeb_Black" parent="android:Widget.TextView">
-        <item name="android:fontFamily">@font/robotolight</item>
+        <item name="android:fontFamily">@font/robotomedium</item>
     </style>
 
     <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">

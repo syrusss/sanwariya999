@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation Drawer Dimensions for Small Screens -->
+    <dimen name="nav_drawer_width">240dp</dimen>
+    <dimen name="nav_drawer_width_collapsed">48dp</dimen>
+    <dimen name="nav_drawer_header_height">140dp</dimen>
+</resources>

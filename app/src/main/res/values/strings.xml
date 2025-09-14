@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Kolkata Fatafat</string>
+    <string name="app_name">Dhan Kalyan MTK</string>
     <string name="notification">Notifications</string>
     <string name="marketchart">Market Chart</string>
     <string name="gali_bid">Gali Deshawar Bid History</string>
@@ -33,5 +33,82 @@
     <string name="menu_home">Home</string>
     <string name="string_marquee"></string>
     <string name="text_size">15</string>
+
+    <!-- Language Support -->
+    <string name="language">Language</string>
+    <string name="select_language">Select Language</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_bengali">বাংলা</string>
+    <string name="language_telugu">తెలుగు</string>
+    <string name="language_marathi">मराठी</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_kannada">ಕನ್ನಡ</string>
+    <string name="language_odia">ଓଡ଼ିଆ</string>
+    <string name="language_punjabi">ਪੰਜਾਬੀ</string>
+    <string name="language_malayalam">മലയാളം</string>
+    <string name="language_assamese">অসমীয়া</string>
+    
+    <!-- Common UI Strings -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="done">Done</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="loading">Loading...</string>
+    <string name="error">Error</string>
+    <string name="success">Success</string>
+    <string name="warning">Warning</string>
+    <string name="info">Info</string>
+    
+    <!-- Navigation Menu -->
+    <string name="menu_dashboard">Dashboard</string>
+    <string name="menu_profile">Profile</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_about">About</string>
+    <string name="menu_logout">Logout</string>
+    <string name="menu_contact">Contact Us</string>
+    <string name="menu_share">Share App</string>
+    <string name="menu_rate">Rate App</string>
+    
+    <!-- Wallet Related -->
+    <string name="wallet_balance">Wallet Balance</string>
+    <string name="add_money">Add Money</string>
+    <string name="withdraw_money">Withdraw Money</string>
+    <string name="transfer_money">Transfer Money</string>
+    <string name="transaction_history">Transaction History</string>
+    <string name="current_points">Current Points</string>
+    <string name="my_transactions">My Transactions</string>
+    
+    <!-- Game Related -->
+    <string name="play_game">Play Game</string>
+    <string name="game_rules">Game Rules</string>
+    <string name="winning_numbers">Winning Numbers</string>
+    <string name="bet_amount">Bet Amount</string>
+    <string name="select_number">Select Number</string>
+    <string name="place_bet">Place Bet</string>
+    
+    <!-- Login/Registration -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="email">Email</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="create_account">Create Account</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="apply">Apply</string>
+    <string name="language_changed_successfully">Language changed successfully</string>
 
 </resources>

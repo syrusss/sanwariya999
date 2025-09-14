@@ -82,12 +82,18 @@ ImageView layout_phonepe,layout_paytm,layout_googlepay;
         progressBar = new ProgressBar(this);
         recyclerView = findViewById(R.id.transectionHistoryRecycler);
         txtWalletBlnc=findViewById(R.id.txtWalletBlnc);
+        txt = findViewById(R.id.txt_history); // Initialize txt variable
         getListWinningHistory();
         finds();
         mutablelivedata();
     }
     private void getListWinningHistory()
     {
+        if (memberId == null || memberId.isEmpty()) {
+            Toast.makeText(this, "User not logged in properly", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
         progressBar.showDialog();
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.GetTransactionHistory(memberId);
@@ -106,8 +112,10 @@ ImageView layout_phonepe,layout_paytm,layout_googlepay;
                         adapter.notifyDataSetChanged();
                     }
                     else {
-                        txt.setText("No Any Transactions");
-                        txt.setVisibility(View.VISIBLE);
+                        if (txt != null) {
+                            txt.setText("No Any Transactions");
+                            txt.setVisibility(View.VISIBLE);
+                        }
                     }
                 }
             }
@@ -216,7 +224,10 @@ ImageView layout_phonepe,layout_paytm,layout_googlepay;
         phonePeSaveBtn.setOnClickListener(this);
     }
     private void updateno(String status,String mobileno) {
-
+            if (memberId == null || memberId.isEmpty()) {
+                Toast.makeText(this, "User not logged in properly", Toast.LENGTH_SHORT).show();
+                return;
+            }
             progressBar.showDialog();
             ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
             Call<DataResponse> call = apiConfig.updatePaytmDetails(memberId, status, mobileno);
