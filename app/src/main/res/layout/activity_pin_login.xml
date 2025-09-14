@@ -320,7 +320,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Back to Login"
-        android:textColor="@color/text_color"
+        android:textColor="#000000"
         android:textSize="@dimen/chat"
         android:visibility="visible" />
 
@@ -333,7 +333,7 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:text="Forgot Pin? "
-        android:textColor="@color/text_color"
+        android:textColor="#000000"
         android:textSize="@dimen/chat"
         android:textStyle="bold" />
 

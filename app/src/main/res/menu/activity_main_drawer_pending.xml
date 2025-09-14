@@ -18,10 +18,12 @@
 
 
 
+        <!-- Temporarily hidden Messages button
         <item
             android:id="@+id/nav_contactUs"
             android:icon="@drawable/contactus_icon"
             android:title="Contact Us" />
+        -->
 
         <item
             android:id="@+id/nav_language"

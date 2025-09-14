@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -37,7 +38,7 @@ public class ChangePasswordFragment extends Fragment implements View.OnClickList
     SharedPreferences sharedPreferences;
     String memberId;
     ProgressBar progressBar;
- LinearLayout layout;
+ ScrollView layout;
  ImageView imgoldpass,imgnewpass,imgCnewpass;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -126,12 +127,12 @@ public class ChangePasswordFragment extends Fragment implements View.OnClickList
         if (v.getId() == R.id.imgoldpass) {
 
             if(edt_OldPassword.getTransformationMethod().equals(PasswordTransformationMethod.getInstance())){
-                imgoldpass.setImageResource(R.drawable.checkedd);
+                imgoldpass.setImageResource(R.drawable.ic_visibility);
                 //Show Password
                 edt_OldPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
             }
             else{
-                imgoldpass.setImageResource(R.drawable.uncheckedd);
+                imgoldpass.setImageResource(R.drawable.ic_visibility_off);
                 //Hide Password
                 edt_OldPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
             }
@@ -141,12 +142,12 @@ public class ChangePasswordFragment extends Fragment implements View.OnClickList
         if (v.getId() == R.id.imgnewpass) {
 
             if(edt_NewPassword.getTransformationMethod().equals(PasswordTransformationMethod.getInstance())){
-                imgnewpass.setImageResource(R.drawable.checkedd);
+                imgnewpass.setImageResource(R.drawable.ic_visibility);
                 //Show Password
                 edt_NewPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
             }
             else{
-                imgnewpass.setImageResource(R.drawable.uncheckedd);
+                imgnewpass.setImageResource(R.drawable.ic_visibility_off);
                 //Hide Password
                 edt_NewPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
             }
@@ -157,12 +158,12 @@ public class ChangePasswordFragment extends Fragment implements View.OnClickList
         if (v.getId() == R.id.imgCnewpass) {
 
             if(edt_ConfirmNewPassword.getTransformationMethod().equals(PasswordTransformationMethod.getInstance())){
-                imgCnewpass.setImageResource(R.drawable.checkedd);
+                imgCnewpass.setImageResource(R.drawable.ic_visibility);
                 //Show Password
                 edt_ConfirmNewPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
             }
             else{
-                imgCnewpass.setImageResource(R.drawable.uncheckedd);
+                imgCnewpass.setImageResource(R.drawable.ic_visibility_off);
                 //Hide Password
                 edt_ConfirmNewPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
             }

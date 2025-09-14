@@ -250,8 +250,8 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         mAppBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_home, R.id.nav_manageBank, R.id.nav_managePayment, R.id.nav_addFunds,R.id.nav_wallet_history,
                 R.id.nav_transferFunds, R.id.nav_withdrawFunds,
-                R.id.nav_changePassword, R.id.nav_bidHistory, R.id.nav_gameRate, R.id.nav_howToPlay, R.id.nav_contactUs,
-                R.id.nav_share, R.id.nav_RateApp, R.id.nav_logout,R.id.nav_winning_history,R.id.nav_Refer)
+                R.id.nav_changePassword, R.id.nav_bidHistory, R.id.nav_gameRate, R.id.nav_howToPlay,
+                R.id.nav_RateApp, R.id.nav_logout,R.id.nav_winning_history,R.id.nav_Refer)
                 .setDrawerLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(context, R.id.nav_host_fragment);
@@ -272,8 +272,12 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                     return true;
                 }
                 
-                // Let Navigation Component handle other items
-                return NavigationUI.onNavDestinationSelected(item, navController);
+                // Let Navigation Component handle other items and close drawer
+                boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
+                if (handled) {
+                    drawer.closeDrawers();
+                }
+                return handled;
             }
         });
     }
@@ -284,8 +288,8 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         navigationView.inflateMenu(R.menu.activity_main_drawer_pending);
         mAppBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_home,
-                R.id.nav_changePassword, R.id.nav_gameRate, R.id.nav_howToPlay, R.id.nav_contactUs,
-                R.id.nav_share, R.id.nav_RateApp, R.id.nav_logout)
+                R.id.nav_changePassword, R.id.nav_gameRate, R.id.nav_howToPlay,
+                R.id.nav_RateApp, R.id.nav_logout)
                 .setDrawerLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(context, R.id.nav_host_fragment);
@@ -306,8 +310,12 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                     return true;
                 }
                 
-                // Let Navigation Component handle other items
-                return NavigationUI.onNavDestinationSelected(item, navController);
+                // Let Navigation Component handle other items and close drawer
+                boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
+                if (handled) {
+                    drawer.closeDrawers();
+                }
+                return handled;
             }
         });
     }

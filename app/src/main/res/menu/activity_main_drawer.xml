@@ -28,14 +28,18 @@
             android:id="@+id/nav_gameRate"
             android:icon="@drawable/rateicon"
             android:title="Game Rates" />
+        <!-- Temporarily hidden Offers button
         <item
             android:id="@+id/nav_share"
             android:icon="@drawable/share_icon"
             android:title="Offers" />
+        -->
+        <!-- Temporarily hidden Messages button
         <item
             android:id="@+id/nav_contactUs"
             android:icon="@drawable/contactus_icon"
             android:title="Messages" />
+        -->
         <item
             android:id="@+id/nav_howToPlay"
             android:icon="@drawable/ic_play_button"
@@ -47,7 +51,7 @@
         <item
             android:id="@+id/nav_changePassword"
             android:icon="@drawable/privacy"
-            android:title="Settings" />
+            android:title="Change Password" />
         <item
             android:id="@+id/nav_language"
             android:icon="@drawable/ic_baseline_language_24"
