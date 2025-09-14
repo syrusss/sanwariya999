@@ -12,6 +12,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.LinearLayout;
+import com.google.android.material.button.MaterialButton;
 import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
@@ -39,8 +41,9 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
     EditText edt_withdrawPoints;
     String withdrawAmountString;
     String memberId;
-    TextView withdrawBtn;
-    RelativeLayout parentRelativeLayout, childRelativeLayout;
+    MaterialButton withdrawBtn;
+    RelativeLayout parentRelativeLayout;
+    LinearLayout childRelativeLayout;
     Button okay;
     ProgressBar progressBar;
     DataViewModel mainViewModel;
