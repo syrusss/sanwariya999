@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.widget.AppCompatButton;
+import com.google.android.material.button.MaterialButton;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,7 +43,7 @@ public class BidHistoryFragment extends Fragment implements View.OnClickListener
     TextView txt;
     View view;
     int year, month, dayOfMonth;
-    AppCompatButton showBidHistoryBtn;
+    MaterialButton showBidHistoryBtn;
     String memberId;
     RecyclerView recyclerView;
     LinearLayoutManager llm;

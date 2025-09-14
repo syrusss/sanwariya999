@@ -41,8 +41,8 @@ public class TransectionHistoryAdapter extends RecyclerView.Adapter<TransectionH
         if (trasectionType.equalsIgnoreCase("Add")) {
             holder.transection_title.setText(model.getTitle());
             String bat_amount = model.getTransaction_amount();
-            holder.batAmount.setText(bat_amount + " Points ");
-            holder.batAmount.setTextColor(Color.parseColor("#006400"));
+            holder.batAmount.setText("₹" + bat_amount + " Funds ");
+            holder.batAmount.setTextColor(Color.parseColor("#118ab2"));
             holder.batNumber.setText(model.getBat_number());
             holder.batTransectionId.setText(model.getTransaction_id());
             holder.batDate.setText(model.getTransaction_update_date());
@@ -50,7 +50,7 @@ public class TransectionHistoryAdapter extends RecyclerView.Adapter<TransectionH
         else if (trasectionType.equalsIgnoreCase("Sub")) {
             holder.transection_title.setText(model.getTitle());
             String bat_amount = model.getTransaction_amount();
-            holder.batAmount.setText(bat_amount + " Points ");
+            holder.batAmount.setText("₹" + bat_amount + " Funds ");
             holder.batAmount.setTextColor(Color.parseColor("#FF0000"));
             holder.batNumber.setText(model.getBat_number());
             holder.batTransectionId.setText(model.getTransaction_id());

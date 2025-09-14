@@ -206,7 +206,7 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
                 if (profileDetailListTables != null) {
                     if (profileDetailListTables.size() > 0) {
                         HomePageActivity.wallet_amt = profileDetailListTables.get(0).getProfileDetailsModals().get(0).getMember_wallet_balance();
-                        txtWalletBalance.setText(HomePageActivity.wallet_amt);
+                        txtWalletBalance.setText("₹" + HomePageActivity.wallet_amt);
                     }
                 }
             }

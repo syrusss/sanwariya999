@@ -77,7 +77,7 @@
                 android:text="100"
                 android:layout_marginTop="@dimen/activity_margin"
                 android:fontFamily="@font/robotobold"
-                android:textColor="@color/txt_color_other"
+                android:textColor="@color/white"
                 android:textSize="18dp" />
 
             <TextView
@@ -87,7 +87,7 @@
                 android:layout_below="@+id/txtWalletBlnc"
                 android:layout_centerHorizontal="true"
                 android:text="Current Point"
-                android:textColor="@color/txt_color_other"
+                android:textColor="@color/white"
                 android:fontFamily="@font/robotobold" />
 
             <LinearLayout
@@ -467,7 +467,7 @@
                     android:layout_height="wrap_content"
                     android:text="My Transactions"
                     android:textSize="@dimen/chat"
-                    android:textColor="@color/txt_color_other"/>
+                    android:textColor="@color/white"/>
                 <androidx.recyclerview.widget.RecyclerView
                     android:layout_marginTop="@dimen/activity_margin"
                     android:layout_margin="@dimen/five"

@@ -8,10 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.DatePicker;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.widget.AppCompatButton;
+import com.google.android.material.button.MaterialButton;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -41,7 +43,7 @@ public class WinningHistoryFrgment extends Fragment implements View.OnClickListe
     TextView txt;
     View view;
     int year, month, dayOfMonth;
-    AppCompatButton showBidHistoryBtn;
+    MaterialButton showBidHistoryBtn;
     String memberId;
     RecyclerView recyclerView;
     LinearLayoutManager llm;

@@ -168,7 +168,7 @@ ImageView layout_phonepe,layout_paytm,layout_googlepay;
                     if (profileDetailsModals.size() > 0) {
                         ProfileDetailListTable profileDetailListTable = new ProfileDetailListTable(profileDetailsModals);
 //                        wallet_balanceToolbar.setText(profileDetailListTable.getProfileDetailsModals().get(0).getMember_wallet_balance());
-                        txtWalletBlnc.setText(profileDetailListTable.getProfileDetailsModals().get(0).getMember_wallet_balance());
+                        txtWalletBlnc.setText("₹" + profileDetailListTable.getProfileDetailsModals().get(0).getMember_wallet_balance());
                     }
                 }
             }

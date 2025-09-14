@@ -217,11 +217,11 @@ public class PlayGaliDeshawarActivity extends AppCompatActivity implements View.
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Close"))
             {
-                intent = new Intent(getApplicationContext(), GameCategoriesActivity.class);
-                intent.putExtra("marketStatus", marketStatus);
-                intent.putExtra("marketId", marketId);
-                intent.putExtra("marketName", marketName);
-                startActivity(intent);
+                View view = (View) v.getTag(R.integer.game_list_recycler_position);
+                view.startAnimation(AnimationUtils.loadAnimation(getApplicationContext(), R.anim.shake));
+                Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator.vibrate(500);
+                Toast.makeText(getApplicationContext(), "Market is Closed", Toast.LENGTH_SHORT).show();
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Betting"))
             {

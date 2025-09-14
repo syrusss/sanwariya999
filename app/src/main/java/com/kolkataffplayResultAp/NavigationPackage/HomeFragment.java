@@ -113,7 +113,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         progressBar = new ProgressBar(getActivity());
         context = getActivity();
         init();
-        txtWalletBalance.setText("Available Points :"+HomePageActivity.wallet_amt);
+        txtWalletBalance.setText("Available Funds : ₹"+HomePageActivity.wallet_amt);
         serRecycleView();
         mutablelivedata();
 //        roomdatabase();
@@ -267,11 +267,11 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Close"))
             {
-                Intent intent = new Intent(context, GameCategoriesActivity.class);
-                intent.putExtra("marketStatus", marketStatus);
-                intent.putExtra("marketId", marketId);
-                intent.putExtra("marketName", marketName);
-                context.startActivity(intent);
+                View view = (View) v.getTag(R.integer.game_list_recycler_position);
+                view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
+                Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator.vibrate(500);
+                Toast.makeText(getActivity(), "Market is Closed", Toast.LENGTH_SHORT).show();
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Betting"))
             {
@@ -725,7 +725,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         progressBar = new ProgressBar(getActivity());
         context = getActivity();
         init();
-        txtWalletBalance.setText("Available Points :"+HomePageActivity.wallet_amt);
+        txtWalletBalance.setText("Available Funds : ₹"+HomePageActivity.wallet_amt);
         serRecycleView();
         mutablelivedata();
 //        roomdatabase();
@@ -895,11 +895,11 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Close"))
             {
-                Intent intent = new Intent(context, GameCategoriesActivity.class);
-                intent.putExtra("marketStatus", marketStatus);
-                intent.putExtra("marketId", marketId);
-                intent.putExtra("marketName", marketName);
-                context.startActivity(intent);
+                View view = (View) v.getTag(R.integer.game_list_recycler_position);
+                view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
+                Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator.vibrate(500);
+                Toast.makeText(getActivity(), "Market is Closed", Toast.LENGTH_SHORT).show();
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Betting"))
             {

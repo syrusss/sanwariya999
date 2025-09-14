@@ -375,7 +375,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         mobile = data.getMember_mobile();
                         wallet_amt = data.getMember_wallet_balance();
                         FetchDataRepository.walletbalance.setValue(wallet_amt);
-                        wallet_balanceToolbar.setText(wallet_amt);
+                        wallet_balanceToolbar.setText("₹" + wallet_amt);
                         member_status = data.getMemberStatus();
                         navigationView.removeHeaderView(navigationView.getHeaderView(0));
                         View headerView = navigationView.inflateHeaderView(R.layout.navigation_view_header);

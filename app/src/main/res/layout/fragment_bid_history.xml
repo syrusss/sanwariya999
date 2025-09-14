@@ -1,105 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/background_main"
-    android:id="@+id/layout"
-    android:orientation="vertical"
+    android:fillViewport="true"
+    android:background="@color/background"
     tools:context=".NavigationPackage.BidHistoryFragment">
 
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:id="@+id/layout"
+    android:background="@color/background"
+    android:paddingTop="8dp"
+    android:paddingBottom="24dp">
+
+    <!-- Main Content Card -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        android:background="@color/white">
 
         <LinearLayout
-            android:padding="@dimen/activity_margin"
-            android:id="@+id/parentLayoutBidHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:id="@+id/parentLayoutBidHistory">
 
-
-
-            <TextView
-                android:layout_gravity="center"
+            <!-- Header Section -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="From Date"
-                android:fontFamily="@font/robotomedium"
-                android:textColor="@color/black" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
 
-            <TextView
-                android:gravity="center"
-                android:background="@drawable/telegramm"
-                android:layout_marginTop="@dimen/activity_margin"
-                android:id="@+id/dateFrom"
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/bh"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/circle_background"
+                    android:padding="6dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Bid History"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- From Date Section -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:padding="@dimen/activity_margin"
-                android:text="11/11/11"
-                android:textColor="@color/black"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="From Date"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
 
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    android:background="@color/white">
 
+                    <TextView
+                        android:id="@+id/dateFrom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="16dp"
+                        android:text="2025-09-14"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:background="@color/btn_back" />
 
+                </androidx.cardview.widget.CardView>
 
+            </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="To Date"
-                android:layout_marginTop="@dimen/margin_fifteen"
-                android:fontFamily="@font/robotomedium"
-                android:textColor="@color/black"
-
-                />
-
-
-            <TextView
-                android:id="@+id/dateTo"
+            <!-- To Date Section -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/activity_margin"
-                android:gravity="center"
-                android:background="@drawable/telegramm"
-                android:padding="@dimen/activity_margin"
-                android:text="11/11/11"
-                android:textColor="@color/black"
-                android:textStyle="bold"/>
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="To Date"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
 
-            <androidx.appcompat.widget.AppCompatButton
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    android:background="@color/white">
+
+                    <TextView
+                        android:id="@+id/dateTo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="16dp"
+                        android:text="2025-09-14"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:background="@color/btn_back" />
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <!-- Submit Button -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/showBidHistoryBtn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:layout_marginTop="@dimen/activity_margin"
-                android:background="@drawable/button"
-                android:text="Show History"
-                android:textColor="@color/btn_text" />
+                android:text="Submit"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="#10A116"
+                android:padding="16dp"
+                android:layout_marginTop="8dp"
+                app:cornerRadius="12dp" />
+
         </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
 
 
+
+    <!-- Results Section -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:layout_below="@+id/cardDate">
+        android:layout_margin="16dp"
+        android:padding="16dp">
+
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/bidHistoryRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/txt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/bidHistoryRecycler"/>
+            android:text="No Any Transaction Within Date"
+            android:gravity="center"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+            android:padding="24dp"
+            android:visibility="gone" />
+
     </RelativeLayout>
-    <TextView
-        android:id="@+id/txt"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="No Any Transaction With in Date"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="15sp"
-        android:visibility="gone"/>
+
 </LinearLayout>
+
+</ScrollView>
