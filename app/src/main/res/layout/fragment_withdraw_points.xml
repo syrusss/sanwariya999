@@ -252,6 +252,19 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+            <!-- Withdrawal Time Notice -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Note: Withdrawals are allowed only between 08:30 AM and 10:00 AM."
+                android:textColor="#FF0000"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp" />
+
             <!-- Send Request Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/withdrawBtn"
