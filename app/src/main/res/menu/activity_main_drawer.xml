@@ -43,7 +43,7 @@
         <item
             android:id="@+id/nav_howToPlay"
             android:icon="@drawable/ic_play_button"
-            android:title="Support" />
+            android:title="How to Play" />
         <item
             android:id="@+id/nav_Refer"
             android:icon="@drawable/reffer_icon"

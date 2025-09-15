@@ -39,6 +39,7 @@ public class HowToPlayFragment extends Fragment {
         youtube_link=view.findViewById(R.id.youtube_link);
         txt_Desc=view.findViewById(R.id.txt_Desc);
         layout=view.findViewById(R.id.layout);
+        View aboutTile = view.findViewById(R.id.aboutTile);
 
         layout.setOnClickListener(new View.OnClickListener()
         {
@@ -55,6 +56,19 @@ public class HowToPlayFragment extends Fragment {
 
             }
         });
+
+        // Open landing page when About tile is tapped
+        if (aboutTile != null) {
+            aboutTile.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://matkajunction.online/LandingPage/Index.html"));
+                        startActivity(intent);
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
 
         youtube_link.setOnClickListener(new View.OnClickListener()
         {
