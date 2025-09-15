@@ -27,8 +27,9 @@
                 android:id="@+id/toolbarTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
                 android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="110dp"
                 android:text="WALLET"
                 android:singleLine="true"
                 android:textAllCaps="true"
@@ -53,11 +54,11 @@
                     android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textStyle="bold"
-                    android:textSize="11sp"
-                    android:paddingLeft="10dp"
-                    android:paddingRight="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp"/>
+                    android:textSize="10sp"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"/>
             </RelativeLayout>
 
         </RelativeLayout>
@@ -115,6 +116,7 @@
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
+                        android:layout_marginRight="@dimen/five"
                         android:gravity="center"
                         android:text="TRANSFER"
                         android:textStyle="bold"
@@ -130,6 +132,7 @@
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/five"
                         android:gravity="center"
                         android:text="WITHDRAW"
                         android:textStyle="bold"
