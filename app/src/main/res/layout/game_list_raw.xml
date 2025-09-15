@@ -17,7 +17,6 @@
                 android:background="@drawable/modern_game_card_background"
                 android:padding="16dp">
 
-
                 <LinearLayout
                     android:id="@+id/layoutBetting"
                     android:layout_width="match_parent"

@@ -73,7 +73,6 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
 
         withdrawBtn = view.findViewById(R.id.withdrawBtn);
         withdrawTxttime = view.findViewById(R.id.withdrawTxttime);
-
         withdrawBtn.setOnClickListener(this);
         childRelativeLayout = view.findViewById(R.id.childRelativeLayout);
         parentRelativeLayout = view.findViewById(R.id.parentRelativeLayout);

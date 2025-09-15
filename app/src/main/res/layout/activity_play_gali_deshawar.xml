@@ -31,18 +31,85 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-
-            <TextView
-                android:id="@+id/historyGaliDeshawar"
+            <!-- Move Delhi jodi section to top -->
+            <LinearLayout
+                android:id="@+id/banner_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Gali Deshawar Bid History"
-                android:gravity="center"
-                android:textSize="12sp"
-                android:padding="@dimen/activity_margin"
-                android:textColor="@color/list_back"
-                android:background="@drawable/routted_xml"
-                android:layout_margin="@dimen/five" />
+                android:orientation="vertical"
+                android:background="@drawable/banner_bg_dark_blue"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:id="@+id/txt_delhirate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Delhi Jodi: 10-100"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@android:color/white"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/txt_delhi_sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Bet 10 and Win Up to 100x!"
+                    android:textSize="13sp"
+                    android:textColor="@android:color/white"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- Two compact buttons side-by-side -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:layout_marginRight="@dimen/activity_margin"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/historyGaliDeshawar"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Bid History"
+                    android:gravity="center"
+                    android:textSize="12sp"
+                    android:textAllCaps="true"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="@android:color/black"
+                    android:background="@drawable/pill_button_yellow"/>
+
+                <Space
+                    android:layout_width="12dp"
+                    android:layout_height="1dp"/>
+
+                <TextView
+                    android:id="@+id/galiDeshawarWinningHistory"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Win History"
+                    android:gravity="center"
+                    android:textSize="12sp"
+                    android:textAllCaps="true"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="@android:color/black"
+                    android:background="@drawable/pill_button_green"/>
+
+            </LinearLayout>
 
 <!--
             <TextView
@@ -59,18 +126,6 @@
                 />
 -->
 
-            <TextView
-                android:id="@+id/galiDeshawarWinningHistory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Gali Deshawar Winning History"
-                android:gravity="center"
-                android:textSize="12sp"
-                android:padding="@dimen/activity_margin"
-                android:textColor="@color/list_back"
-                android:background="@drawable/routted_xml"
-                android:layout_margin="@dimen/five" />
-
         </LinearLayout>
 
 
@@ -82,33 +137,7 @@
 
 
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/relativeLayoutstar"
-        android:layout_below="@+id/toolbar">
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-
-                android:id="@+id/txt_delhirate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/fields_background"
-                android:text="GALI DESHAWAR MARKET"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:padding="@dimen/activity_margin"
-                android:gravity="center"
-                android:layout_margin="@dimen/activity_margin"/>
-
-        </LinearLayout>
-
-    </RelativeLayout>
+    <!-- removed old container for txt_delhirate (now at top) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycleViewGaliDwshawar"
         android:layout_width="match_parent"
