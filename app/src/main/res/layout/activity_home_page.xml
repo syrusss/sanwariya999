@@ -27,6 +27,8 @@
         app:itemIconTint="@color/orange"
         app:itemTextColor="@android:color/black"
         app:itemTextAppearance="@style/NavigationDrawerTextStyle"
+        app:itemHorizontalPadding="20dp"
+        app:itemMaxLines="2"
         app:menu="@menu/activity_main_drawer" />
 
 </androidx.drawerlayout.widget.DrawerLayout>
