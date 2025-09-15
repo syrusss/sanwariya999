@@ -11,16 +11,20 @@
         <item name="android:buttonBarPositiveButtonStyle">@style/DatePickerButtonStyle</item>
         <item name="android:buttonBarNegativeButtonStyle">@style/DatePickerButtonStyle</item>
         <item name="colorPrimaryVariant">@color/teal_200</item>
-        <item name="android:textViewStyle">@style/TitilliumWeb_Black</item>
+        <!-- Removed old header text style; using global below -->
         <item name="colorOnPrimary">@color/background</item>
         <!-- Secondary brand color. -->
         <item name="colorSecondary">@color/teal_200</item>
         <item name="colorSecondaryVariant">@color/teal_200</item>
         <item name="colorOnSecondary">@color/black</item>
         <item name="android:statusBarColor" tools:targetApi="l">@color/teal_200</item>
+        <!-- Global typography -->
+        <item name="android:textViewStyle">@style/GlobalSansText</item>
     </style>
-    <style name="TitilliumWeb_Black" parent="android:Widget.TextView">
-        <item name="android:fontFamily">@font/robotomedium</item>
+    <!-- Global TextView style for the whole app (API 27+) -->
+    <style name="GlobalSansText" parent="android:Widget.TextView">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/black</item>
     </style>
 
     <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">

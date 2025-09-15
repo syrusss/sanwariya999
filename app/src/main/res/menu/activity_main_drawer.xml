@@ -7,11 +7,11 @@
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/user"
-            android:title="User Profile" />
+            android:title="Dashboard" />
         <item
             android:id="@+id/nav_wallet_history"
             android:icon="@drawable/wallet_icon"
-            android:title="Wallet" />
+            android:title="Wallet History" />
         <item
             android:id="@+id/nav_withdrawFunds"
             android:icon="@drawable/withdraw_icon"
