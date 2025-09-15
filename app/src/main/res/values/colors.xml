@@ -67,6 +67,19 @@
 
     <color name="green_col">#4C8E4E</color>
     
+    <!-- Brand / Accent colors for payment UI refresh -->
+    <color name="phonepe_purple">#5F259F</color>
+    <color name="paytm_blue">#00BAF2</color>
+    <color name="gpay_blue">#1A73E8</color>
+    
+    <!-- Neutrals for cards and tabs -->
+    <color name="card_bg_light">#F5F7FA</color>
+    <color name="card_bg_gradient_start">#F7FAFF</color>
+    <color name="card_bg_gradient_end">#EEF4FF</color>
+    <color name="tab_stroke">#D6DFEA</color>
+    <color name="tab_bg">#FFFFFF</color>
+    <color name="shadow_tint">#1A000000</color>
+    
     <!-- Orange color for navigation drawer icons -->
     <color name="orange">#FF6B35</color>
 

@@ -64,10 +64,11 @@
 
 
     <LinearLayout
-            android:gravity="center"
+            android:gravity="top"
             android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:paddingTop="0dp">
 
             <TextView
                 android:id="@+id/txtWalletBlnc"
@@ -75,10 +76,11 @@
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
                 android:text="100"
-                android:layout_marginTop="@dimen/activity_margin"
+                android:layout_marginTop="0dp"
                 android:fontFamily="@font/robotobold"
                 android:textColor="@color/white"
-                android:textSize="18dp" />
+                android:textSize="18dp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/txtWallepts"
@@ -87,75 +89,159 @@
                 android:layout_below="@+id/txtWalletBlnc"
                 android:layout_centerHorizontal="true"
                 android:text="Current Point"
+                android:layout_marginTop="2dp"
                 android:textColor="@color/white"
-                android:fontFamily="@font/robotobold" />
+                android:fontFamily="@font/robotobold"
+                android:visibility="gone" />
 
             <LinearLayout
-                android:weightSum="2"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:layout_marginRight="@dimen/activity_margin"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:layout_marginBottom="@dimen/section_spacing_tight"
+                android:padding="0dp"
+                android:background="@drawable/tab_container_bg">
 
-                <TextView
-                    android:id="@+id/layout_transfer"
-                    android:padding="@dimen/activity_margin"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:background="@color/background"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_width="0dp"
-                    android:letterSpacing="0.2"
-                    android:textStyle="bold"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="TRANSFER"
-                    android:textSize="@dimen/chat"
-                    android:textColor="@color/text_color"/>
-                <TextView
-                    android:id="@+id/layout_withdraw"
-                    android:padding="@dimen/activity_margin"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:background="@color/chartt"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_width="0dp"
-                    android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:text="WITHDRAW"
-                    android:letterSpacing="0.2"
-                    android:textSize="@dimen/chat"
-                    android:textColor="@color/text_color"/>
+                    android:weightSum="2">
 
+                    <TextView
+                        android:id="@+id/layout_transfer"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="TRANSFER"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/chat"
+                        android:textColor="@color/black"
+                        android:background="@drawable/tab_selector"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:letterSpacing="0.2" />
+
+                    <TextView
+                        android:id="@+id/layout_withdraw"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="WITHDRAW"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/chat"
+                        android:textColor="@color/black"
+                        android:background="@drawable/tab_selector"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:letterSpacing="0.2" />
+                </LinearLayout>
             </LinearLayout>
         <LinearLayout
-            android:weightSum="3"
+            android:layout_marginLeft="@dimen/activity_margin"
+            android:layout_marginRight="@dimen/activity_margin"
+            android:layout_marginTop="@dimen/section_spacing_tight"
+            android:layout_marginBottom="@dimen/section_spacing_tight"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <ImageView
+            android:layout_height="wrap_content"
+            android:weightSum="3">
+
+            <LinearLayout
                 android:id="@+id/layout_phonepe"
-                android:layout_margin="@dimen/five"
-                android:layout_weight="1"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:src="@drawable/pa"/>
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginRight="@dimen/five"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:background="@drawable/pill_phonepe">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/phonepe2"/>
+                <TextView
+                    android:layout_marginLeft="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="none"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:text="PhonePe"/>
+            </LinearLayout>
 
-            <ImageView
+            <LinearLayout
                 android:id="@+id/layout_paytm"
-                android:padding="@dimen/activity_margin"
-                android:layout_margin="@dimen/five"
-                android:layout_weight="1"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:src="@drawable/paytmmmm"/>
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="@dimen/five"
+                android:layout_marginRight="@dimen/five"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:background="@drawable/pill_paytm">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/paytm_icon"/>
+                <TextView
+                    android:layout_marginLeft="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="none"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:text="Paytm"/>
+            </LinearLayout>
 
-
-            <ImageView
+            <LinearLayout
                 android:id="@+id/layout_googlepay"
-                android:padding="@dimen/activity_margin"
-                android:layout_margin="@dimen/five"
-                android:layout_weight="1"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:src="@drawable/gpayyyy"/>
-
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="@dimen/five"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:background="@drawable/pill_gpay">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/googlepay_icon"/>
+                <TextView
+                    android:layout_marginLeft="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:ellipsize="none"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:text="GPay"/>
+            </LinearLayout>
         </LinearLayout>
 
 
@@ -458,6 +544,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_below="@+id/cardMoneyInfo"
+                android:layout_marginTop="@dimen/section_spacing"
                 android:background="@color/white">
                 <TextView
                     android:layout_marginTop="@dimen/activity_margin"

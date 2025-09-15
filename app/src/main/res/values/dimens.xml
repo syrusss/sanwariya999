@@ -31,4 +31,8 @@
     <dimen name="nav_drawer_width">280dp</dimen>
     <dimen name="nav_drawer_width_collapsed">56dp</dimen>
     <dimen name="nav_drawer_header_height">160dp</dimen>
+
+	<!-- Unified spacing for sections if needed in future tweaks -->
+	<dimen name="section_spacing">12dp</dimen>
+	<dimen name="section_spacing_tight">8dp</dimen>
 </resources>

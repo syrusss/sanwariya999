@@ -48,7 +48,7 @@ public class WalletPageActivity extends AppCompatActivity implements View.OnClic
  LinearLayout layout_addFunds,layout_wallethistory,layout_bank
               ;
 TextView layout_transfer,layout_withdraw;
-ImageView layout_phonepe,layout_paytm,layout_googlepay;
+LinearLayout layout_phonepe,layout_paytm,layout_googlepay;
     TextView wallet_balanceToolbar;
     Toolbar toolbar;
     String status1;
