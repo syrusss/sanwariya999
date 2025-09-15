@@ -14,7 +14,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/modern_game_card_background"
+                android:background="@drawable/market_card_dark_blue"
                 android:padding="16dp">
 
                 <LinearLayout
