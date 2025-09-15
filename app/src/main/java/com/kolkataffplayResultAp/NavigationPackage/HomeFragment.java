@@ -174,6 +174,9 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         txt_gamename= view.findViewById(R.id.txt_gamename);
         gamename2= view.findViewById(R.id.gamename2);
         gamename3= view.findViewById(R.id.gamename3);
+        // Enforce required labels immediately (won't affect click/navigation)
+        if (gamename2 != null) gamename2.setText("ADD FUNDS");
+        if (gamename3 != null) gamename3.setText("KOLKATA FATAFAT");
         layout_addpoint.setOnClickListener(this);
         startLineLayout.setOnClickListener(this);
 
@@ -466,9 +469,13 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         whatsappNumber=adminDetaisModels1.get(0).getWhatsappNumber();
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
                         txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
-                        gamename2.setText(adminDetaisModels1.get(0).getGamename2().toUpperCase());
+                        // Left bottom button → Add Funds
+                        gamename2.setText("ADD FUNDS");
+                        // Right bottom button → Kolkata Fatafat
                         String game3Text = adminDetaisModels1.get(0).getGamename3().toUpperCase();
-                        if (game3Text.contains("FF")) {
+                        if (game3Text.contains("MUMBAI")) {
+                            game3Text = "KOLKATA FATAFAT";
+                        } else if (game3Text.contains("FF")) {
                             game3Text = game3Text.replace("FF", "FATAFAT");
                         }
                         gamename3.setText(game3Text);
@@ -698,7 +705,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
     public static String accountHolderNameString, accountNumberString, ifscCodeString,
             bankNameString, branchAddressString;
     public static List<PaymentDetailsModel> list1 = new ArrayList<>();
-    public static LinearLayout front_market,galideshwar,btn_starline2,btn_starline3;;
+    public static LinearLayout front_market,galideshwar,btn_starline2;
     public static String memberId;
     public static  List<TabGameList> list = new ArrayList<>();
     public static  String memberStatus;
@@ -740,7 +747,6 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             layout_addpoint.setVisibility(View.VISIBLE);
             fab.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.VISIBLE);
-            btn_starline3.setVisibility(View.VISIBLE);
             btnAddPoint.setVisibility(View.VISIBLE);
 
         }
@@ -753,7 +759,6 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             fab.setVisibility(View.GONE);
             btnAddPoint.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.GONE);
-            btn_starline3.setVisibility(View.GONE);
         }
         return view;
     }
@@ -809,9 +814,6 @@ public class HomeFragment extends Fragment implements View.OnClickListener
 
         btn_starline2 = view.findViewById(R.id.btn_starline2);
         btn_starline2.setOnClickListener(this);
-
-        btn_starline3 = view.findViewById(R.id.btn_starline3);
-        btn_starline3.setOnClickListener(this);
 
         noteViewModel.getmAllMarketList().observe(getActivity(), new Observer<List<MarketDetailsListTable>>() {
             @Override
@@ -945,19 +947,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 startActivity(intent);
             }
         }
-        else if (v.getId() == R.id.btn_starline3)
-        {
-            if (HomePageActivity.member_status.equalsIgnoreCase("pending"))
-            {
-                showToast(adminDetaisModels.get(0).getPending_account_message());
-            }
-            else
-            {
-                Intent intent = new Intent(getActivity(), StarLineMarketActivity.class);
-                intent.putExtra("MarketType","starline_market_two");
-                startActivity(intent);
-            }
-        }
+        
         else if (v.getId() == R.id.img_graph)
         {
             position = (Integer) v.getTag();
@@ -1098,12 +1088,10 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         whatsappNumber=adminDetaisModels1.get(0).getWhatsappNumber();
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
                         txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
-                        gamename2.setText(adminDetaisModels1.get(0).getGamename2().toUpperCase());
-                        String game3Text = adminDetaisModels1.get(0).getGamename3().toUpperCase();
-                        if (game3Text.contains("FF")) {
-                            game3Text = game3Text.replace("FF", "FATAFAT");
-                        }
-                        gamename3.setText(game3Text);
+                        // Force left bottom button to show "ADD FUNDS"
+                        gamename2.setText("ADD FUNDS");
+                        // Force right bottom button to show "KOLKATA FATAFAT"
+                        gamename3.setText("KOLKATA FATAFAT");
 
                         // Re-apply rainbow effect after text change
                         applyRainbowEffect(txt_hometitle1);
