@@ -71,7 +71,8 @@ public class HomeFragment extends Fragment implements View.OnClickListener
       public static int count = 30;
       public static TextView timer,txtWalletBalance,btnAddPoint;
       public static  View.OnClickListener onClickListener;
-      RelativeLayout linear_layoutWhatsapp,dailPhoneNumberLinearLayout;
+      LinearLayout linear_layoutWhatsapp;
+      RelativeLayout dailPhoneNumberLinearLayout;
  LinearLayout startLineLayout;
       public static  TextView chatWhatsappNumber;
       public static  TextView dailNumber;
@@ -99,7 +100,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
       public List<AdminDetaisModel> adminDetaisModels = new ArrayList<>();
       FloatingActionButton fab;
     public String telegramid;
-    RelativeLayout layoutTelegram;
+    LinearLayout layoutTelegram;
     TextView txt_gamename,gamename2,gamename3;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -690,7 +691,8 @@ public class HomeFragment extends Fragment implements View.OnClickListener
     public static int count = 30;
     public static TextView timer,txtWalletBalance,btnAddPoint;
     public static  View.OnClickListener onClickListener;
-    RelativeLayout linear_layoutWhatsapp,dailPhoneNumberLinearLayout;
+    LinearLayout linear_layoutWhatsapp;
+    RelativeLayout dailPhoneNumberLinearLayout;
     LinearLayout startLineLayout;
     public static  TextView chatWhatsappNumber;
     public static  TextView dailNumber;
@@ -717,7 +719,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
     public List<AdminDetaisModel> adminDetaisModels = new ArrayList<>();
     FloatingActionButton fab;
     public String telegramid;
-    RelativeLayout layoutTelegram;
+    LinearLayout layoutTelegram;
     TextView txt_gamename,gamename2,gamename3;
 
     @Override
