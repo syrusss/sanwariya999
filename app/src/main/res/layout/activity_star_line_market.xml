@@ -70,8 +70,7 @@
         </RelativeLayout>
     </androidx.appcompat.widget.Toolbar>
 
-
-
+    <!-- Starline Game Rate card moved to top -->
     <androidx.cardview.widget.CardView
         app:cardCornerRadius="@dimen/activity_margin"
         app:cardElevation="@dimen/five"
@@ -83,138 +82,98 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-    <TextView
-        android:id="@+id/txt_gamerate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Starline Game Rate"
-        android:layout_gravity="center"
-        android:textColor="@color/text_color"
-        android:textSize="@dimen/chat"
-        android:layout_margin="@dimen/activity_margin"
-        android:fontFamily="@font/robotomedium"/>
+            <TextView
+                android:id="@+id/txt_gamerate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Starline Game Rate"
+                android:layout_gravity="center"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/chat"
+                android:layout_margin="@dimen/activity_margin"
+                android:fontFamily="@font/robotomedium"/>
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/backother"/>
-
             <androidx.recyclerview.widget.RecyclerView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:id="@+id/starRateRecycler"
-                android:layout_below="@+id/relativeLayoutstar"
-                />
-
-
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
         </LinearLayout>
-
-
-
-
-
     </androidx.cardview.widget.CardView>
 
     <TextView
-        android:layout_below="@+id/historyStarLineBid"
+        android:id="@+id/starLineRate"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- GAME RESULT header -->
+    <TextView
         android:id="@+id/starlinemarket"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="GAME RESULT"
         android:letterSpacing="0.6"
         android:gravity="center"
-        android:fontFamily="@font/robotomedium"
-        android:textSize="14sp"
-        android:paddingTop="15dp"
-        android:paddingRight="10dp"
-        android:paddingLeft="10dp"
-        android:paddingBottom="15dp"
-        android:textColor="@color/list_back"
-        android:background="@drawable/routted_xml"
-        android:layout_margin="@dimen/five" />
+        android:textStyle="bold"
+        android:textAllCaps="true"
+        android:textSize="12sp"
+        android:includeFontPadding="false"
+        android:paddingTop="12dp"
+        android:paddingRight="12dp"
+        android:paddingLeft="12dp"
+        android:paddingBottom="12dp"
+        android:textColor="@android:color/white"
+        android:background="@drawable/modern_button_primary"
+        android:layout_marginLeft="@dimen/activity_margin"
+        android:layout_marginRight="@dimen/activity_margin"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp" />
 
+    <!-- Compact action buttons like Gali Deshawar (below GAME RESULT) -->
     <LinearLayout
-        android:weightSum="2"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginLeft="@dimen/activity_margin"
+        android:layout_marginRight="@dimen/activity_margin"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp">
 
         <TextView
             android:id="@+id/historyStarLineBid"
-            android:layout_weight="1"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
+            android:layout_weight="1"
             android:text="BID HISTORY"
             android:gravity="center"
-            android:textSize="14sp"
-            android:paddingTop="15dp"
-            android:paddingRight="10dp"
-            android:paddingLeft="10dp"
-            android:paddingBottom="15dp"
-            android:textColor="@color/text_color"
-            android:fontFamily="@font/robotolight"
-            android:background="@drawable/button"
-            android:layout_margin="@dimen/five" />
+            android:textSize="12sp"
+            android:textAllCaps="true"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:textColor="@android:color/black"
+            android:background="@drawable/pill_button_yellow"/>
+
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="1dp"/>
+
         <TextView
             android:id="@+id/starLineWinningNumberHistory"
-            android:layout_weight="1"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="WINNING HISTORY"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="WIN HISTORY"
             android:gravity="center"
-            android:textSize="14sp"
-            android:paddingTop="15dp"
-            android:paddingRight="10dp"
-            android:paddingLeft="10dp"
-            android:paddingBottom="15dp"
-            android:textColor="@color/text_color"
-            android:fontFamily="@font/robotolight"
-            android:background="@drawable/button"
-            android:layout_margin="@dimen/five" />
-
-
-
+            android:textSize="12sp"
+            android:textAllCaps="true"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:textColor="@android:color/black"
+            android:background="@drawable/pill_button_green"/>
     </LinearLayout>
-
-
-    <RelativeLayout
-        android:visibility="gone"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/relativeLayoutstar"
-        android:layout_below="@+id/toolbar">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:weightSum="2">
-
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/starLineRate"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/historyStarLineBid"
-                    android:layout_margin="@dimen/five"
-                    android:background="@drawable/routted_xml"
-                    android:drawableLeft="@drawable/ic_favoritesstar"
-                    android:drawableTint="@color/white"
-                    android:gravity="center"
-                    android:padding="@dimen/activity_margin"
-                    android:text="Star Line Game Rate"
-                    android:textColor="@color/list_back"
-                    android:textSize="12sp" />
-
-
-            </LinearLayout>
-        </LinearLayout>
-
-
-    </RelativeLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/starLineMarketRecyclerView"

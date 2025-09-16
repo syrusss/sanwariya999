@@ -338,7 +338,6 @@
                         android:id="@+id/txt_gamename"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:maxLines="1"
                         android:singleLine="true"
@@ -346,7 +345,7 @@
                         android:includeFontPadding="false"
                         android:text="Play Starline"
                         android:textColor="#042246"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -377,15 +376,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:maxLines="1"
                         android:singleLine="true"
                         android:ellipsize="none"
                         android:includeFontPadding="false"
-                        android:text="Gali Disawar"
+                        android:text="GALI DESAWAR"
                         android:textColor="#042246"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -428,7 +426,6 @@
                         android:id="@+id/gamename2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:maxLines="1"
                         android:singleLine="true"
@@ -436,7 +433,7 @@
                         android:includeFontPadding="false"
                         android:text="Add Funds"
                         android:textColor="#042246"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -468,7 +465,6 @@
                         android:id="@+id/gamename3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:maxLines="1"
                         android:singleLine="true"
@@ -476,7 +472,7 @@
                         android:includeFontPadding="false"
                         android:text="Kolkata Fatafat"
                         android:textColor="#042246"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>

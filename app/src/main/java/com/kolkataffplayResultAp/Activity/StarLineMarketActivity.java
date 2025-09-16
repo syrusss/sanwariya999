@@ -87,6 +87,12 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
         recyclerView = findViewById(R.id.starLineMarketRecyclerView);
         txt_gamerate = findViewById(R.id.txt_gamerate);
         recyclerViewRate = findViewById(R.id.starRateRecycler);
+        if (recyclerViewRate == null) {
+            recyclerViewRate = (RecyclerView) findViewById(R.id.starRateRecycler);
+        }
+        if (recyclerView == null) {
+            recyclerView = (RecyclerView) findViewById(R.id.starLineMarketRecyclerView);
+        }
         str_markettype= getIntent().getStringExtra("MarketType");
         starlinemarket= findViewById(R.id.starlinemarket);
         historyStarLineBid = findViewById(R.id.historyStarLineBid);
@@ -115,11 +121,13 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                     status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success")) {
                         listRate = response.body().getStarLineRateModels();
-                        llmm = new LinearLayoutManager(getApplicationContext());
-                        recyclerViewRate.setLayoutManager(llmm);
-                        adapterRate = new StarLineRateAdapter(getApplicationContext(), listRate);
-                        recyclerViewRate.setAdapter(adapterRate);
-                        adapterRate.notifyDataSetChanged();
+                        if (recyclerViewRate != null) {
+                            llmm = new LinearLayoutManager(getApplicationContext());
+                            recyclerViewRate.setLayoutManager(llmm);
+                            adapterRate = new StarLineRateAdapter(getApplicationContext(), listRate);
+                            recyclerViewRate.setAdapter(adapterRate);
+                            adapterRate.notifyDataSetChanged();
+                        }
                     }
 
                     else {
@@ -147,11 +155,13 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                     status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success")) {
                         list = response.body().getStarLineMarketList();
-                        llm = new LinearLayoutManager(getApplicationContext());
-                        recyclerView.setLayoutManager(llm);
-                        adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
-                        recyclerView.setAdapter(adapter);
-                        adapter.notifyDataSetChanged();
+                        if (recyclerView != null) {
+                            llm = new LinearLayoutManager(getApplicationContext());
+                            recyclerView.setLayoutManager(llm);
+                            adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
+                            recyclerView.setAdapter(adapter);
+                            adapter.notifyDataSetChanged();
+                        }
                     } else {
                         Toast.makeText(getApplicationContext(), "List Can't Fetch", Toast.LENGTH_SHORT).show();
                     }
@@ -267,11 +277,13 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                     if(starLineMarketModels.size()>0)
                     {
                         list=starLineMarketModels;
-                        llm = new LinearLayoutManager(getApplicationContext());
-                        recyclerView.setLayoutManager(llm);
-                        adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
-                        recyclerView.setAdapter(adapter);
-                        adapter.notifyDataSetChanged();
+                        if (recyclerView != null) {
+                            llm = new LinearLayoutManager(getApplicationContext());
+                            recyclerView.setLayoutManager(llm);
+                            adapter = new StarLineMarketAdapter(getApplicationContext(), list, onClickListener);
+                            recyclerView.setAdapter(adapter);
+                            adapter.notifyDataSetChanged();
+                        }
                     }
                 }
             }

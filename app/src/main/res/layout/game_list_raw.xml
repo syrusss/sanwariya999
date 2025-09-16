@@ -15,13 +15,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/market_card_dark_blue"
-                android:padding="16dp">
+                android:padding="12dp">
 
                 <LinearLayout
                     android:id="@+id/layoutBetting"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:orientation="horizontal">
 
@@ -29,11 +29,11 @@
                         android:id="@+id/market_open_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:text="OPEN BID"
                         android:textColor="@color/white"
                         android:textSize="12sp"
+                        android:textStyle="bold"
                         android:alpha="0.9" />
 
                     <View
@@ -49,11 +49,11 @@
                         android:id="@+id/market_close_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/robotomedium"
                         android:gravity="center"
                         android:text="CLOSE BID"
                         android:textColor="@color/white"
                         android:textSize="12sp"
+                        android:textStyle="bold"
                         android:alpha="0.9" />
 
                 </LinearLayout>
@@ -64,7 +64,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
                     android:layout_below="@+id/layoutBetting"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
                     android:fontFamily="@font/robotobold"
@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/market_name"
                     android:layout_centerHorizontal="true"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:fontFamily="@font/robotomedium"
                     android:text="X-XX-XXX"
                     android:textColor="@color/white"
@@ -140,16 +140,16 @@
                 <RelativeLayout
                     android:id="@+id/img_graph"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="32dp"
                     android:layout_below="@+id/market_winning_number"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="8dp"
                     android:background="@drawable/modern_button_primary"
                     android:gravity="center_vertical">
 
                     <ImageView
 
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:layout_marginStart="@dimen/five"
                         android:layout_marginTop="@dimen/five"
                         android:layout_marginEnd="@dimen/five"
@@ -162,10 +162,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerInParent="true"
-                        android:fontFamily="@font/robotomedium"
                         android:text="Click Here To Open Chart"
                         android:textColor="@color/white"
-                        android:textSize="@dimen/edit_text"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
                         android:alpha="1.0" />
 
 
@@ -181,15 +181,15 @@
 
                     <ImageView
                         android:id="@+id/img_play"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/playstarline" />
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_play_button" />
                     <ImageView
                         android:visibility="gone"
                         android:id="@+id/starLinestop"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/playstarline"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_play_button"
                         />
 
                 </RelativeLayout>

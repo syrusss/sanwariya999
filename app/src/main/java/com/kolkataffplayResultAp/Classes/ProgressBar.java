@@ -38,7 +38,17 @@ public class ProgressBar {
         dialog.show();
     }
     public void hideDiaolg(){
-        dialog.hide();
-        dialog.dismiss();
+        if (dialog != null) {
+            try {
+                if (dialog.isShowing()) {
+                    dialog.hide();
+                }
+                dialog.dismiss();
+            } catch (Exception ignored) {
+                // No-op: dialog may already be dismissed or window is gone
+            } finally {
+                dialog = null;
+            }
+        }
     }
 }
