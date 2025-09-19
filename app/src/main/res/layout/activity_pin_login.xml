@@ -91,7 +91,7 @@
         android:layout_centerInParent="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/page_back"
+        android:background="#042246"
         android:orientation="vertical">
         <com.poovam.pinedittextfield.CirclePinField
             android:id="@+id/edtPin"

@@ -18,7 +18,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="10:00 PM"
-            android:textColor="@color/list_back"
+            android:textColor="@color/black"
             android:textSize="20sp" />
 
         <TextView
@@ -28,7 +28,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="120-8"
-            android:textColor="@color/list_back"
+            android:textColor="@color/black"
             android:textSize="20sp"
 
 

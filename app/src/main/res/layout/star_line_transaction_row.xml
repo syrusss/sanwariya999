@@ -1,101 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
-    android:orientation="vertical">
+    app:cardElevation="6dp"
+    app:cardCornerRadius="14dp"
+    app:cardUseCompatPadding="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:layout_marginLeft="12dp"
+    android:layout_marginRight="12dp"
+    android:layout_marginBottom="12dp"
+    android:layout_marginTop="0dp">
 
     <LinearLayout
+        android:padding="14dp"
+        android:background="@drawable/transaction_card_bg"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
         android:orientation="vertical">
-
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="5dp"
-        android:background="@drawable/market_back"
-        android:orientation="vertical"
-        android:padding="10dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
+            <ImageView
+                android:id="@+id/iconswa"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentStart="true"
+                android:src="@drawable/wallet_icon" />
+
             <TextView
                 android:id="@+id/star_transection_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Title"
-                android:textColor="@color/text_color"
-                android:textStyle="bold" />
+                android:layout_toRightOf="@+id/iconswa"
+                android:layout_marginStart="12dp"
+                android:text="Added to Wallet"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="@android:color/white" />
 
             <TextView
                 android:id="@+id/star_history_bat_amount"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="5dp"
-                android:gravity="end"
-                android:text="120"
-                android:textColor="@color/text_color"
-                android:textStyle="bold" />
+                android:layout_alignParentEnd="true"
+                android:text="₹ 1,000"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#7CFFB1" />
         </RelativeLayout>
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp">
+            android:layout_marginTop="5dp">
 
             <TextView
                 android:id="@+id/star_history_bat_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12"
-                android:textColor="@color/text_color"
-                android:textStyle="bold" />
+                android:layout_marginStart="12dp"
+                android:text="Type: Credit"
+                android:textSize="12sp"
+                android:textColor="#CCFFFFFF" />
 
-
+            <TextView
+                android:id="@+id/star_history_trasection_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="ID: TXN123456789"
+                android:textSize="12sp"
+                android:textColor="#CCFFFFFF" />
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/star_history_trasection_id"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="5dp"
-            android:text="#gybhun567h"
-            android:textColor="@color/text_color" />
-
-        <TextView
             android:id="@+id/star_history_bat_date"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="2020-20-01"
-            android:textColor="@color/text_color" />
-
-        <!--        <TextView-->
-        <!--            android:id="@+id/star_history_bat_date"-->
-        <!--            android:layout_width="match_parent"-->
-        <!--            android:layout_height="wrap_content"-->
-        <!--            android:layout_marginTop="5dp"-->
-        <!--            android:text="2020-20-01"-->
-        <!--            android:textColor="@color/white" />-->
-    </LinearLayout>
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:textSize="12sp"
+            android:textColor="#E6FFFFFF"
+            android:text="12 Aug 2025 • Ref: TXN12345" />
 
     </LinearLayout>
 
-    <TextView
-        android:layout_centerInParent="true"
-        android:id="@+id/txt"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="No Any Transaction With in Date"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="15sp"
-        android:visibility="gone"/>
-</RelativeLayout>
+</androidx.cardview.widget.CardView>

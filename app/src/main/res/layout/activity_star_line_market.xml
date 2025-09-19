@@ -23,11 +23,21 @@
             android:layout_height="match_parent"
             android:padding="5dp">
 
+            <View
+                android:id="@+id/nav_spacer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"/>
+
             <TextView
                 android:id="@+id/toolbarTitle"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@id/nav_spacer"
+                android:layout_toLeftOf="@id/wallet"
+                android:gravity="center"
+                android:fontFamily="@font/robotobold"
                 android:text=""
                 android:singleLine="true"
                 android:textColor="@color/white"
@@ -43,7 +53,8 @@
                 android:layout_centerVertical="true"
                 android:layout_gravity="center"
                 android:layout_marginRight="@dimen/activity_margin"
-                android:padding="5dp">
+                android:padding="5dp"
+                android:minWidth="55dp">
 
                 <ImageView
                     android:visibility="gone"
@@ -86,7 +97,7 @@
                 android:id="@+id/txt_gamerate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Starline Game Rate"
+                android:text="Starline Game Rates"
                 android:layout_gravity="center"
                 android:textColor="@color/text_color"
                 android:textSize="@dimen/chat"
@@ -117,6 +128,7 @@
         android:text="GAME RESULT"
         android:letterSpacing="0.6"
         android:gravity="center"
+        android:fontFamily="@font/robotobold"
         android:textStyle="bold"
         android:textAllCaps="true"
         android:textSize="12sp"
@@ -149,6 +161,7 @@
             android:layout_weight="1"
             android:text="BID HISTORY"
             android:gravity="center"
+            android:fontFamily="@font/robotobold"
             android:textSize="12sp"
             android:textAllCaps="true"
             android:paddingLeft="12dp"
@@ -167,6 +180,7 @@
             android:layout_weight="1"
             android:text="WIN HISTORY"
             android:gravity="center"
+            android:fontFamily="@font/robotobold"
             android:textSize="12sp"
             android:textAllCaps="true"
             android:paddingLeft="12dp"

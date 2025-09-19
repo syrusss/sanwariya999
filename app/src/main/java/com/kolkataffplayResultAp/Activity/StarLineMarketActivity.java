@@ -303,12 +303,7 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                             ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+"");
 
 
-                        if(str_markettype.equalsIgnoreCase("starline_market"))
-                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename()+" Game Rates");
-                        else if(str_markettype.equalsIgnoreCase("starline_market_one"))
-                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename2()+" Game Rates");
-                        else if(str_markettype.equalsIgnoreCase("starline_market_two"))
-                            txt_gamerate.setText("View "+adminDetaisModels1.get(0).getGamename3()+" Game Rates");
+                        txt_gamerate.setText("Starline Game Rates");
 
 
                     }
