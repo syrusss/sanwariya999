@@ -6,10 +6,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.graphics.Typeface;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.style.StyleSpan;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -41,7 +46,7 @@ import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
     EditText mobileEdit,passwordEdit;
-    ImageView loginBtn;
+    TextView loginBtn;
     TextView registration,forgatePassword,txtwhatspno;
     String mobileNumString,passwordString;
     String status;
@@ -98,6 +103,14 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         toolbarAdminNumber = toolbarLogin.findViewById(R.id.toolbarAdminNumber);
         registration = findViewById(R.id.newRegistrationTextView);
         forgatePassword = findViewById(R.id.forgatePasswordTextView);
+        
+        // Make "SignUp" bold in the registration text
+        String fullText = "Don't have an account? SignUp Here";
+        SpannableString spannableString = new SpannableString(fullText);
+        int signUpStart = fullText.indexOf("SignUp");
+        int signUpEnd = signUpStart + "SignUp".length();
+        spannableString.setSpan(new StyleSpan(Typeface.BOLD), signUpStart, signUpEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        registration.setText(spannableString);
         //getTextValue edit text
         checkPassowrdShow = findViewById(R.id.checkPassowrd);
         checkPassowrdShow.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
