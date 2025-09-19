@@ -56,32 +56,63 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-            <RelativeLayout
-                android:visibility="visible"
-                android:id="@+id/layout_registration"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_centerInParent="true"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginStart="@dimen/activity_margin"
-                android:layout_marginTop="@dimen/activity_margin"
-                android:layout_marginEnd="@dimen/activity_margin"
-                android:layout_marginBottom="@dimen/activity_margin"
-                android:background="@drawable/page_back"
-                android:padding="@dimen/margin_fifteen"
-                android:orientation="vertical"
-               >
-
+                <RelativeLayout
+                    android:visibility="visible"
+                    android:id="@+id/layout_registration"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginStart="@dimen/activity_margin"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="@dimen/activity_margin"
+                    android:layout_marginBottom="@dimen/activity_margin"
+                    android:background="@drawable/page_back"
+                    android:paddingTop="40dp"
+                    android:paddingStart="@dimen/margin_fifteen"
+                    android:paddingEnd="@dimen/margin_fifteen"
+                    android:paddingBottom="@dimen/margin_fifteen"
+                    android:orientation="vertical"
+                   >
 
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_centerInParent="true">
 
+                    <!-- Title Heading -->
+                    <TextView
+                        android:id="@+id/titleHeading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="20dp"
+                        android:text="Welcome to ANNA 999"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_below="@+id/titleHeading"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="30dp"
+                        android:text="Sign Up"
+                        android:textColor="@color/white"
+                        android:textSize="20dp"
+                        android:textStyle="bold"
+                        android:visibility="visible" />
+
                     <LinearLayout
                         android:id="@+id/layoutName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_below="@+id/titleHeading"
+                        android:layout_marginTop="60dp"
                         android:background="@drawable/fields_background"
                         android:orientation="horizontal"
                         android:padding="@dimen/margin_fifteen">
@@ -226,7 +257,7 @@
                     </LinearLayout>
 
 
-                    <ImageView
+                    <TextView
                         android:id="@+id/sendOtpRegistration"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -234,20 +265,21 @@
                         android:layout_alignParentRight="true"
                         android:layout_gravity="right"
                         android:layout_marginTop="@dimen/margin_fifteen"
-                        android:background="@drawable/login_button"
-                        android:padding="@dimen/margin_fifteen"
-                        android:src="@drawable/ic_baseline_arrow_forward_24" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/layoutPasscode"
-                        android:layout_marginLeft="@dimen/padding_twenty"
-                        android:layout_marginTop="@dimen/padding_twenty"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/login_button_capsule"
                         android:text="Sign Up"
-                        android:textColor="@color/text_color"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:drawableEnd="@drawable/ic_baseline_arrow_forward_24"
+                        android:drawablePadding="6dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center" />
 
 
                 </RelativeLayout>
@@ -262,16 +294,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/layout_registration"
-                android:layout_gravity="center"
-                android:layout_marginStart="@dimen/five"
+                android:layout_centerHorizontal="true"
                 android:layout_marginTop="@dimen/padding_twenty"
-                android:layout_marginEnd="@dimen/five"
                 android:layout_marginBottom="@dimen/five"
                 android:padding="@dimen/activity_margin"
-                android:text="Log in"
-                android:textColor="@color/text_color2"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+                android:text="Back to Login ? Click Here"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground" />
 
             <LinearLayout
                 android:id="@+id/layout_otp"
@@ -449,67 +481,58 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/imgLoginCall"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginRight="@dimen/margin_fifteen"
-        android:layout_marginBottom="@dimen/five"
-        android:layout_toLeftOf="@+id/imgLoginTelegram"
-        android:src="@drawable/call_login" />
-
-    <ImageView
-        android:id="@+id/imgLoginTelegram"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="@dimen/five"
-        android:src="@drawable/telegram" />
-
-    <ImageView
-        android:id="@+id/imgLoginWhatsapp"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginLeft="@dimen/margin_fifteen"
-        android:layout_marginBottom="@dimen/five"
-        android:layout_toRightOf="@+id/imgLoginTelegram"
-        android:src="@drawable/whatsaap_login" />
-
+    <!-- Social Media Icons - At Bottom of Screen -->
     <LinearLayout
-        android:id="@+id/layoutContact"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/imgLoginTelegram"
-        android:layout_below="@+id/loginBtn"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:orientation="vertical"
         android:gravity="center">
-
-        <View
-            android:layout_width="50dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center"
-            android:layout_marginRight="@dimen/margin_fifteen"
-            android:background="@color/vieww" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
             android:text="Contact with us"
-
-            android:textColor="@color/text_color"
-            android:textSize="@dimen/game_rate"
+            android:textColor="#295c9b"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:visibility="visible" />
+            android:layout_marginBottom="15dp" />
 
-        <View
-            android:layout_width="50dp"
-            android:layout_height="1dp"
-            android:layout_gravity="center"
-            android:layout_marginLeft="@dimen/margin_fifteen"
-            android:background="@color/vieww" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/imgLoginCall"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginRight="20dp"
+                android:background="@drawable/contact_icon_background"
+                android:padding="12dp"
+                android:src="@drawable/call_login" />
+
+            <ImageView
+                android:id="@+id/imgLoginTelegram"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginRight="20dp"
+                android:background="@drawable/contact_icon_background"
+                android:padding="12dp"
+                android:src="@drawable/telegram" />
+
+            <ImageView
+                android:id="@+id/imgLoginWhatsapp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/contact_icon_background"
+                android:padding="12dp"
+                android:src="@drawable/whatsaap_login" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
 </RelativeLayout>

@@ -3,9 +3,13 @@ package com.kolkataffplayResultAp.Fragments;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -48,7 +52,8 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
     PinView otpRegisterPinView;
     TextView timeTxt, resendOtpTxtView;
     TextView   txtPasscode;
-    ImageView sendOtpBtn,verifyOtpBtn;
+    TextView sendOtpBtn;
+    ImageView verifyOtpBtn;
     int count = 30;
     String status;
     ProgressBar progressBar;
@@ -100,6 +105,22 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
         txtPasscode = findViewById(R.id.txtPasscode);
         newRegistrationTextView = findViewById(R.id.newRegistrationTextView);
         newRegistrationTextView.setOnClickListener(this);
+        
+        // Set "Back to Login ? Click Here" text with "Login" and "Click Here" parts bold
+        String text = "Back to Login ? Click Here";
+        SpannableString spannableString = new SpannableString(text);
+        
+        // Make "Login" bold
+        int loginStartIndex = text.indexOf("Login");
+        int loginEndIndex = loginStartIndex + "Login".length();
+        spannableString.setSpan(new StyleSpan(Typeface.BOLD), loginStartIndex, loginEndIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        
+        // Make "Click Here" bold
+        int clickHereStartIndex = text.indexOf("Click Here");
+        int clickHereEndIndex = clickHereStartIndex + "Click Here".length();
+        spannableString.setSpan(new StyleSpan(Typeface.BOLD), clickHereStartIndex, clickHereEndIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        
+        newRegistrationTextView.setText(spannableString);
         txtAddminEmail =findViewById(R.id.txtAddminEmail);
         txtAddminMobile = findViewById(R.id.txtAddminMobile);
         adminWhatsapp= findViewById(R.id.adminWhatsapp);
