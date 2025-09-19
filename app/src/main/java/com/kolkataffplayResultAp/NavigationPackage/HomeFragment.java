@@ -114,7 +114,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         progressBar = new ProgressBar(getActivity());
         context = getActivity();
         init();
-        txtWalletBalance.setText("Available Funds : ₹"+HomePageActivity.wallet_amt);
+        txtWalletBalance.setText(getString(R.string.available_funds, HomePageActivity.wallet_amt));
         serRecycleView();
         mutablelivedata();
 //        roomdatabase();
@@ -176,8 +176,8 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         gamename2= view.findViewById(R.id.gamename2);
         gamename3= view.findViewById(R.id.gamename3);
         // Enforce required labels immediately (won't affect click/navigation)
-        if (gamename2 != null) gamename2.setText("ADD FUNDS");
-        if (gamename3 != null) gamename3.setText("KOLKATA FATAFAT");
+        if (gamename2 != null) gamename2.setText(getString(R.string.home_add_funds));
+        if (gamename3 != null) gamename3.setText(getString(R.string.home_kolkata_fatafat));
         layout_addpoint.setOnClickListener(this);
         startLineLayout.setOnClickListener(this);
 
@@ -275,7 +275,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
                 Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
                 vibrator.vibrate(500);
-                Toast.makeText(getActivity(), "Market is Closed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.market_closed), Toast.LENGTH_SHORT).show();
             }
             else if (marketList.get(position).getMarketActiveStatus().equalsIgnoreCase("Betting"))
             {
@@ -283,7 +283,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
                 Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
                 vibrator.vibrate(500);
-                Toast.makeText(getActivity(), "Betting Closed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.betting_closed), Toast.LENGTH_SHORT).show();
             }
         }
         else if (v.getId() == R.id.roulatteGame)
@@ -385,7 +385,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         }
         catch (Exception e)
         {
-            Toast.makeText(getActivity(), "Telegram not Installed", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), getString(R.string.telegram_not_installed), Toast.LENGTH_SHORT).show();
         }
     }
     public void dail() {
@@ -420,7 +420,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                     startActivity(intent);
                 } catch (Exception e) {
                     e.printStackTrace();
-                    Toast.makeText(getContext(), "it may be dont have whatsapp application", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.whatsapp_not_installed), Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -471,7 +471,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
                         txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
                         // Left bottom button → Add Funds
-                        gamename2.setText("ADD FUNDS");
+                        gamename2.setText(getString(R.string.home_add_funds));
                         // Right bottom button → Kolkata Fatafat
                         String game3Text = adminDetaisModels1.get(0).getGamename3().toUpperCase();
                         if (game3Text.contains("MUMBAI")) {
@@ -534,7 +534,7 @@ catch (Exception e)
             public void onChanged(String s) {
                 if(s!=null)
                 {
-                    txtWalletBalance.setText("Available Points :"+s);
+                    txtWalletBalance.setText(getString(R.string.available_points, s));
                 }
             }
         });
@@ -1091,9 +1091,9 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                         telegramid=adminDetaisModels.get(0).getTelegram_id();
                         txt_gamename.setText(adminDetaisModels1.get(0).getGamename().toUpperCase());
                         // Force left bottom button to show "ADD FUNDS"
-                        gamename2.setText("ADD FUNDS");
+                        gamename2.setText(getString(R.string.home_add_funds));
                         // Force right bottom button to show "KOLKATA FATAFAT"
-                        gamename3.setText("KOLKATA FATAFAT");
+                        gamename3.setText(getString(R.string.home_kolkata_fatafat));
 
                         // Re-apply rainbow effect after text change
                         applyRainbowEffect(txt_hometitle1);

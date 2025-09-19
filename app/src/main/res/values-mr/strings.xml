@@ -77,6 +77,14 @@
     <string name="menu_contact">संपर्क करा</string>
     <string name="menu_share">अॅप शेअर करा</string>
     <string name="menu_rate">अॅप रेट करा</string>
+    <string name="menu_wallet_history">वॉलेट इतिहास</string>
+    <string name="menu_withdraw">विथड्रॉ</string>
+    <string name="menu_win_history">विजय इतिहास</string>
+    <string name="menu_game_rates">गेम रेट्स</string>
+    <string name="menu_how_to_play">कसे खेळावे</string>
+    <string name="menu_invite_friends">मित्रांना आमंत्रित करा</string>
+    <string name="menu_password">पासवर्ड</string>
+    <string name="menu_change_password">पासवर्ड बदला</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">वॉलेट बॅलन्स</string>

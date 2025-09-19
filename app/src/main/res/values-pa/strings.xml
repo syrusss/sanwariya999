@@ -77,6 +77,14 @@
     <string name="menu_contact">ਸੰਪਰਕ ਕਰੋ</string>
     <string name="menu_share">ਐਪ ਸ਼ੇਅਰ ਕਰੋ</string>
     <string name="menu_rate">ਐਪ ਰੇਟ ਕਰੋ</string>
+    <string name="menu_wallet_history">ਵਾਲਿਟ ਇਤਿਹਾਸ</string>
+    <string name="menu_withdraw">ਵਿਡਰੌ</string>
+    <string name="menu_win_history">ਜਿੱਤ ਇਤਿਹਾਸ</string>
+    <string name="menu_game_rates">ਗੇਮ ਰੇਟਸ</string>
+    <string name="menu_how_to_play">ਕਿਵੇਂ ਖੇਡਣਾ ਹੈ</string>
+    <string name="menu_invite_friends">ਦੋਸਤਾਂ ਨੂੰ ਸੱਦਾ ਦਿਓ</string>
+    <string name="menu_password">ਪਾਸਵਰਡ</string>
+    <string name="menu_change_password">ਪਾਸਵਰਡ ਬਦਲੋ</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">ਵਾਲਿਟ ਬੈਲੇਂਸ</string>

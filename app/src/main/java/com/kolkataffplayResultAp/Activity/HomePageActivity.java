@@ -65,6 +65,7 @@ import com.kolkataffplayResultAp.Models.ProfileDetailsModal;
 import com.kolkataffplayResultAp.Mvvm.FetchDataRepository;
 import com.kolkataffplayResultAp.NavigationPackage.HomeFragment;
 import com.kolkataffplayResultAp.R;
+import com.kolkataffplayResultAp.Utils.TranslationManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -205,7 +206,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
             }
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
-                Toast.makeText(HomePageActivity.this, "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomePageActivity.this, getString(R.string.toast_network_failure), Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -477,9 +478,9 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     }
 
     private void showCompeletedUpdate() {
-        Snackbar snackbar = Snackbar.make(findViewById(android. R.id.content),"New App is Ready",
+        Snackbar snackbar = Snackbar.make(findViewById(android. R.id.content),getString(R.string.update_ready),
                 Snackbar.LENGTH_INDEFINITE);
-        snackbar.setAction("Install", new View.OnClickListener() {
+        snackbar.setAction(getString(R.string.install), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 mAppUpdateManager.completeUpdate();
@@ -612,6 +613,10 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 } else {
                     navigationView.inflateMenu(R.menu.activity_main_drawer_pending);
                 }
+
+                // After inflating with current locale, auto-translate menu items
+                // for languages where we don't have full resource coverage
+                translateMenuTitlesIfNeeded();
             }
 
             // Update toolbar title
@@ -641,6 +646,62 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         // This method can be expanded based on your specific UI elements
     }
 
+    private static void translateMenuTitlesIfNeeded() {
+        try {
+            if (navigationView == null || context == null) return;
+            final String currentLang = LanguageManager.getInstance(context).getCurrentLanguage();
+            if ("en".equalsIgnoreCase(currentLang) || "hi".equalsIgnoreCase(currentLang)) {
+                // Rely on resources for English/Hindi
+                return;
+            }
+
+            // Helper to translate and set title if current equals baseline English
+            android.view.Menu menu = navigationView.getMenu();
+
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_home), R.string.menu_dashboard);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_wallet_history), R.string.menu_wallet_history);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_withdrawFunds), R.string.menu_withdraw);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_winning_history), R.string.menu_win_history);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_bidHistory), R.string.gali_bid);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_gameRate), R.string.menu_game_rates);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_howToPlay), R.string.menu_how_to_play);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_Refer), R.string.menu_invite_friends);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_changePassword), R.string.menu_change_password);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_language), R.string.language);
+            translateMenuItemIfNeeded(menu.findItem(R.id.nav_logout), R.string.menu_logout);
+        } catch (Exception ignored) { }
+    }
+
+    private static void translateMenuItemIfNeeded(final android.view.MenuItem item, final int stringResId) {
+        if (item == null) return;
+        try {
+            String current = context.getString(stringResId);
+            String english = getStringForLocale(context, stringResId, new java.util.Locale("en"));
+            // If current equals English while app language is not English, we likely lack a locale string
+            String selectedLang = LanguageManager.getInstance(context).getCurrentLanguage();
+            if (!"en".equalsIgnoreCase(selectedLang) && english != null && current != null && current.equals(english)) {
+                TranslationManager.getInstance(context).translateToAppLanguage(english, new TranslationManager.TranslationCallback() {
+                    @Override
+                    public void onTranslated(String translatedText) {
+                        try { item.setTitle(translatedText); } catch (Exception ignored) {}
+                    }
+                });
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private static String getStringForLocale(android.content.Context ctx, int resId, java.util.Locale locale) {
+        try {
+            android.content.res.Resources res = ctx.getResources();
+            android.content.res.Configuration conf = new android.content.res.Configuration(res.getConfiguration());
+            conf.setLocale(locale);
+            android.content.Context localized = ctx.createConfigurationContext(conf);
+            return localized.getResources().getString(resId);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private static void refreshCurrentFragment() {
         try {
             // Get current fragment and refresh it
@@ -663,12 +724,12 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     public void logout()
     {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setMessage("Are you sure you want logout in this application");
-        builder.setTitle("Logout");
+        builder.setMessage(getString(R.string.dialog_logout_message));
+        builder.setTitle(getString(R.string.dialog_logout_title));
         builder.setIcon(R.drawable.logout);
         builder.setCancelable(false);
         int myColor = Color.parseColor("#454545");
-        builder.setPositiveButton("Yas", new DialogInterface.OnClickListener()
+        builder.setPositiveButton(getString(R.string.dialog_yes), new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -680,7 +741,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 finishAffinity();
             }
         });
-        builder.setNegativeButton("No", new DialogInterface.OnClickListener()
+        builder.setNegativeButton(getString(R.string.dialog_no), new DialogInterface.OnClickListener()
         {
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -704,16 +765,16 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         } else {
             final AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setCancelable(false);
-            builder.setMessage("Are you sure you want exist in App");
-            builder.setTitle("Alert");
+            builder.setMessage(getString(R.string.exit_alert_message));
+            builder.setTitle(getString(R.string.exit_alert_title));
             builder.setIcon(R.drawable.warning_icon);
-            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            builder.setNegativeButton(getString(R.string.exit_cancel), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     dialog.cancel();
                 }
             });
-            builder.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+            builder.setPositiveButton(getString(R.string.exit_confirm), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     Intent intent = new Intent(Intent.ACTION_MAIN);

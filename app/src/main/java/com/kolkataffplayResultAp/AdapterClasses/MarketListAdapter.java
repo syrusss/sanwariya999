@@ -134,7 +134,7 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
 
 
                 if (bettingStatus.equalsIgnoreCase("Active") || bettingStatus.equalsIgnoreCase("active")) {
-                    holder.marketBettingStatusText.setText("Running");
+                    holder.marketBettingStatusText.setText(holder.itemView.getContext().getString(com.kolkataffplayResultAp.R.string.status_running));
                     holder.marketBettingStatusText.setTextColor(ContextCompat.getColor(context,R.color.white));
                     holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_running_modern));
                     holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_running));
@@ -145,7 +145,7 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
 
 
                 } else if (bettingStatus.equalsIgnoreCase("Close") || bettingStatus.equalsIgnoreCase("close")) {
-                    holder.marketBettingStatusText.setText("Closed");
+                    holder.marketBettingStatusText.setText(holder.itemView.getContext().getString(com.kolkataffplayResultAp.R.string.status_closed));
                     holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
                     holder.marketBettingStatusText.setTextColor(ContextCompat.getColor(context,R.color.white));
                     holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));
@@ -155,7 +155,7 @@ public class MarketListAdapter extends RecyclerView.Adapter<MarketListAdapter.Ho
 
 
                 } else if (bettingStatus.equalsIgnoreCase("Removed") || bettingStatus.equalsIgnoreCase("betting")) {
-                    holder.marketBettingStatusText.setText("Closed");
+                    holder.marketBettingStatusText.setText(holder.itemView.getContext().getString(com.kolkataffplayResultAp.R.string.status_closed));
                     holder.marketBettingStatusText.setTextColor(Color.parseColor("#FFFFFF"));
                     holder.marketBettingStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
                     holder.marketBettingStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));

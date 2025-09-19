@@ -1,4 +1,12 @@
 <resources>
     <string name="app_name">Anna 999</string>
+    <string name="menu_wallet_history">ৱালেট ইতিহাস</string>
+    <string name="menu_withdraw">উত্তোলন</string>
+    <string name="menu_win_history">জয় ইতিহাস</string>
+    <string name="menu_game_rates">গেম ৰেট</string>
+    <string name="menu_how_to_play">কিদৰে খেলিব</string>
+    <string name="menu_invite_friends">বন্ধুক নিমন্ত্ৰণ কৰক</string>
+    <string name="menu_password">পাছৱাৰ্ড</string>
+    <string name="menu_change_password">পাছৱাৰ্ড সলনি কৰক</string>
 </resources>
 

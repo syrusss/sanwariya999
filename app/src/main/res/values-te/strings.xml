@@ -77,6 +77,14 @@
     <string name="menu_contact">సంప్రదించండి</string>
     <string name="menu_share">యాప్‌ను షేర్ చేయండి</string>
     <string name="menu_rate">యాప్‌ను రేట్ చేయండి</string>
+    <string name="menu_wallet_history">వాలెట్ చరిత్ర</string>
+    <string name="menu_withdraw">విత్‌డ్రా</string>
+    <string name="menu_win_history">విన్ చరిత్ర</string>
+    <string name="menu_game_rates">గేమ్ రేట్లు</string>
+    <string name="menu_how_to_play">ఎలా ఆడాలి</string>
+    <string name="menu_invite_friends">స్నేహితులను ఆహ్వానించండి</string>
+    <string name="menu_password">పాస్‌వర్డ్</string>
+    <string name="menu_change_password">పాస్‌వర్డ్ మార్చండి</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">వాలెట్ బ్యాలెన్స్</string>

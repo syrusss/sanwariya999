@@ -67,7 +67,7 @@ public class ChartActivity extends AppCompatActivity implements View.OnClickList
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbarTitle.setText("Chart");
+        toolbarTitle.setText(getString(R.string.title_chart));
     }
     @Override
     public boolean onSupportNavigateUp() {

@@ -77,6 +77,14 @@
     <string name="menu_contact">رابطہ کریں</string>
     <string name="menu_share">ایپ شیئر کریں</string>
     <string name="menu_rate">ایپ ریٹ کریں</string>
+    <string name="menu_wallet_history">والیٹ ہسٹری</string>
+    <string name="menu_withdraw">نکالو</string>
+    <string name="menu_win_history">جیت کی ہسٹری</string>
+    <string name="menu_game_rates">گیم ریٹس</string>
+    <string name="menu_how_to_play">کیسے کھیلیں</string>
+    <string name="menu_invite_friends">دوستوں کو مدعو کریں</string>
+    <string name="menu_password">پاس ورڈ</string>
+    <string name="menu_change_password">پاس ورڈ تبدیل کریں</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">والیٹ بیلنس</string>

@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.kolkataffplayResultAp.Models.Message;
 import com.kolkataffplayResultAp.Models.MessageType;
+import com.kolkataffplayResultAp.Utils.LanguageManager;
+import com.kolkataffplayResultAp.Utils.TranslationManager;
 import com.kolkataffplayResultAp.R;
 
 import java.util.ArrayList;
@@ -63,13 +65,14 @@ public class MessagingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         if (type == MessageType.SENT_TEXT) {
             SentTextHolder holder = (SentTextHolder) mHolder;
-            holder.tvTime.setText(message.getTimestamp());
-            holder.tvMessageContent.setText(message.getContent());
+            holder.tvTime.setText(message.getTime());
+            String original = message.getContent();
+            maybeTranslateAndSet(holder.tvMessageContent, original);
 
         }
         else if (type == MessageType.SENT_IMAGE) {
             SentImageHolder holder = (SentImageHolder) mHolder;
-            holder.tvTime.setText(message.getTimestamp());
+            holder.tvTime.setText(message.getTime());
 
             holder.layout_dialog.setTag(R.integer.type,position);
             holder.layout_dialog.setTag(R.integer.type2,holder.imgMsg);
@@ -82,14 +85,16 @@ public class MessagingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         else if (type == MessageType.RECEIVED_TEXT)
         {
             ReceivedTextHolder holder = (ReceivedTextHolder) mHolder;
-            holder.tvTime.setText(message.getTimestamp());
-            holder.tvUsername.setText(message.getUsername());
-            holder.tvMessageContent.setText(message.getContent());
+            holder.tvTime.setText(message.getTime());
+            String name = message.getUsername();
+            String content = message.getContent();
+            maybeTranslateAndSet(holder.tvUsername, name);
+            maybeTranslateAndSet(holder.tvMessageContent, content);
         } else if (type == MessageType.RECEIVED_IMAGE)
         {
             ReceivedImageHolder holder = (ReceivedImageHolder) mHolder;
-            holder.tvTime.setText(message.getTimestamp());
-            holder.tvUsername.setText(message.getUsername());
+            holder.tvTime.setText(message.getTime());
+            maybeTranslateAndSet(holder.tvUsername, message.getUsername());
 
             holder.layout_dialog.setTag(R.integer.type,position);
             holder.layout_dialog.setTag(R.integer.type2,holder.imgMsg);
@@ -124,6 +129,29 @@ public class MessagingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
 
         return super.getItemViewType(position);
+    }
+
+    private void maybeTranslateAndSet(final TextView textView, final String text) {
+        if (text == null) {
+            textView.setText("");
+            return;
+        }
+        String lang = LanguageManager.getInstance(context).getCurrentLanguage();
+        if ("en".equalsIgnoreCase(lang)) {
+            textView.setText(text);
+            return;
+        }
+        final int bindTag = text.hashCode();
+        textView.setTag(bindTag);
+        TranslationManager.getInstance(context).translateToAppLanguage(text, new TranslationManager.TranslationCallback() {
+            @Override
+            public void onTranslated(String translatedText) {
+                Object tag = textView.getTag();
+                if (tag instanceof Integer && ((Integer) tag) == bindTag) {
+                    textView.setText(translatedText);
+                }
+            }
+        });
     }
 
     // sent message holders

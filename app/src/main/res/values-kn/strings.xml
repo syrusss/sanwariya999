@@ -77,6 +77,14 @@
     <string name="menu_contact">ಸಂಪರ್ಕಿಸಿ</string>
     <string name="menu_share">ಅಪ್ ಶೇರ್ ಮಾಡಿ</string>
     <string name="menu_rate">ಅಪ್ ರೇಟ್ ಮಾಡಿ</string>
+    <string name="menu_wallet_history">ವ್ಯಾಲೆಟ್ ಇತಿಹಾಸ</string>
+    <string name="menu_withdraw">ಹಣ ತೆಗೆಯಿರಿ</string>
+    <string name="menu_win_history">ಗೆಲುವಿನ ಇತಿಹಾಸ</string>
+    <string name="menu_game_rates">ಗೇಮ್ ದರಗಳು</string>
+    <string name="menu_how_to_play">ಹೇಗೆ ಆಡುವುದು</string>
+    <string name="menu_invite_friends">ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ</string>
+    <string name="menu_password">ಪಾಸ್ವರ್ಡ್</string>
+    <string name="menu_change_password">ಪಾಸ್ವರ್ಡ್ ಬದಲಿಸಿ</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">ವ್ಯಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್</string>

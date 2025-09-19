@@ -161,7 +161,7 @@ public class BidHistoryFragment extends Fragment implements View.OnClickListener
 
                     }
                     else {
-                        txt.setText("No Any Transactions");
+                        txt.setText(getString(R.string.msg_no_any_transactions));
                         txt.setVisibility(View.VISIBLE);
 //                        Toast.makeText(getContext(), "List Can't fetch", Toast.LENGTH_SHORT).show();
                     }

@@ -80,7 +80,7 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
         chartStarline = toolbar.findViewById(R.id.chartStarline);
         chartStarline.setOnClickListener(this);
         toolbarTitle = toolbar.findViewById(R.id.toolbarTitle);
-//        toolbarTitle.setText("STARLINE GAME");
+//        toolbarTitle.setText(getString(R.string.title_star_line_game));
         noteViewModel = new ViewModelProvider(this).get(RoomViewModel.class);
         onClickListener=this::onClick;
         progressBar = new ProgressBar(this);
@@ -306,9 +306,9 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                         // Set game-rate title based on market type
                         if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
                             // Kolkata Fatafat flow
-                            txt_gamerate.setText("Kolkata Game Rates");
+                            txt_gamerate.setText(getString(R.string.label_kolkata_game_rates));
                         } else {
-                            txt_gamerate.setText("Starline Game Rates");
+                            txt_gamerate.setText(getString(R.string.label_starline_game_rates));
                         }
 
 

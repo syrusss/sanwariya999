@@ -113,7 +113,7 @@ LinearLayout layout_phonepe,layout_paytm,layout_googlepay;
                     }
                     else {
                         if (txt != null) {
-                            txt.setText("No Any Transactions");
+                            txt.setText(getString(R.string.msg_no_any_transactions));
                             txt.setVisibility(View.VISIBLE);
                         }
                     }

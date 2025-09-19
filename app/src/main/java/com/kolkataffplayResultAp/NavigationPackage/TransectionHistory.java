@@ -93,7 +93,7 @@ public class TransectionHistory extends Fragment {
                         adapter.notifyDataSetChanged();
                     }
                     else {
-                        txt.setText("No Any Transactions");
+                        txt.setText(getString(R.string.msg_no_any_transactions));
                         txt.setVisibility(View.VISIBLE);
                     }
                 }

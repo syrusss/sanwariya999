@@ -77,6 +77,14 @@
     <string name="menu_contact">संपर्क करें</string>
     <string name="menu_share">ऐप साझा करें</string>
     <string name="menu_rate">ऐप रेट करें</string>
+    <string name="menu_wallet_history">वॉलेट इतिहास</string>
+    <string name="menu_withdraw">निकासी</string>
+    <string name="menu_win_history">जीत इतिहास</string>
+    <string name="menu_game_rates">गेम रेट्स</string>
+    <string name="menu_how_to_play">कैसे खेलें</string>
+    <string name="menu_invite_friends">मित्रों को आमंत्रित करें</string>
+    <string name="menu_password">पासवर्ड</string>
+    <string name="menu_change_password">पासवर्ड बदलें</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">वॉलेट बैलेंस</string>
@@ -108,5 +116,13 @@
     <string name="already_have_account">पहले से खाता है?</string>
     <string name="dont_have_account">खाता नहीं है?</string>
     <string name="apply">लागू करें</string>
+
+    <!-- Dashboard/Home texts (Hindi) -->
+    <string name="market_closed">मार्केट बंद है</string>
+    <string name="betting_closed">बेटिंग बंद है</string>
+    <string name="telegram_not_installed">टेलीग्राम इंस्टॉल नहीं है</string>
+    <string name="whatsapp_not_installed">शायद आपके पास WhatsApp एप्लिकेशन नहीं है</string>
+    <string name="available_funds">उपलब्ध फंड्स : ₹%1$s</string>
+    <string name="available_points">उपलब्ध पॉइंट्स : %1$s</string>
 
 </resources>

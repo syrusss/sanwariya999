@@ -75,7 +75,7 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
             activeStatus = model.getActive_status();
             if(activeStatus.equalsIgnoreCase("active") || activeStatus.equalsIgnoreCase("Active"))
             {
-                holder.starLineGameStatusText.setText("Running");
+                holder.starLineGameStatusText.setText(holder.itemView.getContext().getString(com.kolkataffplayResultAp.R.string.status_running));
                 holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_running_modern));
                 holder.starLineGameStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_running));
 
@@ -86,7 +86,7 @@ public class StarLineMarketAdapter extends RecyclerView.Adapter<StarLineMarketAd
             }
             else if (activeStatus.equalsIgnoreCase("close") || activeStatus.equalsIgnoreCase("Close"))
             {
-                holder.starLineGameStatusText.setText("Closed");
+                holder.starLineGameStatusText.setText(holder.itemView.getContext().getString(com.kolkataffplayResultAp.R.string.status_closed));
                 holder.starLineGameStatus.setBackground(ContextCompat.getDrawable(context, R.drawable.market_closed_modern));
                 holder.starLineGameStatusDot.setBackground(ContextCompat.getDrawable(context, R.drawable.status_dot_closed));
 

@@ -78,6 +78,14 @@
     <string name="menu_contact">Contact Us</string>
     <string name="menu_share">Share App</string>
     <string name="menu_rate">Rate App</string>
+    <string name="menu_wallet_history">Wallet History</string>
+    <string name="menu_withdraw">Withdraw</string>
+    <string name="menu_win_history">Win History</string>
+    <string name="menu_game_rates">Game Rates</string>
+    <string name="menu_how_to_play">How to Play</string>
+    <string name="menu_invite_friends">Invite Friends</string>
+    <string name="menu_password">Password</string>
+    <string name="menu_change_password">Change Password</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">Wallet Balance</string>
@@ -110,5 +118,59 @@
     <string name="dont_have_account">Don\'t have an account?</string>
     <string name="apply">Apply</string>
     <string name="language_changed_successfully">Language changed successfully</string>
+
+    <!-- HomePageActivity hardcoded replacements -->
+    <string name="toast_network_failure">Network Connection Failure</string>
+    <string name="dialog_logout_title">Logout</string>
+    <string name="dialog_logout_message">Are you sure you want logout in this application</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+    <string name="update_ready">New App is Ready</string>
+    <string name="install">Install</string>
+    <string name="exit_alert_title">Alert</string>
+    <string name="exit_alert_message">Are you sure you want exist in App</string>
+    <string name="exit_cancel">Cancel</string>
+    <string name="exit_confirm">Confirm</string>
+
+    <!-- Common Titles and Labels -->
+    <string name="title_win_history">Win History</string>
+    <string name="title_chart">Chart</string>
+    <string name="title_kolkata_ff_chart">Kolkata ff Chart</string>
+    <string name="title_star_line_game">Star Line Game</string>
+    <string name="title_roulette_game">Roulette Game</string>
+    <string name="title_wallet_history">Wallet History</string>
+    <string name="title_manage_bank_details">Manage Bank Details</string>
+    <string name="title_add_funds">Add Funds</string>
+    <string name="title_withdraw_point">Withdraw Point</string>
+    <string name="title_transfer_money">Transfer Money</string>
+    <string name="title_game">Game</string>
+
+    <!-- Status and Messages -->
+    <string name="status_running">Running</string>
+    <string name="status_closed">Closed</string>
+    <string name="msg_no_any_transactions">No Any Transactions</string>
+
+    <!-- Market/Game Rates -->
+    <string name="label_kolkata_game_rates">Kolkata Game Rates</string>
+    <string name="label_starline_game_rates">Starline Game Rates</string>
+
+    <!-- Home buttons -->
+    <string name="home_add_funds">ADD FUNDS</string>
+    <string name="home_kolkata_fatafat">KOLKATA FATAFAT</string>
+
+    <!-- Fingerprint/Login prompts -->
+    <string name="fp_not_detected">Fingerprint Scanner not detected in Device</string>
+    <string name="fp_permission_not_granted">Permission not granted to use Fingerprint Scanner</string>
+    <string name="fp_add_lock">Add Lock to your Phone in Settings</string>
+    <string name="fp_add_one_fingerprint">You should add atleast 1 Fingerprint to use this Feature</string>
+    <string name="fp_touch_sensor">Touch the fingerprint sensor</string>
+
+    <!-- Dashboard/Home texts -->
+    <string name="market_closed">Market is Closed</string>
+    <string name="betting_closed">Betting Closed</string>
+    <string name="telegram_not_installed">Telegram not Installed</string>
+    <string name="whatsapp_not_installed">WhatsApp application not installed</string>
+    <string name="available_funds">Available Funds : ₹%1$s</string>
+    <string name="available_points">Available Points : %1$s</string>
 
 </resources>

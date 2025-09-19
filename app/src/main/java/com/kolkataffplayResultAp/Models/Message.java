@@ -125,9 +125,9 @@ public class Message implements Parcelable {
      */
     public String getTime() {
         if (timestamp == null) {
-            return "now";
+            return "";
         } else {
-            SimpleDateFormat serverFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH);
+            SimpleDateFormat serverFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
 
             Date date = null;
             try {
@@ -143,7 +143,7 @@ public class Message implements Parcelable {
             }
             Calendar calendar = new GregorianCalendar();
             calendar.setTimeInMillis(local);
-            SimpleDateFormat format = new SimpleDateFormat("hh:mm a", Locale.ENGLISH);
+            SimpleDateFormat format = new SimpleDateFormat("hh:mm a", Locale.getDefault());
             return format.format(calendar.getTime());
         }
 

@@ -77,6 +77,14 @@
     <string name="menu_contact">தொடர்பு கொள்ளுங்கள்</string>
     <string name="menu_share">ஆப் பகிரவும்</string>
     <string name="menu_rate">ஆப் மதிப்பிடவும்</string>
+    <string name="menu_wallet_history">பணப்பை வரலாறு</string>
+    <string name="menu_withdraw">திரும்பப் பெற</string>
+    <string name="menu_win_history">வெற்றி வரலாறு</string>
+    <string name="menu_game_rates">விளையாட்டு விகிதங்கள்</string>
+    <string name="menu_how_to_play">எப்படி விளையாடுவது</string>
+    <string name="menu_invite_friends">நண்பர்களை அழைக்கவும்</string>
+    <string name="menu_password">கடவுச்சொல்</string>
+    <string name="menu_change_password">கடவுச்சொல் மாற்றவும்</string>
     
     <!-- Wallet Related -->
     <string name="wallet_balance">பணப்பை இருப்பு</string>

@@ -105,7 +105,15 @@ public class HowToPlayFragment extends Fragment {
                       descp=referDetailModels.get(0).getPlaydescription();
                       youtube_link.setText(youlink);
                       try {
-                          txt_Desc.setText(Html.fromHtml(descp));
+                          com.kolkataffplayResultAp.Utils.TranslationManager.getInstance(getContext())
+                                  .translateToAppLanguage(descp, new com.kolkataffplayResultAp.Utils.TranslationManager.TranslationCallback() {
+                                      @Override
+                                      public void onTranslated(String translatedText) {
+                                          try {
+                                              txt_Desc.setText(Html.fromHtml(translatedText));
+                                          } catch (Exception ignored) {}
+                                      }
+                                  });
                       }
                       catch ( Exception e)
                       {

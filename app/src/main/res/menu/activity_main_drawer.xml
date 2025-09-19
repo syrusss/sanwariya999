@@ -7,27 +7,27 @@
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/user"
-            android:title="Dashboard" />
+            android:title="@string/menu_dashboard" />
         <item
             android:id="@+id/nav_wallet_history"
             android:icon="@drawable/wallet_icon"
-            android:title="Wallet History" />
+            android:title="@string/menu_wallet_history" />
         <item
             android:id="@+id/nav_withdrawFunds"
             android:icon="@drawable/withdraw_icon"
-            android:title="Withdraw" />
+            android:title="@string/menu_withdraw" />
         <item
             android:id="@+id/nav_winning_history"
             android:icon="@drawable/history_icon"
-            android:title="Win History" />
+            android:title="@string/menu_win_history" />
         <item
             android:id="@+id/nav_bidHistory"
             android:icon="@drawable/bh"
-            android:title="Bid History" />
+            android:title="@string/gali_bid" />
         <item
             android:id="@+id/nav_gameRate"
             android:icon="@drawable/rateicon"
-            android:title="Game Rates" />
+            android:title="@string/menu_game_rates" />
         <!-- Temporarily hidden Offers button
         <item
             android:id="@+id/nav_share"
@@ -43,15 +43,15 @@
         <item
             android:id="@+id/nav_howToPlay"
             android:icon="@drawable/ic_play_button"
-            android:title="How to Play" />
+            android:title="@string/menu_how_to_play" />
         <item
             android:id="@+id/nav_Refer"
             android:icon="@drawable/reffer_icon"
-            android:title="Invite Friends" />
+            android:title="@string/menu_invite_friends" />
         <item
             android:id="@+id/nav_changePassword"
             android:icon="@drawable/privacy"
-            android:title="Password" />
+            android:title="@string/menu_password" />
         <item
             android:id="@+id/nav_language"
             android:icon="@drawable/ic_baseline_language_24"
@@ -62,6 +62,6 @@
         <item
             android:id="@+id/nav_logout"
             android:icon="@drawable/logout_icon"
-            android:title="Sign Out" />
+            android:title="@string/menu_logout" />
     </group>
 </menu>

@@ -61,7 +61,7 @@ public class StarLineWinningHistoryActivity extends AppCompatActivity {
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
+        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.title_win_history));
         str_markettype= getIntent().getStringExtra("MarketType");
 
 
@@ -135,10 +135,10 @@ public class StarLineWinningHistoryActivity extends AppCompatActivity {
                             }else if(str_markettype.equalsIgnoreCase("starline_market_two")){
                                 ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+" Win History");
                             }else{
-                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
+                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.title_win_history));
                             }
                         }else{
-                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.title_win_history));
                         }
                     }
                 }
