@@ -61,7 +61,7 @@ public class StarLineWinningHistoryActivity extends AppCompatActivity {
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Win History");
+        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
         str_markettype= getIntent().getStringExtra("MarketType");
 
 
@@ -127,7 +127,19 @@ public class StarLineWinningHistoryActivity extends AppCompatActivity {
                 if (adminDetaisModels1 != null) {
                     if (adminDetaisModels1.size() > 0)
                     {
-                        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Win History");
+                        if(str_markettype!=null){
+                            if(str_markettype.equalsIgnoreCase("starline_market")){
+                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename()+" Win History");
+                            }else if(str_markettype.equalsIgnoreCase("starline_market_one")){
+                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename2()+" Win History");
+                            }else if(str_markettype.equalsIgnoreCase("starline_market_two")){
+                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+" Win History");
+                            }else{
+                                ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
+                            }
+                        }else{
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Win History");
+                        }
                     }
                 }
             }

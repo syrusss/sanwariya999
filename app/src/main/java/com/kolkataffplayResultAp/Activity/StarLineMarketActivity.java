@@ -303,7 +303,13 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
                             ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+"");
 
 
-                        txt_gamerate.setText("Starline Game Rates");
+                        // Set game-rate title based on market type
+                        if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
+                            // Kolkata Fatafat flow
+                            txt_gamerate.setText("Kolkata Game Rates");
+                        } else {
+                            txt_gamerate.setText("Starline Game Rates");
+                        }
 
 
                     }

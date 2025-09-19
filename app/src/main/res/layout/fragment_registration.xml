@@ -495,7 +495,7 @@
             android:layout_height="wrap_content"
             android:text="Contact with us"
             android:textColor="#295c9b"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:layout_marginBottom="15dp" />
 
@@ -512,7 +512,8 @@
                 android:layout_marginRight="20dp"
                 android:background="@drawable/contact_icon_background"
                 android:padding="12dp"
-                android:src="@drawable/call_login" />
+                android:src="@drawable/call_login"
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/imgLoginTelegram"

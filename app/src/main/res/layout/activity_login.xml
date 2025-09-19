@@ -38,7 +38,7 @@
         android:padding="@dimen/activity_margin"
         android:text="Don't have an account? SignUp Here"
         android:textColor="@color/black"
-        android:textSize="16sp"
+        android:textSize="14sp"
         android:textStyle="normal"
         android:clickable="true"
         android:focusable="true"
@@ -289,7 +289,7 @@
             android:layout_height="wrap_content"
             android:text="Contact with us"
             android:textColor="#295c9b"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:layout_marginBottom="15dp" />
 
