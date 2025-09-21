@@ -14,7 +14,10 @@ import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyPermanentlyInvalidatedException;
 import android.security.keystore.KeyProperties;
 import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.style.StyleSpan;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -110,6 +113,14 @@ public class PinLoginActivity extends AppCompatActivity implements View.OnClickL
         txtCancel.setOnClickListener(this);
         txtBackLogin=findViewById(R.id.txtBackLogin);
         txtBackLogin.setOnClickListener(this);
+        
+        // Make "Login" word bold in the text
+        String text = "Back to Login? Click Here";
+        SpannableString spannableString = new SpannableString(text);
+        int startIndex = text.indexOf("Login");
+        int endIndex = startIndex + "Login".length();
+        spannableString.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), startIndex, endIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        txtBackLogin.setText(spannableString);
         button1.setOnClickListener(this);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);

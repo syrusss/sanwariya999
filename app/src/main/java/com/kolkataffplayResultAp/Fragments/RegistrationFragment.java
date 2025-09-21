@@ -249,6 +249,7 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
     }
 
     private void sendOtp() {
+        // DIRECT REGISTRATION - NO VALIDATION, NO LOADING SPINNER
         nameString = nameEdit.getText().toString().trim();
         phoneNumString = phoneNumberEdit.getText().toString().trim();
         passwordString = passwordEdit.getText().toString().trim();
@@ -285,14 +286,25 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
             Toast.makeText(getApplicationContext(), "Enter Valid Passcode 4 digite", Toast.LENGTH_SHORT).show();
 
         } else {
-            progressBar.showDialog();
-            ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
-            Call<DataResponse> call = apiConfig.sendOtp(phoneNumString, s);
-            call.enqueue(new Callback<DataResponse>() {
-                @Override
-                public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                    if (response.isSuccessful()) {
+            // DIRECT REGISTRATION - NO PROGRESS BAR, NO LOADING SPINNER
+            submitRegistarationDetails();
+        }
+        
+        /* COMMENTED OUT OTP FUNCTIONALITY - WILL BE USED IN FUTURE
+        progressBar.showDialog();
+        ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
+        Call<DataResponse> call = apiConfig.sendOtp(phoneNumString, s);
+        call.enqueue(new Callback<DataResponse>() {
+            @Override
+            public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                System.out.println("🔍 OTP API Response Code: " + response.code());
+                System.out.println("🔍 OTP API Response Successful: " + response.isSuccessful());
+                
+                if (response.isSuccessful()) {
+                    if (response.body() != null) {
                         status = response.body().getStatus();
+                        System.out.println("🔍 OTP API Status: " + status);
+                        
                         if (status.equalsIgnoreCase("success")) {
                             Toast.makeText(getApplicationContext(), "Otp Send Successfully", Toast.LENGTH_LONG).show();
                             countDownTimerMethod();
@@ -306,22 +318,42 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
                         }
                         else
                          {
-                            Toast.makeText(getApplicationContext(), "Otp Can't Send Server", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getApplicationContext(), "Otp Can't Send Server - Status: " + status, Toast.LENGTH_SHORT).show();
                         }
+                    } else {
+                        System.out.println("❌ OTP API Response body is null");
+                        Toast.makeText(getApplicationContext(), "Server response is empty", Toast.LENGTH_SHORT).show();
                     }
-                    progressBar.hideDiaolg();
+                } else {
+                    System.out.println("❌ OTP API Failed with code: " + response.code());
+                    Toast.makeText(getApplicationContext(), "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
                 }
+                // NO PROGRESS BAR
+            }
 
-                @Override
-                public void onFailure(Call<DataResponse> call, Throwable t) {
-                    Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
-                    progressBar.hideDiaolg();
-                }
-            });
-        }
+            @Override
+            public void onFailure(Call<DataResponse> call, Throwable t) {
+                System.out.println("❌ OTP API Network Failure: " + t.getMessage());
+                System.out.println("❌ OTP API Network Failure Type: " + t.getClass().getSimpleName());
+                Toast.makeText(getApplicationContext(), "Network Connection Failure: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                // NO PROGRESS BAR
+            }
+        });
+        */
     }
 
+    private boolean isVerifyingOtp = false;
+    
     private void verifyOtp() {
+        // OTP VERIFICATION COMMENTED OUT - NOT USED IN CURRENT FLOW
+        Toast.makeText(getApplicationContext(), "OTP verification is currently disabled", Toast.LENGTH_SHORT).show();
+        
+        /* COMMENTED OUT OTP VERIFICATION - WILL BE USED IN FUTURE
+        // Prevent multiple submissions
+        if (isVerifyingOtp) {
+            return; // Already processing
+        }
+        
         phoneNumString = phoneNumberEdit.getText().toString().trim();
         otpString = otpRegisterPinView.getText().toString().trim();
         if (otpString.isEmpty()) {
@@ -329,43 +361,64 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
         } else if (otpString.length() != 4) {
             Toast.makeText(getApplicationContext(), "Enter Valid Otp", Toast.LENGTH_SHORT).show();
         } else {
+            isVerifyingOtp = true;
+            verifyOtpBtn.setEnabled(false);
+            verifyOtpBtn.setAlpha(0.5f); // Visual feedback
             progressBar.showDialog();
             ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
             Call<DataResponse> call = apiConfig.verifyOtp(phoneNumString, otpString, s1);
             call.enqueue(new Callback<DataResponse>() {
                 @Override
                 public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                    // NO PROGRESS BAR
                     if (response.isSuccessful()) {
-                        progressBar.hideDiaolg();
                         status = response.body().getStatus();
                         if (status.equalsIgnoreCase("success")) {
-//                            Toast.makeText(getContext(), "User Registration Successfully", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "OTP Verified Successfully!", Toast.LENGTH_LONG).show();
+                            // Save user data to database (including passcode) then go to login
                             submitRegistarationDetails();
                         } else if (status.equalsIgnoreCase("Incorrect")) {
-                            Toast.makeText(getApplicationContext(), "Otp Incorrect", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "OTP Incorrect", Toast.LENGTH_LONG).show();
+                            resetVerifyButton();
                         } else {
-                            Toast.makeText(getApplicationContext(), "verify failure", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "OTP verification failed", Toast.LENGTH_LONG).show();
+                            resetVerifyButton();
                         }
+                    } else {
+                        Toast.makeText(getApplicationContext(), "Server error occurred", Toast.LENGTH_SHORT).show();
+                        resetVerifyButton();
                     }
                 }
 
                 @Override
                 public void onFailure(Call<DataResponse> call, Throwable t) {
                     Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
-                    progressBar.hideDiaolg();
+                    // NO PROGRESS BAR
+                    resetVerifyButton();
                 }
             });
         }
+        */
+    }
+    
+    private void resetVerifyButton() {
+        isVerifyingOtp = false;
+        verifyOtpBtn.setEnabled(true);
+        verifyOtpBtn.setAlpha(1.0f);
     }
 
     private void resendOtp() {
+        // OTP RESEND COMMENTED OUT - NOT USED IN CURRENT FLOW
+        Toast.makeText(getApplicationContext(), "OTP resend is currently disabled", Toast.LENGTH_SHORT).show();
+        
+        /* COMMENTED OUT OTP RESEND - WILL BE USED IN FUTURE
         progressBar.showDialog();
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.sendOtp(phoneNumString, s);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                progressBar.hideDiaolg();
+                // NO PROGRESS BAR
                 if (response.isSuccessful()) {
                     status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success")) {
@@ -382,46 +435,94 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
 
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
-                progressBar.hideDiaolg();
+                // NO PROGRESS BAR
                 Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
             }
         });
-
+        */
     }
 
     private void submitRegistarationDetails()
     {
+        // Re-read values from UI to ensure they are current
+        nameString = nameEdit.getText().toString().trim();
+        phoneNumString = phoneNumberEdit.getText().toString().trim();
+        passwordString = passwordEdit.getText().toString().trim();
+        passcodeString = passcode_registration.getText().toString().trim();
+        
+        // Validate that all required fields are filled
+        if (nameString.isEmpty() || phoneNumString.isEmpty() || passwordString.isEmpty() || passcodeString.isEmpty()) {
+            Toast.makeText(getApplicationContext(), "Registration data is incomplete. Please try again.", Toast.LENGTH_LONG).show();
+            resetVerifyButton();
+            return;
+        }
+        
+        // NO PROGRESS BAR - DIRECT API CALL
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.userRegistration(nameString, phoneNumString, passwordString, passcodeString,"",referid);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                System.out.println("🔍 Registration API Response Code: " + response.code());
+                System.out.println("🔍 Registration API Response Successful: " + response.isSuccessful());
+                
+                // NO PROGRESS BAR
                 if (response.isSuccessful()) {
-                    status = response.body().getStatus();
-                    if (status.equalsIgnoreCase("success")) {
+                    if (response.body() != null) {
+                        status = response.body().getStatus();
+                        System.out.println("🔍 Registration API Status: " + status);
+                        
+                        if (status.equalsIgnoreCase("success")) {
+                            Toast.makeText(getApplicationContext(), "Registration Successful! Please login now.", Toast.LENGTH_LONG).show();
+                            String member_status = response.body().getMemberStatus();
+                            System.out.println("🔍 Member Status: " + member_status);
+                            System.out.println("🔍 Member ID: " + response.body().getMemberId());
+                            
+                            // Don't save login details - user needs to login manually
+                            // SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails",Context.MODE_PRIVATE);
+                            // SharedPreferences.Editor editor = sharedPreferences.edit();
+                            // editor.putString("CustomerStatus",member_status);
+                            // editor.putString("CustomerId",response.body().getMemberId());
+                            // editor.commit();
 
-                        Toast.makeText(getApplicationContext(), "User Registration Successfully", Toast.LENGTH_SHORT).show();
-                        String member_status =response.body().getMemberStatus();
-                        SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails",Context.MODE_PRIVATE);
-                        SharedPreferences.Editor editor = sharedPreferences.edit();
-                        editor.putString("CustomerStatus",member_status);
-                        editor.putString("CustomerId",response.body().getMemberId());
-                        editor.commit();
-
-
-                        Intent intent = new Intent(getApplicationContext(), HomePageActivity.class);
-                        startActivity(intent);
-                        finishAffinity();
+                            // Go to Login page instead of HomePage
+                            Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            System.out.println("❌ Registration failed with status: " + status);
+                            // Check if it's a duplicate mobile/email error
+                            if (status.equalsIgnoreCase("Failure")) {
+                                String message = response.body().getMessage();
+                                if (message != null && !message.isEmpty()) {
+                                    Toast.makeText(getApplicationContext(), message, Toast.LENGTH_LONG).show();
+                                } else {
+                                    Toast.makeText(getApplicationContext(), "Mobile number already exists", Toast.LENGTH_LONG).show();
+                                }
+                                // NO PROGRESS BAR // 🔧 Fix: Hide progress bar when mobile already exists
+                            } else {
+                                Toast.makeText(getApplicationContext(), "Registration failed. Please try again.", Toast.LENGTH_LONG).show();
+                                // NO PROGRESS BAR // 🔧 Fix: Hide progress bar for other failures too
+                            }
+                        }
                     } else {
-                        Toast.makeText(getApplicationContext(), "Registration Unsuccessfully", Toast.LENGTH_SHORT).show();
+                        System.out.println("❌ Registration API Response body is null");
+                        Toast.makeText(getApplicationContext(), "Server response is empty", Toast.LENGTH_SHORT).show();
+                        // NO PROGRESS BAR
                     }
+                } else {
+                    System.out.println("❌ Registration API Failed with code: " + response.code());
+                    Toast.makeText(getApplicationContext(), "Registration failed. Please try again.", Toast.LENGTH_LONG).show();
+                    // NO PROGRESS BAR
                 }
-
             }
 
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
-                Toast.makeText(getApplicationContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                System.out.println("❌ Registration API Network Failure: " + t.getMessage());
+                System.out.println("❌ Registration API Network Failure Type: " + t.getClass().getSimpleName());
+                Toast.makeText(getApplicationContext(), "Network error. Please check your connection and try again.", Toast.LENGTH_LONG).show();
+                // NO PROGRESS BAR
             }
         });
     }
