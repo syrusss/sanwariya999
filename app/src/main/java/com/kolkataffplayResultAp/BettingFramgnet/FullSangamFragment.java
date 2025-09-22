@@ -85,7 +85,7 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
 
     String memberId;
     String status;
-    String bettype="FullSangamBatType";
+    String bettype="FullSangam";
     String gameName="FullSangam";
     TextView fullSangamOpenPana, fullSangmaClosePana, fullSangamBtn,todayDatefullSnagam;
     EditText fullSangamPoints;
@@ -361,7 +361,9 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
             points1 = fullSangamPoints.getText().toString().trim();
         progressBar.showDialog();
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
-        Call<DataResponse> call = apiConfig.sangamBat(memberId, marketId, marketName, gameName, gameId, gameChoiceId, number1,number2, bettype, points1);
+        // Set default choice_id for FullSangam if not provided
+        String choiceId = (gameChoiceId != null && !gameChoiceId.isEmpty()) ? gameChoiceId : "7";
+        Call<DataResponse> call = apiConfig.sangamBat(memberId, marketId, marketName, gameName, gameId, choiceId, number1,number2, bettype, points1);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {

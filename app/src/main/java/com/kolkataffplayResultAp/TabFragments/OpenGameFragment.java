@@ -68,7 +68,7 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
     DataViewModel mainViewModel;
     private RoomViewModel noteViewModel;
     RelativeLayout layoyParent;
-    String marketId = "", gameId = "", marketName = "", marketStatus = "";
+    String marketId = "", gameId = "", gameChoiceId = "2", marketName = "", marketStatus = "";
     int minimumbettingamount=0,maximumbettingamount=0;
     OpenGameListAdapter adapter;
     View.OnClickListener onClickListener;
@@ -114,10 +114,12 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
             jsonObject.addProperty("MemberId", memberId);
             jsonObject.addProperty("MarketId", marketId);
             jsonObject.addProperty("GameId", gameId);
+            jsonObject.addProperty("GamechoiceId", gameChoiceId);
             jsonObject.addProperty("status", "Active");
             jsonObject.addProperty("MarketName", marketName);
             jsonObject.addProperty("GameName", gameName);
             jsonObject.addProperty("totalAmountGame", totalAmountGame);
+            jsonObject.addProperty("BetType", "Open"); // 🔧 Fix: Add missing BetType property
             String gameMainJson = JsonDeserializer.serializeJson(jsonObject);
             progressBar.showDialog();
 
@@ -126,32 +128,45 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
             call.enqueue(new Callback<DataResponse>() {
                 @Override
                 public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                    progressBar.hideDiaolg();
                     if (response.isSuccessful()) {
-                        progressBar.hideDiaolg();
-                        String status = response.body().getStatus();
-                        if (status.equalsIgnoreCase("success")) {
-                            Toast.makeText(getContext(), "Open Game Bet Success", Toast.LENGTH_SHORT).show();
-                            mutablelivedata();
-                            crad_view.setVisibility(View.VISIBLE);
-                            layoyParent.setVisibility(View.GONE);
-                            success_btn.setOnClickListener(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    crad_view.setVisibility(View.GONE);
-                                    getActivity().finish();
-                                }
-                            });
-
-                        } else if (status.equalsIgnoreCase("closed") | status.equalsIgnoreCase("closed")) {
-                            Toast.makeText(getContext(), "Market Betting closed", Toast.LENGTH_SHORT).show();
+                        if (response.body() != null) {
+                            String status = response.body().getStatus();
+                            if (status != null && status.equalsIgnoreCase("success")) {
+                                Toast.makeText(getContext(), "Open Game Bet Success", Toast.LENGTH_SHORT).show();
+                                mutablelivedata();
+                                crad_view.setVisibility(View.VISIBLE);
+                                layoyParent.setVisibility(View.GONE);
+                                success_btn.setOnClickListener(new View.OnClickListener() {
+                                    @Override
+                                    public void onClick(View v) {
+                                        crad_view.setVisibility(View.GONE);
+                                        getActivity().finish();
+                                    }
+                                });
+                            } else if (status != null && (status.equalsIgnoreCase("closed") || status.equalsIgnoreCase("closed"))) {
+                                Toast.makeText(getContext(), "Market Betting closed", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(getContext(), "Betting failed. Please try again.", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
+                            Toast.makeText(getContext(), "Server response is empty", Toast.LENGTH_SHORT).show();
                         }
+                    } else {
+                        Toast.makeText(getContext(), "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
                     }
                 }
 
                 @Override
                 public void onFailure(Call<DataResponse> call, Throwable t) {
-                    Toast.makeText(getContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
                     progressBar.hideDiaolg();
+                    if (t instanceof java.net.UnknownHostException) {
+                        Toast.makeText(getContext(), "No internet connection", Toast.LENGTH_SHORT).show();
+                    } else if (t instanceof java.net.SocketTimeoutException) {
+                        Toast.makeText(getContext(), "Request timeout. Please try again.", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(getContext(), "Connection error. Please try again.", Toast.LENGTH_SHORT).show();
+                    }
                 }
             });
         } catch (Exception e) {

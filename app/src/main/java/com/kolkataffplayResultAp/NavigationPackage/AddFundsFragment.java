@@ -174,10 +174,18 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
                             googlepay_upi=adminDetaisModels.get(0).getGooglepay_upiid();
                             other_upi=adminDetaisModels.get(0).getOtherupi_id();
 
-                            txt_googlepaynote.setText(adminDetaisModels.get(0).getGoogle_paynote());
-                            txt_paytmnote.setText(adminDetaisModels.get(0).getPaytm_upinote());
-                            txt_phonepenote.setText(adminDetaisModels.get(0).getPhonepe_upinote());
-                            txt_othernote.setText(adminDetaisModels.get(0).getOther_paynote());
+                            if (txt_googlepaynote != null) {
+                                txt_googlepaynote.setText(adminDetaisModels.get(0).getGoogle_paynote());
+                            }
+                            if (txt_paytmnote != null) {
+                                txt_paytmnote.setText(adminDetaisModels.get(0).getPaytm_upinote());
+                            }
+                            if (txt_phonepenote != null) {
+                                txt_phonepenote.setText(adminDetaisModels.get(0).getPhonepe_upinote());
+                            }
+                            if (txt_othernote != null) {
+                                txt_othernote.setText(adminDetaisModels.get(0).getOther_paynote());
+                            }
 
                             txt_minamount.setText("Minimum Deposit Amount \u20B9"+minimumdepositamount);
                         }
@@ -192,8 +200,8 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
         mainViewModel.getwalletbalance().observe(getActivity(), new Observer<String>() {
             @Override
             public void onChanged(String s) {
-                if(s!=null) {
-                    txtWalletBalance.setText("\u20B9"+s);
+                if (txtWalletBalance != null && s != null) {
+                    txtWalletBalance.setText("\u20B9" + s);
                 }
             }
         });

@@ -403,7 +403,9 @@ public class HalfSangamFragment extends Fragment implements View.OnClickListener
     {
         progressBar.showDialog();
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
-        Call<DataResponse> call = apiConfig.sangamBat(memberId, marketId, marketName, gameName, gameId, gameChoiceId, number1,number2, bettype, points1);
+        // Set default choice_id for HalfSangam if not provided
+        String choiceId = (gameChoiceId != null && !gameChoiceId.isEmpty()) ? gameChoiceId : "6";
+        Call<DataResponse> call = apiConfig.sangamBat(memberId, marketId, marketName, gameName, gameId, choiceId, number1,number2, bettype, points1);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
