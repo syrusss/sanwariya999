@@ -473,20 +473,17 @@ public class RegistrationFragment extends AppCompatActivity implements View.OnCl
                         System.out.println("🔍 Registration API Status: " + status);
                         
                         if (status.equalsIgnoreCase("success")) {
-                            Toast.makeText(getApplicationContext(), "Registration Successful! Please login now.", Toast.LENGTH_LONG).show();
+                            // Auto-login: persist session and go directly to HomePage
                             String member_status = response.body().getMemberStatus();
-                            System.out.println("🔍 Member Status: " + member_status);
-                            System.out.println("🔍 Member ID: " + response.body().getMemberId());
-                            
-                            // Don't save login details - user needs to login manually
-                            // SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails",Context.MODE_PRIVATE);
-                            // SharedPreferences.Editor editor = sharedPreferences.edit();
-                            // editor.putString("CustomerStatus",member_status);
-                            // editor.putString("CustomerId",response.body().getMemberId());
-                            // editor.commit();
+                            String member_id = response.body().getMemberId();
+                            SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails",Context.MODE_PRIVATE);
+                            SharedPreferences.Editor editor = sharedPreferences.edit();
+                            editor.putString("CustomerStatus",member_status);
+                            editor.putString("CustomerId",member_id);
+                            editor.apply();
 
-                            // Go to Login page instead of HomePage
-                            Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
+                            Toast.makeText(getApplicationContext(), "Registration successful", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(getApplicationContext(), HomePageActivity.class);
                             startActivity(intent);
                             finish();
                         } else {
