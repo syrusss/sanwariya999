@@ -616,6 +616,7 @@ public class TriplePanaFragment extends Fragment implements View.OnClickListener
             }
 
             adapter.setData(list, amount);
+            updateSelectedNumbersText();
         }
 
 
@@ -640,9 +641,31 @@ public class TriplePanaFragment extends Fragment implements View.OnClickListener
                     }
                 }
                 adapter.setData(list,amount);
+                updateSelectedNumbersText();
 
             } catch (Exception e) {
             }
     }
 
-}}
+    }
+
+    private void updateSelectedNumbersText()
+    {
+        try {
+            if (textView == null) return;
+            if (list == null || list.size() == 0) {
+                textView.setText("");
+                return;
+            }
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < list.size(); i++) {
+                String num = list.get(i).getNumber();
+                if (num == null) continue;
+                if (builder.length() > 0) builder.append(", ");
+                builder.append(num);
+            }
+            textView.setText(builder.toString());
+        } catch (Exception ignored) {
+        }
+    }
+}

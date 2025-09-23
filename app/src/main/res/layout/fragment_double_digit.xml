@@ -166,11 +166,11 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/DoubleDigiteNumbertextView"
                 android:text=""
-                android:hint="Select Bat Number"
+                android:hint="Select Bet Number"
                 android:textColorHint="@color/betting_hint"
                 android:layout_marginTop="@dimen/five"
                 android:padding="@dimen/margin_fifteen"
-                android:background="@drawable/edt_back"
+                android:background="@drawable/transfer_input_bg"
                 android:textColor="@color/betting_txt" />
             <TextView
                 android:layout_marginTop="@dimen/margin_fifteen"
@@ -187,7 +187,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/five"
-                android:background="@drawable/edt_back"
+                android:background="@drawable/transfer_input_bg"
                 android:hint="Enter The Points"
                 android:inputType="number"
                 android:maxLines="1"
@@ -201,23 +201,25 @@
                 android:layout_marginTop="@dimen/padding_twenty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/background"
+                android:background="@drawable/banner_bg_dark_blue"
                 android:orientation="horizontal"
-                android:padding="5dp">
+                android:padding="10dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Number"
-                    android:textColor="@color/text_color" />
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Amount"
-                    android:textColor="@color/text_color" />
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

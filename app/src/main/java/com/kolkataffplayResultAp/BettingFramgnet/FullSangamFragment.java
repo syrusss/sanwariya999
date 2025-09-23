@@ -87,7 +87,7 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
     String status;
     String bettype="FullSangam";
     String gameName="FullSangam";
-    TextView fullSangamOpenPana, fullSangmaClosePana, fullSangamBtn,todayDatefullSnagam;
+    TextView fullSangamOpenPana, fullSangmaClosePana, fullSangamBtn,todayDatefullSnagam, openGameTotalAmount, submitFullSangam;
     EditText fullSangamPoints;
     ImageView titleicon;
     ProgressBar progressBar;
@@ -114,6 +114,7 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
         init();
+        wireAmountUpdater();
         singleDigite();
         mutablelivedata();
 
@@ -149,11 +150,14 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
         fullSangamBtn = view.findViewById(R.id.fullSangamBtn);
         fullSangamPoints = view.findViewById(R.id.fullSangamPoints);
         successFullSangamBat = view.findViewById(R.id.successFullSangamBat);
+        openGameTotalAmount = view.findViewById(R.id.openGameTotalAmount);
+        submitFullSangam = view.findViewById(R.id.submitFullSangam);
 
         //onclick listener
         fullSangamOpenPana.setOnClickListener(this);
         fullSangmaClosePana.setOnClickListener(this);
-        fullSangamBtn.setOnClickListener(this);
+        // hidden; use bottom submit instead
+        submitFullSangam.setOnClickListener(this);
 
         succesBtnFullSangam.setOnClickListener(this);
 //        titleicon = view.findViewById(R.id.titleicon);
@@ -255,7 +259,7 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
         } else if (v.getId() == R.id.fullSangmaClosePana) {
             type=2;
             showDialog();
-        } else if (v.getId() == R.id.fullSangamBtn) {
+        } else if (v.getId() == R.id.submitFullSangam) {
             singleValidation();
         } else if (v.getId() == R.id.succesBtnFullSangam) {
             successFullSangamBat.setVisibility(View.GONE);
@@ -275,6 +279,32 @@ public class FullSangamFragment extends Fragment implements View.OnClickListener
                 dialog.hide();
             }
         }
+    }
+
+    private void wireAmountUpdater()
+    {
+        fullSangamPoints.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                try {
+                    String amountStr = s.toString();
+                    if (amountStr.isEmpty()) {
+                        openGameTotalAmount.setText("₹0/-");
+                        return;
+                    }
+                    int amount = Integer.parseInt(amountStr);
+                    openGameTotalAmount.setText("₹" + amount + "/-");
+                } catch (Exception e) {
+                    openGameTotalAmount.setText("₹0/-");
+                }
+            }
+        });
     }
 
     public void showDialog()

@@ -83,12 +83,19 @@
             android:layout_above="@+id/layout"
             android:visibility="visible">
 
-            <LinearLayout
-                android:id="@+id/parentSingleDigite"
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="@dimen/activity_margin">
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/activity_margin"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:id="@+id/parentSingleDigite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -104,7 +111,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:padding="@dimen/margin_fifteen"
                     android:text=""
                     android:textColor="@color/betting_txt" />
@@ -135,7 +142,7 @@
 
                         <RadioButton
                             android:layout_weight="1"
-                            android:background="@drawable/edt_back"
+                            android:background="@drawable/transfer_input_bg"
                             android:id="@+id/radioBtnOpenSingleDigite"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -150,7 +157,7 @@
                             android:id="@+id/radioBtnCloseSingleDigite"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/edt_back"
+                            android:background="@drawable/transfer_input_bg"
                             android:drawableTint="@color/betting_txt"
                             android:text="Close"
                             android:textColor="@color/betting_txt" />
@@ -173,8 +180,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
-                    android:hint="Select Bat Number"
+                    android:background="@drawable/transfer_input_bg"
+                    android:hint="Select Bet Number"
                     android:padding="@dimen/margin_fifteen"
                     android:textColor="@color/betting_txt"
                     android:textColorHint="@color/betting_hint" />
@@ -194,7 +201,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Enter The Points"
                     android:inputType="number"
                     android:maxLength="5"
@@ -208,23 +215,25 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/padding_twenty"
-                    android:background="@color/background"
+                    android:background="@drawable/banner_bg_dark_blue"
                     android:orientation="horizontal"
-                    android:padding="5dp">
+                    android:padding="10dp">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Number"
-                        android:textColor="@color/text_color" />
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Amount"
-                        android:textColor="@color/text_color" />
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -234,7 +243,8 @@
                     android:layout_marginLeft="@dimen/activity_margin" />
 
 
-            </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </androidx.core.widget.NestedScrollView>
 
@@ -243,13 +253,14 @@
             android:id="@+id/layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true">
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/toolhome">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/total"
+                android:background="@android:color/transparent"
                 android:gravity="center"
                 android:orientation="vertical">
 
@@ -260,7 +271,7 @@
                     android:gravity="center"
                     android:paddingTop="5dp"
                     android:text="₹0/-"
-                    android:textColor="@color/black"
+                    android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -270,19 +281,18 @@
                     android:layout_marginBottom="10dp"
                     android:gravity="center"
                     android:text="Total Amount"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/white" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/submitSingleDigite"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="50dp"
                 android:layout_weight="1"
-                android:background="@drawable/total"
+                android:background="@drawable/transfer_button_bg"
                 android:gravity="center"
                 android:text="Continue"
-                android:backgroundTint="#002844"
-                android:textColor="@color/text_color"
+                android:textColor="@color/btn_text"
                 android:textStyle="bold" />
         </LinearLayout>
     </RelativeLayout>

@@ -100,7 +100,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:padding="@dimen/margin_fifteen"
                     android:text="29-Dec-2021"
                     android:textColor="@color/betting_txt" />
@@ -169,8 +169,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
-                    android:hint="Select Bat Number"
+                    android:background="@drawable/transfer_input_bg"
+                    android:hint="Select Bet Number"
                     android:padding="@dimen/margin_fifteen"
                     android:textColor="@color/betting_txt"
                     android:textColorHint="@color/betting_hint" />
@@ -190,7 +190,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Enter The Points"
                     android:inputType="number"
                     android:maxLength="5"
@@ -204,23 +204,25 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/padding_twenty"
-                    android:background="@color/background"
+                    android:background="@drawable/banner_bg_dark_blue"
                     android:orientation="horizontal"
-                    android:padding="5dp">
+                    android:padding="10dp">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Number"
-                        android:textColor="@color/text_color" />
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Amount"
-                        android:textColor="@color/text_color" />
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView

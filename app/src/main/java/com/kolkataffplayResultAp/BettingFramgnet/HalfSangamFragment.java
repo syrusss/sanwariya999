@@ -87,7 +87,7 @@ public class HalfSangamFragment extends Fragment implements View.OnClickListener
     EditText halfSangamOpenPoints;
     ImageView successIconWithdraw;
     //close
-    TextView HalfSangamCloseDigite, HalfSangmaOpenPana, halfCloseSangamBtn,todayDateHalfSangam;
+    TextView HalfSangamCloseDigite, HalfSangmaOpenPana, halfCloseSangamBtn,todayDateHalfSangam, openGameTotalAmount, submitHalfSangam;
     EditText halfSangamClosePoints;
 
     ImageView titleicon;
@@ -121,6 +121,7 @@ public class HalfSangamFragment extends Fragment implements View.OnClickListener
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
         init();
+        wireAmountUpdater();
         mutablelivedata();
 
         Calendar calendar = Calendar.getInstance();
@@ -167,16 +168,19 @@ public class HalfSangamFragment extends Fragment implements View.OnClickListener
         HalfSangmaOpenPana = view.findViewById(R.id.HalfSangmaOpenPana);
         halfCloseSangamBtn = view.findViewById(R.id.halfCloseSangamBtn);
         halfSangamClosePoints = view.findViewById(R.id.halfSangamClosePoints);
+        openGameTotalAmount = view.findViewById(R.id.openGameTotalAmount);
+        submitHalfSangam = view.findViewById(R.id.submitHalfSangam);
 
         //onclick listener open
         HalfSangamOpenDigite.setOnClickListener(this);
         HalfSangmaClosePana.setOnClickListener(this);
-        halfSangamOpenBtn.setOnClickListener(this);
+        // hidden button; use bottom bar submit instead
 
         //onclick listener close
         HalfSangamCloseDigite.setOnClickListener(this);
         HalfSangmaOpenPana.setOnClickListener(this);
-        halfCloseSangamBtn.setOnClickListener(this);
+        // hidden button; use bottom bar submit instead
+        submitHalfSangam.setOnClickListener(this);
 //        titleicon = view.findViewById(R.id.titleicon);
         radioGroupHalfSangam.setSelected(true);
 //        Glide.with(getActivity()).load(AppConfig.BASE_URL + ReplaceActivity.gameicon).into(titleicon);
@@ -481,15 +485,45 @@ public class HalfSangamFragment extends Fragment implements View.OnClickListener
                 HalfSangmaOpenPana.setText(number);
                 dialog.hide();
             }
-        } else if (v.getId() == R.id.halfSangamOpenBtn) {
-            singleValidation("Open");
-        } else if (v.getId() == R.id.halfCloseSangamBtn) {
-            singleValidation("Close");
+        } else if (v.getId() == R.id.submitHalfSangam) {
+            if (radioGroupHalfSangam.getCheckedRadioButtonId() == R.id.radioBtnOpnHalfSangam) {
+                singleValidation("Open");
+            } else {
+                singleValidation("Close");
+            }
         } else if (v.getId() == R.id.succesBtnHalfSangam) {
             successHalfSangamBat.setVisibility(View.GONE);
             getActivity().finish();
             mediaPlayer.stop();
         }
+    }
+
+    private void wireAmountUpdater()
+    {
+        TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                try {
+                    String amountStr = s.toString();
+                    if (amountStr.isEmpty()) {
+                        openGameTotalAmount.setText("₹0/-");
+                        return;
+                    }
+                    int amount = Integer.parseInt(amountStr);
+                    openGameTotalAmount.setText("₹" + amount + "/-");
+                } catch (Exception e) {
+                    openGameTotalAmount.setText("₹0/-");
+                }
+            }
+        };
+        halfSangamOpenPoints.addTextChangedListener(watcher);
+        halfSangamClosePoints.addTextChangedListener(watcher);
     }
 
 

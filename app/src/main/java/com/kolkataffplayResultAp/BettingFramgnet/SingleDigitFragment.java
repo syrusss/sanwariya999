@@ -558,6 +558,7 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
                 }
 
                     adapter.setData(list, amount);
+                updateSelectedNumbersText();
         }
         else if(v.getId() == R.id.okSingleDigit)
         {
@@ -585,6 +586,7 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
 
 
                 adapter.setData(list,amount);
+                updateSelectedNumbersText();
 //                numberListAdapter.setselected(gameNumberModel);
 
 
@@ -662,5 +664,25 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
         }
     }
 
+
+    private void updateSelectedNumbersText()
+    {
+        try {
+            if (SingleDigitetextView == null) return;
+            if (list == null || list.size() == 0) {
+                SingleDigitetextView.setText("");
+                return;
+            }
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < list.size(); i++) {
+                String num = list.get(i).getNumber();
+                if (num == null) continue;
+                if (builder.length() > 0) builder.append(", ");
+                builder.append(num);
+            }
+            SingleDigitetextView.setText(builder.toString());
+        } catch (Exception ignored) {
+        }
+    }
 
 }

@@ -608,6 +608,7 @@ public class SinglePanaFragment extends Fragment implements View.OnClickListener
             }
 
             adapter.setData(list, amount);
+            updateSelectedNumbersText();
         } else if (v.getId() == R.id.deleteMultiList) {
             try {
                 try
@@ -630,12 +631,33 @@ public class SinglePanaFragment extends Fragment implements View.OnClickListener
                         }
                     }
                     adapter.setData(list,amount);
+                    updateSelectedNumbersText();
 
                 } catch (Exception e) {
                 }
 
             } catch (Exception e) {
             }
+        }
+    }
+
+    private void updateSelectedNumbersText()
+    {
+        try {
+            if (SinglePanaNumbertextView == null) return;
+            if (list == null || list.size() == 0) {
+                SinglePanaNumbertextView.setText("");
+                return;
+            }
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < list.size(); i++) {
+                String num = list.get(i).getNumber();
+                if (num == null) continue;
+                if (builder.length() > 0) builder.append(", ");
+                builder.append(num);
+            }
+            SinglePanaNumbertextView.setText(builder.toString());
+        } catch (Exception ignored) {
         }
     }
 }

@@ -74,6 +74,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/toolbar"
+        android:layout_above="@+id/layout"
         android:visibility="visible">
 
         <LinearLayout
@@ -95,7 +96,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/five"
-                android:background="@drawable/edt_back"
+                android:background="@drawable/transfer_input_bg"
                 android:padding="@dimen/margin_fifteen"
                 android:text="29-Dec-2021"
                 android:textColor="@color/betting_txt"
@@ -168,7 +169,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Select Open Digit"
                     android:padding="@dimen/margin_fifteen"
                     android:textColorHint="@color/betting_hint"
@@ -191,7 +192,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/txt2"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:padding="@dimen/margin_fifteen"
                     android:textColorHint="@color/betting_hint"
                     android:hint="Select Close Pana"
@@ -215,7 +216,7 @@
                     android:layout_below="@+id/txt3"
                android:textColorHint="@color/betting_hint"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Enter The Points"
                     android:inputType="number"
                     android:maxLines="1"
@@ -239,7 +240,8 @@
                     android:maxLines="1"
                     android:padding="15dp"
                     android:text="Open Betting"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
 
             </RelativeLayout>
 
@@ -264,7 +266,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Select Close Digit"
                     android:padding="@dimen/margin_fifteen"
                     android:textColorHint="@color/betting_hint"
@@ -286,7 +288,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/txt5"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Select Open Pana"
                     android:padding="@dimen/margin_fifteen"
                     android:textColorHint="@color/betting_hint"
@@ -309,7 +311,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/txt6"
                     android:layout_marginTop="@dimen/five"
-                    android:background="@drawable/edt_back"
+                    android:background="@drawable/transfer_input_bg"
                     android:hint="Enter The Points"
                     android:textColorHint="@color/betting_hint"
                     android:inputType="number"
@@ -334,7 +336,8 @@
                     android:maxLines="1"
                     android:padding="15dp"
                     android:text="Close Betting"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
 
             </RelativeLayout>
         </LinearLayout>
@@ -342,6 +345,53 @@
 
 
     </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:background="@drawable/total"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/openGameTotalAmount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingTop="5dp"
+                android:text="₹0/-"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:text="Total Amount"
+                android:textColor="@color/black" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/submitHalfSangam"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/total"
+            android:backgroundTint="#002844"
+            android:textColor="@color/text_color"
+            android:gravity="center"
+            android:text="Continue"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 
 </RelativeLayout>
