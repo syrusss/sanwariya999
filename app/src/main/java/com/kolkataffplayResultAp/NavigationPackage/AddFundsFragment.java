@@ -47,6 +47,7 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
     View view;
     private TextView payButton;
     private EditText fieldAmount;
+    private TextView quick500, quick1000, quick2000, quick5000;
     String memberId;
     String transactionId;
     String amount;
@@ -92,6 +93,10 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
         progressBar = new ProgressBar(getActivity());
         payButton = view.findViewById(R.id.addmoney);
         fieldAmount = view.findViewById(R.id.wallet_amount_add);
+        quick500 = view.findViewById(R.id.quick_500);
+        quick1000 = view.findViewById(R.id.quick_1000);
+        quick2000 = view.findViewById(R.id.quick_2000);
+        quick5000 = view.findViewById(R.id.quick_5000);
         success = view.findViewById(R.id.successAddmoneyCard);
         btnSuccess = view.findViewById(R.id.successAddMoneyBtn);
         btnSuccess.setOnClickListener(this::onClick);
@@ -99,6 +104,17 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
         layout=view.findViewById(R.id.layout_addFunds);
         success.setVisibility(View.GONE);
         payButton.setOnClickListener(this::onClick);
+        View.OnClickListener quickFill = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String value = ((TextView) v).getText().toString();
+                fieldAmount.setText(value);
+            }
+        };
+        if (quick500 != null) quick500.setOnClickListener(quickFill);
+        if (quick1000 != null) quick1000.setOnClickListener(quickFill);
+        if (quick2000 != null) quick2000.setOnClickListener(quickFill);
+        if (quick5000 != null) quick5000.setOnClickListener(quickFill);
         relativeLayout.setOnClickListener(this);
 
         radiogropPaymetMode = view.findViewById(R.id.radiogropPaymetMode);
@@ -188,6 +204,7 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
                             }
 
                             txt_minamount.setText("Minimum Deposit Amount \u20B9"+minimumdepositamount);
+                            whatsappNumber = adminDetaisModels.get(0).getWhatsappNumber();
                         }
                         catch (Exception e) {
                             // Handle exception

@@ -370,7 +370,7 @@
                         android:layout_marginEnd="10dp"
                         android:adjustViewBounds="true"
                         android:scaleType="centerInside"
-                        android:src="@drawable/ic_spades"
+                        android:src="@drawable/ic_heart"
                         app:tint="#042246" />
 
                     <TextView
@@ -458,7 +458,7 @@
                         android:layout_marginEnd="10dp"
                         android:adjustViewBounds="true"
                         android:scaleType="centerInside"
-                        android:src="@drawable/ic_kolkata"
+                        android:src="@drawable/ic_spades"
                         app:tint="#042246" />
 
                     <TextView
@@ -470,7 +470,7 @@
                         android:singleLine="true"
                         android:ellipsize="none"
                         android:includeFontPadding="false"
-                        android:text="Anna 999"
+                        android:text="Kolkata Fatafat"
                         android:textColor="#042246"
                         android:textSize="12sp"
                         android:textStyle="bold" />

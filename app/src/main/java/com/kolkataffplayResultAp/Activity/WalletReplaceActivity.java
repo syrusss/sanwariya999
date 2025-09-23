@@ -38,7 +38,7 @@ public class WalletReplaceActivity extends AppCompatActivity {
             AddFundsFragment fragment = new AddFundsFragment();
             FragmentManager fragmentManager = getSupportFragmentManager();
             fragmentManager.beginTransaction().replace(R.id.replaceWallet,fragment).commit();
-            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Add Funds");
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Add Fund");
         }
         if (i == 2)
         {

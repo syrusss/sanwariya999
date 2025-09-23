@@ -13,6 +13,10 @@
             android:icon="@drawable/wallet_icon"
             android:title="@string/menu_wallet_history" />
         <item
+            android:id="@+id/nav_manageBank"
+            android:icon="@drawable/bank"
+            android:title="Bank Details" />
+        <item
             android:id="@+id/nav_withdrawFunds"
             android:icon="@drawable/withdraw_icon"
             android:title="@string/menu_withdraw" />

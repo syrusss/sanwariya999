@@ -73,10 +73,11 @@
             android:id="@+id/addFundsNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add Funds to your Wallet"
-            android:background="@drawable/transfer_note_bg"
+            android:text="Minimum Deposit :- 300\nMaximum Deposit :- No Limit\nAutomatic Fund add karne m कोई problem हो तो WhatsApp करें।"
+            android:background="@drawable/banner_bg_dark_blue"
             android:textStyle="bold"
-            android:textColor="@color/red"
+            android:textColor="@color/white"
+            android:textSize="14sp"
             android:padding="12dp"
             android:layout_marginTop="@dimen/margin_fifteen"/>
 
@@ -84,8 +85,8 @@
             android:layout_marginTop="@dimen/margin_fifteen"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Enter Amount"
-            android:textSize="@dimen/wallet_menu"
+            android:text="Enter Fund"
+            android:textSize="18sp"
             android:textColor="@color/black"/>
 
         <EditText
@@ -97,13 +98,69 @@
             android:layout_marginTop="@dimen/five"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:hint="Enter Amount"
+            android:hint="Enter Fund"
             android:inputType="number"
             android:maxLength="10"
             android:maxLines="1"
             android:textColor="@color/black"
             android:textColorHint="@color/betting_hint"
             android:background="@drawable/transfer_input_bg"/>
+
+        <!-- Quick amount buttons row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/margin_fifteen">
+
+            <TextView
+                android:id="@+id/quick_500"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="500"
+                android:textStyle="bold"
+                android:textColor="@color/btn_text"
+                android:background="@drawable/transfer_button_bg"
+                android:layout_marginRight="8dp"/>
+
+            <TextView
+                android:id="@+id/quick_1000"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="1000"
+                android:textStyle="bold"
+                android:textColor="@color/btn_text"
+                android:background="@drawable/transfer_button_bg"
+                android:layout_marginRight="8dp"/>
+
+            <TextView
+                android:id="@+id/quick_2000"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="2000"
+                android:textStyle="bold"
+                android:textColor="@color/btn_text"
+                android:background="@drawable/transfer_button_bg"
+                android:layout_marginRight="8dp"/>
+
+            <TextView
+                android:id="@+id/quick_5000"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="5000"
+                android:textStyle="bold"
+                android:textColor="@color/btn_text"
+                android:background="@drawable/transfer_button_bg"/>
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txt_minamount"
@@ -118,8 +175,9 @@
             android:id="@+id/ralativeLayoutGroupViewSinglepana"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/five"
-            android:background="@drawable/transfer_input_bg">
+            android:layout_marginTop="@dimen/margin_fifteen"
+            android:background="@drawable/transfer_input_bg"
+            android:visibility="gone">
 
             <RadioGroup
                 android:id="@+id/radiogropPaymetMode"
@@ -132,7 +190,7 @@
                     android:id="@+id/radioGooglePay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginRight="@dimen/margin_fifteen"
+                    android:layout_marginRight="24dp"
                     android:drawableTint="@color/betting_txt"
                     android:text="Google Pay"
                     android:textColor="@color/betting_txt" />
@@ -141,6 +199,7 @@
                     android:id="@+id/radioPhonePe"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginRight="24dp"
                     android:drawableTint="@color/betting_txt"
                     android:text="PhonePe"
                     android:textColor="@color/betting_txt" />
@@ -154,11 +213,12 @@
             </RadioGroup>
         </RelativeLayout>
 
+
         <TextView
             android:visibility="visible"
             android:id="@+id/addmoney"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_marginLeft="10dp"
             android:layout_marginTop="30dp"
             android:layout_marginRight="10dp"
@@ -166,8 +226,8 @@
             android:background="@drawable/transfer_button_bg"
             android:gravity="center"
             android:maxLines="1"
-            android:padding="15dp"
-            android:text="PROCEED"
+            android:padding="10dp"
+            android:text="ADD FUND"
             android:textColor="@color/btn_text"/>
 
         <!-- Hidden placeholders to keep legacy IDs referenced in Java -->
