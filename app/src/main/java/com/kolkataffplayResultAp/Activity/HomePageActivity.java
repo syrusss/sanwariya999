@@ -163,6 +163,17 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         FetchDataRepository.getMessages(this);
         mutablelivedata();
 
+        // Set footer version text dynamically
+        try {
+            TextView footerVersion = findViewById(R.id.navFooterVersion);
+            if (footerVersion != null) {
+                String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                int versionCode = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                footerVersion.setText("Version " + versionName + " (" + versionCode + ")");
+                footerVersion.bringToFront();
+            }
+        } catch (Exception ignored) { }
+
     }
 
     private void generateToken()
@@ -266,12 +277,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 
-                if (id == R.id.nav_language) {
-                    android.util.Log.d("HomePageActivity", "Language menu item clicked");
-                    showLanguageSelectionDialog();
-                    drawer.closeDrawers();
-                    return true;
-                }
+                // Language menu temporarily hidden
                 
                 // Let Navigation Component handle other items and close drawer
                 boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
@@ -304,12 +310,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 
-                if (id == R.id.nav_language) {
-                    android.util.Log.d("HomePageActivity", "Language menu item clicked");
-                    showLanguageSelectionDialog();
-                    drawer.closeDrawers();
-                    return true;
-                }
+                // Language menu temporarily hidden
                 
                 // Let Navigation Component handle other items and close drawer
                 boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
@@ -390,6 +391,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         walletAmountHeader.setText("₹ "+ wallet_amt);
                         headerMemberMobileNumber.setText(mobile);
                         userNameHeader.setText(name);
+                        // Bottom footer version is set separately outside header
                         transferstatus=profileDetailsModals.get(0).getMember_transferstatus();
 
                         if(member_status!=null)
@@ -667,7 +669,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
             translateMenuItemIfNeeded(menu.findItem(R.id.nav_howToPlay), R.string.menu_how_to_play);
             translateMenuItemIfNeeded(menu.findItem(R.id.nav_Refer), R.string.menu_invite_friends);
             translateMenuItemIfNeeded(menu.findItem(R.id.nav_changePassword), R.string.menu_change_password);
-            translateMenuItemIfNeeded(menu.findItem(R.id.nav_language), R.string.language);
+            // Language menu temporarily hidden
             translateMenuItemIfNeeded(menu.findItem(R.id.nav_logout), R.string.menu_logout);
         } catch (Exception ignored) { }
     }

@@ -70,6 +70,10 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
     NotificationListAdapter notificationListAdapter;
     LinearLayoutManager layoutManager;
     RelativeLayout layout_default;
+    
+    // Retry mechanism variables
+    private int retryCount = 0;
+    private static final int MAX_RETRY_ATTEMPTS = 3;
 
     @Override
     protected void onCreate(Bundle savedInstanceState)
@@ -130,25 +134,22 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy)
             {
                 super.onScrolled(recyclerView, dx, dy);
-                if(!isLoading)
-                {
-                    if(layoutManager.findLastCompletelyVisibleItemPosition() == notificationListModels.size() - 1)
-                    {
+                
+                // Only trigger if scrolling down and not already loading
+                if (dy > 0 && !isLoading && notificationListModels.size() > 0) {
+                    int lastVisiblePosition = layoutManager.findLastCompletelyVisibleItemPosition();
+                    int totalItems = notificationListModels.size();
+                    
+                    // Trigger when user reaches the last item
+                    if (lastVisiblePosition == totalItems - 1) {
                         try {
-                            if(Integer.parseInt(remainingrows)>0) {
+                            int remainingRows = Integer.parseInt(remainingrows);
+                            if (remainingRows > 0) {
                                 getNotificationList();
-                                isLoading = true;
                             }
-                            else
-                            {
-
-                            }
+                        } catch (Exception e) {
+                            // Ignore parsing errors
                         }
-                        catch (Exception e)
-                        {
-
-                        }
-
                     }
                 }
             }
@@ -158,10 +159,17 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
 
     public    void getNotificationList()
     {
+        // Prevent multiple simultaneous calls
+        if (isLoading) {
+            return;
+        }
+        
         if(notificationListModels.size()<=0)
         {
-            progressBar.showDialog();;
+            progressBar.showDialog();
         }
+        
+        isLoading = true;
 
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call = apiConfig.getNotificationList(memberId,lastid);
@@ -173,36 +181,116 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                 }
                 catch (Exception e)
                 {}
-
+                
+                // Enhanced error handling for different HTTP status codes
                 if (response.isSuccessful()) {
-                    String status = response.body().getStatus();
-                    if (status.equalsIgnoreCase("success"))
-                    {
-                        layout_default.setVisibility(View.GONE);
-                        list_notification.setVisibility(View.VISIBLE);
-                       List<NotificationListModel> notificationListModels=response.body().getNotificationListModels();
-                        lastid=response.body().getLastId();
-                        remainingrows=response.body().getTotalRemainingrows();
-                        loadMore(notificationListModels);
+                    if (response.body() != null) {
+                        String status = response.body().getStatus();
+                        if (status != null && status.equalsIgnoreCase("success"))
+                        {
+                            // Reset retry count on successful response
+                            retryCount = 0;
+                            
+                            List<NotificationListModel> newItems = response.body().getNotificationListModels();
+                            lastid = response.body().getLastId();
+                            remainingrows = response.body().getTotalRemainingrows();
 
-
-                    }
-                    else
-                    {
-                        progressBar.hideDiaolg();
+                            if (newItems != null && newItems.size() > 0) {
+                                layout_default.setVisibility(View.GONE);
+                                list_notification.setVisibility(View.VISIBLE);
+                                loadMore(newItems);
+                            } else {
+                                // No items returned – show empty state
+                                layout_default.setVisibility(View.VISIBLE);
+                                list_notification.setVisibility(View.GONE);
+                            }
+                        }
+                        else
+                        {
+                            // API returned failure status – show empty state when we have nothing
+                            if(notificationListModels.size()<=0) {
+                                layout_default.setVisibility(View.VISIBLE);
+                                list_notification.setVisibility(View.GONE);
+                            }
+                            // Show specific error message
+                            String errorMsg = response.body().getMessage();
+                            if (errorMsg != null && !errorMsg.isEmpty()) {
+                                Toast.makeText(getApplicationContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    } else {
+                        // Empty response body
                         if(notificationListModels.size()<=0) {
                             layout_default.setVisibility(View.VISIBLE);
                             list_notification.setVisibility(View.GONE);
                         }
-
+                        Toast.makeText(getApplicationContext(), "Empty response from server", Toast.LENGTH_LONG).show();
                     }
+                } else {
+                    // HTTP error - handle different status codes
+                    String errorMessage = "Server Error";
+                    switch (response.code()) {
+                        case 500:
+                            errorMessage = "Server Internal Error (500) - Please try again later";
+                            break;
+                        case 404:
+                            errorMessage = "API endpoint not found (404)";
+                            break;
+                        case 403:
+                            errorMessage = "Access forbidden (403)";
+                            break;
+                        case 400:
+                            errorMessage = "Bad request (400)";
+                            break;
+                        default:
+                            errorMessage = "HTTP Error " + response.code();
+                            break;
+                    }
+                    
+                    if(notificationListModels.size()<=0) {
+                        layout_default.setVisibility(View.VISIBLE);
+                        list_notification.setVisibility(View.GONE);
+                    }
+                    Toast.makeText(getApplicationContext(), errorMessage, Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
                 progressBar.hideDiaolg();
-                Toast.makeText(getApplicationContext(),"Something Went Wrong",Toast.LENGTH_LONG).show();
+                
+                // Retry mechanism for network failures
+                if (retryCount < MAX_RETRY_ATTEMPTS) {
+                    retryCount++;
+                    Toast.makeText(getApplicationContext(), 
+                        "Retrying... (" + retryCount + "/" + MAX_RETRY_ATTEMPTS + ")", 
+                        Toast.LENGTH_SHORT).show();
+                    
+                    // Retry after 2 seconds
+                    handler.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            getNotificationList();
+                        }
+                    }, 2000);
+                    return;
+                }
+                
+                // Ensure a visible empty state on failure when there is no data
+                if(notificationListModels.size()<=0) {
+                    layout_default.setVisibility(View.VISIBLE);
+                    list_notification.setVisibility(View.GONE);
+                }
+                
+                // Show detailed error message
+                String errorMessage = "Network Error: " + t.getMessage();
+                if (t.getMessage() != null && t.getMessage().contains("timeout")) {
+                    errorMessage = "Request timeout - Please check your internet connection";
+                } else if (t.getMessage() != null && t.getMessage().contains("UnknownHostException")) {
+                    errorMessage = "Cannot connect to server - Please check your internet connection";
+                }
+                
+                Toast.makeText(getApplicationContext(), errorMessage, Toast.LENGTH_LONG).show();
             }
         });
 

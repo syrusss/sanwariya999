@@ -4,61 +4,72 @@
     android:layout_height="wrap_content"
     android:gravity="bottom"
     android:orientation="vertical"
-    android:background="@color/background"
-     android:padding="5dp">
+    android:background="@color/white"
+    android:padding="16dp"
+    android:layout_margin="8dp"
+    android:elevation="2dp"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp">
 
     <RelativeLayout
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="5dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
     <ImageView
-        android:layout_marginRight="2dp"
+        android:layout_marginRight="15dp"
         android:id="@+id/userProfile"
-        android:layout_width="60dp"
-        android:layout_height="80dp"
-        android:src="@mipmap/ic_launcher" />
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@mipmap/ic_launcher"
+        android:background="@drawable/circle_background"
+        android:padding="8dp" />
 
     <TextView
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="5dp"
         android:layout_toRightOf="@+id/userProfile"
         android:id="@+id/notificationtitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="User Name"
-        android:textColor="@color/white"
-        android:gravity="center"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
-        <TextView
-
-            android:layout_toRightOf="@+id/userProfile"
-            android:layout_below="@+id/notificationtitle"
-            android:id="@+id/notificationcontent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/white"
-            android:text="wallet amount"
-            android:gravity="center"
-           />
-        <TextView
-            android:layout_toRightOf="@+id/userProfile"
-            android:id="@+id/notificationdate"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="+911234567890"
-            android:textColor="@color/white"
-            android:layout_below="@+id/notificationcontent"
-            android:gravity="center"
-            />
-
-<!--
-        <View
-            android:layout_marginTop="@dimen/margin_fifteen"
-            android:layout_below="@+id/headerMemberMobileNumber"
-            android:layout_width="match_parent"
-            android:layout_height="0.2dp"
-            android:background="@color/white"/>
--->
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginEnd="10dp" />
+        
+    <TextView
+        android:layout_toRightOf="@+id/userProfile"
+        android:layout_below="@+id/notificationtitle"
+        android:id="@+id/notificationcontent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/details"
+        android:text="wallet amount"
+        android:textSize="14sp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="10dp" />
+        
+    <TextView
+        android:layout_toRightOf="@+id/userProfile"
+        android:id="@+id/notificationdate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+911234567890"
+        android:textColor="@color/hint_color"
+        android:textSize="12sp"
+        android:layout_below="@+id/notificationcontent"
+        android:layout_marginTop="4dp" />
 
     </RelativeLayout>
+    
+    <!-- Divider line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/hint_color"
+        android:layout_marginTop="8dp"
+        android:alpha="0.2" />
+
 </RelativeLayout>

@@ -56,10 +56,13 @@
             android:id="@+id/nav_changePassword"
             android:icon="@drawable/privacy"
             android:title="@string/menu_password" />
+        <!-- Language temporarily hidden -->
+        <!--
         <item
             android:id="@+id/nav_language"
             android:icon="@drawable/ic_baseline_language_24"
             android:title="@string/language" />
+        -->
     </group>
     
     <group android:checkableBehavior="single">

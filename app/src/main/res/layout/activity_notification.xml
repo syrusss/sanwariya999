@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".Activity.NotificationActivity">
 
     <include layout="@layout/toolbar_layout"/>
@@ -28,6 +29,7 @@
             android:layout_below="@+id/bell"
             android:text="No New Notification"
             android:textStyle="bold"
+            android:textColor="@color/black"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
@@ -37,6 +39,9 @@
         android:layout_below="@+id/toolbar"
         android:id="@+id/list_notification"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:padding="8dp"
+        android:clipToPadding="false"/>
 
 </RelativeLayout>

@@ -17,6 +17,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class AppConfig
 {
     public static String BASE_URL = "https://matkajunction.online/AdminPanel/adminkolkataff/api/";
+    public static String FALLBACK_BASE_URL = "https://kolkataffofficial.online/adminkolkataff/";
     ;
     public static Retrofit getRetrofit()
     {
@@ -45,6 +46,24 @@ public class AppConfig
                 .build();
         return new Retrofit.Builder()
                 .baseUrl(BASE_URL)
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .build();
+    }
+    
+    public static Retrofit getFallbackRetrofit()
+    {
+        Gson gson = new GsonBuilder().setLenient().create();
+        HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
+        interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+        
+        OkHttpClient client = new OkHttpClient.Builder()
+                .addInterceptor(interceptor)
+                .readTimeout(120, TimeUnit.SECONDS)
+                .connectTimeout(120, TimeUnit.SECONDS)
+                .build();
+        return new Retrofit.Builder()
+                .baseUrl(FALLBACK_BASE_URL)
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();
