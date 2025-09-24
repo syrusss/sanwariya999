@@ -73,12 +73,16 @@
             android:id="@+id/addFundsNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Minimum Deposit :- 300\nMaximum Deposit :- No Limit\nAutomatic Fund add karne m कोई problem हो तो WhatsApp करें।"
-            android:background="@drawable/banner_bg_dark_blue"
+            android:text="Note: If you have any issues with automatic fund addition, please contact us on WhatsApp. | नोट: स्वचालित फंड जोड़ने में कोई दिक्कत हो तो WhatsApp करें"
             android:textStyle="bold"
-            android:textColor="@color/white"
+            android:textColor="@android:color/holo_red_dark"
             android:textSize="14sp"
-            android:padding="12dp"
+            android:padding="8dp"
+            android:singleLine="true"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
             android:layout_marginTop="@dimen/margin_fifteen"/>
 
         <TextView
@@ -165,9 +169,20 @@
         <TextView
             android:id="@+id/txt_minamount"
             android:textColor="@color/black"
-            android:textSize="15dp"
-            android:text="Minimum Deposit Amount ₹300"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:text="Minimum Deposit -: ₹0"
             android:layout_marginTop="@dimen/five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/txt_maxamount"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:text="Maximum Deposit -: ₹0"
+            android:layout_marginTop="4dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
@@ -177,40 +192,108 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_fifteen"
             android:background="@drawable/transfer_input_bg"
-            android:visibility="gone">
+            android:visibility="visible">
 
-            <RadioGroup
+            <!-- Deprecated radio labels removed; checkboxes placed near icons below -->
+            <View
                 android:id="@+id/radiogropPaymetMode"
                 android:layout_width="match_parent"
+                android:layout_height="0dp"/>
+
+            <!-- Icon-style payment options -->
+            <LinearLayout
+                android:layout_below="@+id/radiogropPaymetMode"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="12dp"
                 android:orientation="horizontal"
-                android:padding="12dp">
+                android:weightSum="3">
 
-                <RadioButton
-                    android:id="@+id/radioGooglePay"
-                    android:layout_width="wrap_content"
+                <!-- PhonePe -->
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginRight="24dp"
-                    android:drawableTint="@color/betting_txt"
-                    android:text="Google Pay"
-                    android:textColor="@color/betting_txt" />
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:layout_marginRight="@dimen/five">
+                    <CheckBox
+                        android:id="@+id/radioPhonePe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/betting_txt"
+                        android:text=""
+                        android:layout_marginRight="8dp"/>
+                    <LinearLayout
+                        android:id="@+id/layoutPhonepe"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:background="@drawable/pill_phonepe">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/phonepe2"
+                            android:contentDescription="@string/app_name"/>
+                    </LinearLayout>
+                </LinearLayout>
 
-                <RadioButton
-                    android:id="@+id/radioPhonePe"
-                    android:layout_width="wrap_content"
+                <!-- Paytm -->
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginRight="24dp"
-                    android:drawableTint="@color/betting_txt"
-                    android:text="PhonePe"
-                    android:textColor="@color/betting_txt" />
-                <RadioButton
-                    android:id="@+id/radioOther"
-                    android:layout_width="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/five"
+                    android:layout_marginRight="@dimen/five">
+                    <CheckBox
+                        android:id="@+id/radioPaytm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/betting_txt"
+                        android:text=""
+                        android:layout_marginRight="8dp"/>
+                    <LinearLayout
+                        android:id="@+id/layoutPaytm"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:background="@drawable/pill_paytm">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/paytm_icon"
+                            android:contentDescription="@string/app_name"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- GPay -->
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:drawableTint="@color/betting_txt"
-                    android:text="Other"
-                    android:textColor="@color/betting_txt" />
-            </RadioGroup>
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/five">
+                    <CheckBox
+                        android:id="@+id/radioGooglePay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/betting_txt"
+                        android:text=""
+                        android:layout_marginRight="8dp"/>
+                    <LinearLayout
+                        android:id="@+id/layoutGoogle"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:background="@drawable/pill_gpay">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/googlepay_icon"
+                            android:contentDescription="@string/app_name"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
         </RelativeLayout>
 
 
@@ -230,27 +313,7 @@
             android:text="ADD FUND"
             android:textColor="@color/btn_text"/>
 
-        <!-- Hidden placeholders to keep legacy IDs referenced in Java -->
-        <LinearLayout
-            android:id="@+id/layoutGoogle"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"/>
-        <LinearLayout
-            android:id="@+id/layoutPhonepe"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"/>
-        <LinearLayout
-            android:id="@+id/layoutPaytm"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"/>
-        <LinearLayout
-            android:id="@+id/layoutOther"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"/>
+        <!-- Note placeholders remain hidden -->
         <TextView android:id="@+id/txt_googlepaynote" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
         <TextView android:id="@+id/txt_phonepenote" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
         <TextView android:id="@+id/txt_paytmnote" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
