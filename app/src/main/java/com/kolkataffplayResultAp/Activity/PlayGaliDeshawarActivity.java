@@ -200,9 +200,20 @@ public class PlayGaliDeshawarActivity extends AppCompatActivity implements View.
         } else if (v.getId() == R.id.img_graph) {
             position = (Integer) v.getTag();
             marketId = String.valueOf(marketList.get(position).getMarketId());
-            Intent intent1 = new Intent(getApplicationContext(), ChartActivity.class);
-            intent1.putExtra("MarketId", marketId);
-            startActivity(intent1);
+            String activeStatus = String.valueOf(marketList.get(position).getMarketActiveStatus());
+            if (activeStatus.equalsIgnoreCase("active")) {
+                Intent intent1 = new Intent(getApplicationContext(), ChartActivity.class);
+                intent1.putExtra("MarketId", marketId);
+                startActivity(intent1);
+            } else {
+                View view = (View) v.getTag(R.integer.game_list_recycler_position);
+                if (view != null) {
+                    view.startAnimation(AnimationUtils.loadAnimation(getApplicationContext(), R.anim.shake));
+                }
+                Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator.vibrate(500);
+                Toast.makeText(getApplicationContext(), "Market is Closed", Toast.LENGTH_SHORT).show();
+            }
         } else if (v.getId() == R.id.game_list_linear_layout) {
             position = (Integer) v.getTag();
             marketId = String.valueOf(marketList.get(position).getMarketId());

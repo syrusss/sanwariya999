@@ -20,10 +20,15 @@
             android:id="@+id/imgSingleDigit"
             android:layout_width="140dp"
             android:layout_height="140dp"
+            android:layout_alignParentStart="true"
             android:layout_marginStart="@dimen/activity_margin"
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/sd" />
 
         <ImageView
@@ -35,6 +40,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/jdd" />
 
         <ImageView
@@ -43,6 +52,10 @@
             android:layout_height="140dp"
             android:layout_below="@+id/imgSingleDigit"
             android:layout_marginStart="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/spp" />
 
         <ImageView
@@ -54,6 +67,10 @@
             android:layout_marginStart="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/dpp" />
 
         <ImageView
@@ -66,6 +83,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/tpp" />
 
         <ImageView
@@ -77,6 +98,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/hss" />
 
         <ImageView
@@ -89,6 +114,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/game_tile_bg"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            android:padding="16dp"
             android:src="@drawable/fss" />
     </RelativeLayout>
     </ScrollView>

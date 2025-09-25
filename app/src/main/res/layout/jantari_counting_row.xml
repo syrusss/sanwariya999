@@ -19,11 +19,11 @@
             android:id="@+id/listCounting"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/background"
+            android:background="@drawable/jantari_cell_bg"
             android:gravity="center_horizontal"
             android:padding="10dp"
             android:text="01"
-            android:textColor="@color/white" />
+            android:textColor="@color/black" />
 
         <EditText
             android:id="@+id/jan_enumber"

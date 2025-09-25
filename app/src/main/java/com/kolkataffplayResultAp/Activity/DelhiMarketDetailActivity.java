@@ -269,8 +269,9 @@ public class DelhiMarketDetailActivity extends AppCompatActivity implements View
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                if (response.isSuccessful()) {
-                    progressBar.hideDiaolg();
+                // Always hide loader
+                progressBar.hideDiaolg();
+                if (response.isSuccessful() && response.body() != null) {
                     String status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success")) {
                         mutablelivedata();
@@ -287,7 +288,12 @@ public class DelhiMarketDetailActivity extends AppCompatActivity implements View
 
                     } else if (status.equalsIgnoreCase("closed") | status.equalsIgnoreCase("closed")) {
                         Toast.makeText(getApplicationContext(), "Market is closed on today", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(getApplicationContext(), "Something went wrong. Please try again.", Toast.LENGTH_SHORT).show();
                     }
+                } else {
+                    // Non-2xx HTTP -> avoid endless loading and inform user
+                    Toast.makeText(getApplicationContext(), "Server error. Please try again later.", Toast.LENGTH_SHORT).show();
                 }
 
             }

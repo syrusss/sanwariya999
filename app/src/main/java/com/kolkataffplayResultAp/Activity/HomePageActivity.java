@@ -136,7 +136,11 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
         progressBar = new ProgressBar(this);
-        checkForUpdate();
+        // Disable Play Core path if Play Store is not used; use custom checker instead
+        // checkForUpdate();
+        try {
+            new com.kolkataffplayResultAp.Utils.UpdateChecker(this).checkAndPrompt();
+        } catch (Exception ignored) {}
 
 
         generateToken();
@@ -507,21 +511,23 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     @Override
     protected void onResume() {
         super.onResume();
-        mAppUpdateManager.getAppUpdateInfo().addOnSuccessListener(new OnSuccessListener<AppUpdateInfo>() {
-            @Override
-            public void onSuccess(AppUpdateInfo result) {
-                if (result.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS)
-                {
-                    try
+        if (mAppUpdateManager != null) {
+            mAppUpdateManager.getAppUpdateInfo().addOnSuccessListener(new OnSuccessListener<AppUpdateInfo>() {
+                @Override
+                public void onSuccess(AppUpdateInfo result) {
+                    if (result.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS)
                     {
-                        mAppUpdateManager.startUpdateFlowForResult(result,AppUpdateType.IMMEDIATE,HomePageActivity.this,
-                                RC_APP_UPDATE);
-                    } catch (IntentSender.SendIntentException e) {
-                        e.printStackTrace();
+                        try
+                        {
+                            mAppUpdateManager.startUpdateFlowForResult(result,AppUpdateType.IMMEDIATE,HomePageActivity.this,
+                                    RC_APP_UPDATE);
+                        } catch (IntentSender.SendIntentException e) {
+                            e.printStackTrace();
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
 
 
 

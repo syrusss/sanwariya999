@@ -341,9 +341,20 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             position = (Integer) v.getTag();
             marketId = String.valueOf(marketList.get(position).getMarketId());
-            Intent intent = new Intent(getActivity(), MarketChartListActivity.class);
-            intent.putExtra("MarketId", marketId);
-            startActivity(intent);
+            String activeStatus = String.valueOf(marketList.get(position).getMarketActiveStatus());
+            if (activeStatus.equalsIgnoreCase("active")) {
+                Intent intent = new Intent(getActivity(), MarketChartListActivity.class);
+                intent.putExtra("MarketId", marketId);
+                startActivity(intent);
+            } else {
+                View view = (View) v.getTag(R.integer.game_list_recycler_position);
+                if (view != null) {
+                    view.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shake));
+                }
+                Vibrator vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator.vibrate(500);
+                Toast.makeText(getActivity(), "Market is Closed", Toast.LENGTH_SHORT).show();
+            }
         }
         else if (v.getId() == R.id.galideshwar)
         {

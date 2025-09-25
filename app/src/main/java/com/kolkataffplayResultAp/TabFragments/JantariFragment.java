@@ -264,8 +264,9 @@ public class JantariFragment extends Fragment implements View.OnClickListener, T
             call.enqueue(new Callback<DataResponse>() {
                 @Override
                 public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                    if (response.isSuccessful()) {
-                        progressBar.hideDiaolg();
+                    // Always hide loader on any terminal response
+                    progressBar.hideDiaolg();
+                    if (response.isSuccessful() && response.body() != null) {
                         String status = response.body().getStatus();
                         if (status.equalsIgnoreCase("success")) {
                             mutablelivedata();
@@ -282,7 +283,13 @@ public class JantariFragment extends Fragment implements View.OnClickListener, T
 
                         } else if (status.equalsIgnoreCase("closed") | status.equalsIgnoreCase("closed")) {
                             Toast.makeText(getActivity(), "Market is closed on today", Toast.LENGTH_SHORT).show();
+                        } else {
+                            // Unknown API status
+                            Toast.makeText(getActivity(), "Something went wrong. Please try again.", Toast.LENGTH_SHORT).show();
                         }
+                    } else {
+                        // Non-2xx HTTP response (e.g., 500) -> show a friendly error
+                        Toast.makeText(getActivity(), "Server error. Please try again later.", Toast.LENGTH_SHORT).show();
                     }
 
                 }

@@ -278,7 +278,8 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 					.appendQueryParameter("pn", name)
 					.appendQueryParameter("tn", "Add money to wallet")
 					.appendQueryParameter("am", amt)
-					.appendQueryParameter("tid", transactionId)
+					// UPI spec uses 'tr' (transaction reference). Using 'tid' causes some apps to fail.
+					.appendQueryParameter("tr", transactionId)
 					.appendQueryParameter("cu", "INR")
 					.build();
 
@@ -307,8 +308,8 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 			// Extra fallback for PhonePe: try phonepe:// intent (some builds require custom scheme)
 			if ("PhonePe".equalsIgnoreCase(paymentType)) {
 				try {
-					Intent pp = new Intent(Intent.ACTION_VIEW);
-					pp.setData(Uri.parse("phonepe://pay?pa=" + upiId + "&pn=" + Uri.encode(name) + "&tn=" + Uri.encode("Add money to wallet") + "&am=" + amt + "&cu=INR&tid=" + transactionId));
+				Intent pp = new Intent(Intent.ACTION_VIEW);
+				pp.setData(Uri.parse("phonepe://pay?pa=" + upiId + "&pn=" + Uri.encode(name) + "&tn=" + Uri.encode("Add money to wallet") + "&am=" + amt + "&cu=INR&tr=" + transactionId));
 					pp.setPackage("com.phonepe.app");
 					if (pp.resolveActivity(requireActivity().getPackageManager()) != null) {
 						startActivityForResult(pp, 1);
