@@ -666,6 +666,7 @@ import com.kolkataffplayResultAp.Activity.MarketChartListActivity;
 import com.kolkataffplayResultAp.Activity.PlayGaliDeshawarActivity;
 import com.kolkataffplayResultAp.Activity.StarLineMarketActivity;
 import com.kolkataffplayResultAp.Activity.WalletPageActivity;
+import com.kolkataffplayResultAp.Activity.WalletReplaceActivity;
 import com.kolkataffplayResultAp.AdapterClasses.MarketListAdapter;
 import com.kolkataffplayResultAp.Chat.ChatActivity;
 import com.kolkataffplayResultAp.Classes.ProgressBar;
@@ -776,6 +777,9 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         
         // Setup marquee text after view is fully created
         setupMarqueeText();
+        
+        // Start blinking animation for Add Funds button
+        startAddFundsBlinkingAnimation();
         
         return view;
     }
@@ -987,13 +991,19 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         }
         else if(v.getId() == R.id.layout_addpoint)
         {
+            // Stop blinking animation when button is clicked
+            if (layout_addpoint != null) {
+                layout_addpoint.clearAnimation();
+            }
+            
             if(HomePageActivity.member_status.equalsIgnoreCase("pending"))
             {
                 Toast.makeText(getActivity(),adminDetaisModels.get(0).getPending_account_message(),Toast.LENGTH_LONG).show();
             }
             else
             {
-                Intent intent = new Intent(getActivity(), WalletPageActivity.class);
+                Intent intent = new Intent(getActivity(), WalletReplaceActivity.class);
+                intent.putExtra("typeId","1");
                 startActivity(intent);
             }
         }
@@ -1003,13 +1013,19 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         }
         else if(v.getId() == R.id.btnAddPoint)
         {
+            // Stop blinking animation when button is clicked
+            if (layout_addpoint != null) {
+                layout_addpoint.clearAnimation();
+            }
+            
             if(HomePageActivity.member_status.equalsIgnoreCase("pending"))
             {
                 Toast.makeText(getActivity(),adminDetaisModels.get(0).getPending_account_message(),Toast.LENGTH_LONG).show();
             }
             else
             {
-                Intent intent = new Intent(getActivity(), WalletPageActivity.class);
+                Intent intent = new Intent(getActivity(), WalletReplaceActivity.class);
+                intent.putExtra("typeId","1");
                 startActivity(intent);
             }
         }
@@ -1213,6 +1229,13 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 marqueeText.setFocusable(true);
                 marqueeText.setFocusableInTouchMode(true);
             }
+        }
+    }
+
+    private void startAddFundsBlinkingAnimation() {
+        if (layout_addpoint != null && HomePageActivity.member_status.equalsIgnoreCase("Active")) {
+            // Start the advanced blinking animation with multiple effects
+            layout_addpoint.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.blink_advanced_animation));
         }
     }
 

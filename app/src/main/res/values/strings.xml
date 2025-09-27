@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Anna 999</string>
+    <string name="app_name">ANNA 999</string>
     <string name="notification">Notifications</string>
     <string name="marketchart">Market Chart</string>
     <string name="gali_bid">Bid History</string>
@@ -79,6 +79,7 @@
     <string name="menu_share">Share App</string>
     <string name="menu_rate">Rate App</string>
     <string name="menu_wallet_history">Wallet History</string>
+    <string name="menu_add_funds">Add Funds</string>
     <string name="menu_withdraw">Withdraw</string>
     <string name="menu_win_history">Win History</string>
     <string name="menu_game_rates">Game Rates</string>

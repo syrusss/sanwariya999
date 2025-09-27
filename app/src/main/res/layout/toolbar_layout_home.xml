@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginLeft="10dp"
-            android:text="Anna 999"
+            android:text="ANNA 999"
             android:singleLine="true"
             android:textColor="@color/white"
             android:textSize="@dimen/activity_vertical_margin"

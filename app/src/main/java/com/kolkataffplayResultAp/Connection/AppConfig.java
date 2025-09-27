@@ -41,8 +41,9 @@ public class AppConfig
         OkHttpClient client = new OkHttpClient.Builder()
                 .addInterceptor(interceptor)
                 .dns(customDns)
-                .readTimeout(120, TimeUnit.SECONDS)
-                .connectTimeout(120, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .writeTimeout(30, TimeUnit.SECONDS)
                 .build();
         return new Retrofit.Builder()
                 .baseUrl(BASE_URL)
@@ -59,8 +60,9 @@ public class AppConfig
         
         OkHttpClient client = new OkHttpClient.Builder()
                 .addInterceptor(interceptor)
-                .readTimeout(120, TimeUnit.SECONDS)
-                .connectTimeout(120, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .writeTimeout(30, TimeUnit.SECONDS)
                 .build();
         return new Retrofit.Builder()
                 .baseUrl(FALLBACK_BASE_URL)

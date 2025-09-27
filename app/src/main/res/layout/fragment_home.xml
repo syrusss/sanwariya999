@@ -120,7 +120,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:text="Welcome to Anna 999 – Bet Fearlessly, Win Limitlessly! | अन्ना 999 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
+                        android:text="Welcome to ANNA 999 – Bet Fearlessly, Win Limitlessly! | अन्ना 999 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
                         android:textColor="#e4ac24"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -427,7 +427,7 @@
                     android:layout_height="48dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/pill_game_button"
+                    android:background="@drawable/pill_game_button_blinking"
                     android:paddingLeft="12dp"
                     android:paddingRight="12dp"
                     android:orientation="horizontal"
@@ -443,7 +443,7 @@
                         android:adjustViewBounds="true"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_wallet"
-                        app:tint="#042246" />
+                        app:tint="#e4ac24" />
 
                     <TextView
                         android:id="@+id/gamename2"
@@ -455,7 +455,7 @@
                         android:ellipsize="none"
                         android:includeFontPadding="false"
                         android:text="Add Funds"
-                        android:textColor="#042246"
+                        android:textColor="#e4ac24"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>

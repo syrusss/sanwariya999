@@ -60,7 +60,7 @@
             android:layout_below="@+id/splash_img"
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/hind_regular"
-            android:text="Anna 999"
+            android:text="ANNA 999"
             android:textColor="@color/text_color2"
             android:textSize="30dp"
             android:visibility="gone" />

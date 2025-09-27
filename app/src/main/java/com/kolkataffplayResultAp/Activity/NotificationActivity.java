@@ -90,6 +90,8 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
         memberId = sharedPreferences.getString("CustomerId", "");
         setRecyclerview();
         addScrollerListener();
+        
+        // Pre-load notifications immediately without delay
         getNotificationList();
     }
 
@@ -266,13 +268,13 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                         "Retrying... (" + retryCount + "/" + MAX_RETRY_ATTEMPTS + ")", 
                         Toast.LENGTH_SHORT).show();
                     
-                    // Retry after 2 seconds
+                    // Retry after 1 second (faster retry)
                     handler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
                             getNotificationList();
                         }
-                    }, 2000);
+                    }, 1000);
                     return;
                 }
                 
@@ -298,34 +300,27 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
 
     private void loadMore(List<NotificationListModel> tempnotificationListModels)
     {
-        handler.postDelayed(new Runnable()
+        // Remove artificial delay - load immediately
+        //removes "load".
+        if(notificationListModels.size()>0) {
+            notificationListModels.remove(notificationListModels.size() - 1);
+        }
+        for ( NotificationListModel objnotificationListModels :tempnotificationListModels )
         {
-            @Override
-            public void run()
-            {
-                //removes "load".
-                if(notificationListModels.size()>0) {
-                    notificationListModels.remove(notificationListModels.size() - 1);
-                }
-                for ( NotificationListModel objnotificationListModels :tempnotificationListModels )
-                {
-                    notificationListModels.add(objnotificationListModels);
-                }
-                notificationListAdapter.setData(notificationListModels);
-                try {
-                    if(Integer.parseInt(remainingrows)>0) {
-                        notificationListModels.add(new NotificationListModel("load"));
-                    }
-                }
-                catch (Exception e)
-                {
-
-
-                }
-                isLoading = false;
-                progressBar.hideDiaolg();
+            notificationListModels.add(objnotificationListModels);
+        }
+        notificationListAdapter.setData(notificationListModels);
+        try {
+            if(Integer.parseInt(remainingrows)>0) {
+                notificationListModels.add(new NotificationListModel("load"));
             }
-        },2500);
+        }
+        catch (Exception e)
+        {
+            // Ignore parsing errors
+        }
+        isLoading = false;
+        progressBar.hideDiaolg();
     }
 
 

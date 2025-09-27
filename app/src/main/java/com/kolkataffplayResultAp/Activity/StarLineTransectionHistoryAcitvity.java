@@ -180,11 +180,11 @@ public class StarLineTransectionHistoryAcitvity extends AppCompatActivity implem
                     if (adminDetaisModels1.size() > 0)
                     {
                         if(str_markettype.equalsIgnoreCase("starline_market"))
-                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename()+" Trasaction History");
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename()+" Bid History");
                         else if(str_markettype.equalsIgnoreCase("starline_market_one"))
-                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename2()+" Trasaction History");
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename2()+" Bid History");
                         else if(str_markettype.equalsIgnoreCase("starline_market_two"))
-                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+" Trasaction History");
+                            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(adminDetaisModels1.get(0).getGamename3()+" Bid History");
 
                     }
                 }
