@@ -205,33 +205,32 @@
                 android:layout_below="@+id/radiogropPaymetMode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="12dp"
+                android:layout_margin="16dp"
                 android:orientation="horizontal"
-                android:weightSum="3">
+                android:weightSum="3"
+                android:gravity="center">
 
                 <!-- PhonePe -->
                 <LinearLayout
+                    android:id="@+id/layoutPhonepe"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:layout_marginRight="@dimen/five">
-                    <CheckBox
-                        android:id="@+id/radioPhonePe"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:buttonTint="@color/betting_txt"
-                        android:text=""
-                        android:layout_marginRight="8dp"/>
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
                     <LinearLayout
-                        android:id="@+id/layoutPhonepe"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
                         android:gravity="center"
-                        android:background="@drawable/pill_phonepe">
+                        android:background="@drawable/pill_phonepe"
+                        android:elevation="2dp">
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
                             android:src="@drawable/phonepe2"
                             android:contentDescription="@string/app_name"/>
                     </LinearLayout>
@@ -239,28 +238,25 @@
 
                 <!-- Paytm -->
                 <LinearLayout
+                    android:id="@+id/layoutPaytm"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginRight="@dimen/five">
-                    <CheckBox
-                        android:id="@+id/radioPaytm"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:buttonTint="@color/betting_txt"
-                        android:text=""
-                        android:layout_marginRight="8dp"/>
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
                     <LinearLayout
-                        android:id="@+id/layoutPaytm"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
                         android:gravity="center"
-                        android:background="@drawable/pill_paytm">
+                        android:background="@drawable/pill_paytm"
+                        android:elevation="2dp">
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
                             android:src="@drawable/paytm_icon"
                             android:contentDescription="@string/app_name"/>
                     </LinearLayout>
@@ -268,27 +264,25 @@
 
                 <!-- GPay -->
                 <LinearLayout
+                    android:id="@+id/layoutGoogle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:layout_marginLeft="@dimen/five">
-                    <CheckBox
-                        android:id="@+id/radioGooglePay"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:buttonTint="@color/betting_txt"
-                        android:text=""
-                        android:layout_marginRight="8dp"/>
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
                     <LinearLayout
-                        android:id="@+id/layoutGoogle"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
                         android:gravity="center"
-                        android:background="@drawable/pill_gpay">
+                        android:background="@drawable/pill_gpay"
+                        android:elevation="2dp">
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
                             android:src="@drawable/googlepay_icon"
                             android:contentDescription="@string/app_name"/>
                     </LinearLayout>

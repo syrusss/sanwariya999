@@ -394,6 +394,12 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         editor.commit();
                         walletAmountHeader.setText("₹ "+ wallet_amt);
                         headerMemberMobileNumber.setText(mobile);
+                        try {
+                            if (mobile != null && mobile.length() > 0) {
+                                headerMemberMobileNumber.setEllipsize(null);
+                                headerMemberMobileNumber.setSingleLine(true);
+                            }
+                        } catch (Exception ignored) {}
                         userNameHeader.setText(name);
                         // Bottom footer version is set separately outside header
                         transferstatus=profileDetailsModals.get(0).getMember_transferstatus();

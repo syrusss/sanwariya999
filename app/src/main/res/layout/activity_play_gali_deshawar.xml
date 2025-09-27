@@ -113,116 +113,7 @@
 
             </LinearLayout>
 
-            <!-- Unified game tiles (same look as Main Market) -->
-            <RelativeLayout
-                android:id="@+id/gali_game_tiles"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/activity_margin">
-
-                <ImageView
-                    android:id="@+id/imgGaliSingleDigit"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/sd" />
-
-                <ImageView
-                    android:id="@+id/imgGaliJodiDigit"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/jdd" />
-
-                <ImageView
-                    android:id="@+id/imgGaliSinglePanna"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_below="@+id/imgGaliSingleDigit"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/spp" />
-
-                <ImageView
-                    android:id="@+id/imgGaliDoublePanna"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_below="@+id/imgGaliJodiDigit"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/dpp" />
-
-                <ImageView
-                    android:id="@+id/imgGaliTriplePanna"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_below="@+id/imgGaliSinglePanna"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/tpp" />
-
-                <ImageView
-                    android:id="@+id/imgGaliHalfSangam"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_below="@+id/imgGaliTriplePanna"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/hss" />
-
-                <ImageView
-                    android:id="@+id/imgGaliFullSangam"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_below="@id/imgGaliTriplePanna"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginStart="@dimen/activity_margin"
-                    android:layout_marginTop="@dimen/activity_margin"
-                    android:layout_marginEnd="@dimen/activity_margin"
-                    android:layout_marginBottom="@dimen/activity_margin"
-                    android:background="@drawable/game_tile_bg"
-                    android:adjustViewBounds="true"
-                    android:scaleType="centerInside"
-                    android:padding="16dp"
-                    android:src="@drawable/fss" />
-            </RelativeLayout>
+            <!-- Removed unintended game tiles section for this screen -->
 
 <!--
             <TextView
@@ -254,6 +145,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycleViewGaliDwshawar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
     </LinearLayout>
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

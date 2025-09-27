@@ -41,6 +41,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 import static android.app.Activity.RESULT_OK;
+import static android.app.Activity.RESULT_CANCELED;
 import static android.content.Context.MODE_PRIVATE;
 
 public class AddFundsFragment extends Fragment implements View.OnClickListener {
@@ -73,14 +74,34 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 	String paymenttype="";
 
 	RadioGroup radiogropPaymetMode;
-	CheckBox radioGooglePay, radioPhonePe;
-	CheckBox radioPaytm;
+	// Removed checkboxes - now using direct icon selection
 
 	private void updateSelectionUI() {
-		// Visually indicate selection by changing enabled state
-		if (layoutGoogle != null) layoutGoogle.setSelected(type==1);
-		if (layoutPhonepe != null) layoutPhonepe.setSelected(type==2);
-		if (layoutPaytm != null) layoutPaytm.setSelected(type==3);
+		// Reset all icons to unselected state
+		if (layoutGoogle != null) {
+			layoutGoogle.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+			layoutGoogle.setElevation(0f);
+		}
+		if (layoutPhonepe != null) {
+			layoutPhonepe.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+			layoutPhonepe.setElevation(0f);
+		}
+		if (layoutPaytm != null) {
+			layoutPaytm.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+			layoutPaytm.setElevation(0f);
+		}
+
+		// Highlight selected icon
+		if (type == 1 && layoutGoogle != null) {
+			layoutGoogle.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
+			layoutGoogle.setElevation(8f);
+		} else if (type == 2 && layoutPhonepe != null) {
+			layoutPhonepe.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
+			layoutPhonepe.setElevation(8f);
+		} else if (type == 3 && layoutPaytm != null) {
+			layoutPaytm.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
+			layoutPaytm.setElevation(8f);
+		}
 	}
 
 	@Override
@@ -134,34 +155,7 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 			marquee.setSelected(true);
 		}
 
-		// Placeholder view id kept for layout structure; radios are now standalone
-		radiogropPaymetMode = null;
-		radioGooglePay = view.findViewById(R.id.radioGooglePay);
-		radioPhonePe = view.findViewById(R.id.radioPhonePe);
-		radioPaytm = view.findViewById(R.id.radioPaytm);
-
-		View.OnClickListener checkListener = new View.OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				if (v.getId() == R.id.radioGooglePay) {
-					type = 1;
-					if (radioPhonePe != null) radioPhonePe.setChecked(false);
-					if (radioPaytm != null) radioPaytm.setChecked(false);
-				} else if (v.getId() == R.id.radioPhonePe) {
-					type = 2;
-					if (radioGooglePay != null) radioGooglePay.setChecked(false);
-					if (radioPaytm != null) radioPaytm.setChecked(false);
-				} else if (v.getId() == R.id.radioPaytm) {
-					type = 3;
-					if (radioGooglePay != null) radioGooglePay.setChecked(false);
-					if (radioPhonePe != null) radioPhonePe.setChecked(false);
-				}
-				updateSelectionUI();
-			}
-		};
-		if (radioGooglePay != null) radioGooglePay.setOnClickListener(checkListener);
-		if (radioPhonePe != null) radioPhonePe.setOnClickListener(checkListener);
-		if (radioPaytm != null) radioPaytm.setOnClickListener(checkListener);
+		// Direct icon selection - no checkboxes needed
 
 		txt_othernote = view.findViewById(R.id.txt_othernote);
 		txt_paytmnote = view.findViewById(R.id.txt_paytmnote);
@@ -169,13 +163,13 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 		txt_googlepaynote = view.findViewById(R.id.txt_googlepaynote);
 
 		layoutGoogle=view.findViewById(R.id.layoutGoogle);
-		layoutGoogle.setOnClickListener(this::onClick);
+		layoutGoogle.setOnClickListener(this);
 
 		layoutPhonepe=view.findViewById(R.id.layoutPhonepe);
-		layoutPhonepe.setOnClickListener(this::onClick);
+		layoutPhonepe.setOnClickListener(this);
 
 		layoutPaytm=view.findViewById(R.id.layoutPaytm);
-		layoutPaytm.setOnClickListener(this::onClick);
+		layoutPaytm.setOnClickListener(this);
 
 		payButton.setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -267,70 +261,125 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 	// New UPI payment method replacing all EasyUpiPayment methods
 	private void makeUpiPayment(String upiId, String name, String paymentType) {
 		try {
+			Log.d("Payment", "makeUpiPayment called with: " + paymentType + ", UPI: " + upiId);
+			
 			amount = fieldAmount.getText().toString().trim();
 			i = Double.parseDouble(amount);
 			String amt = String.valueOf(i);
 
 			this.paymenttype = paymentType;
 
+			// Check if selected payment app is installed first
+			String packageName = getPackageNameForPaymentType(paymentType);
+			if (packageName != null && !isAppInstalled(packageName)) {
+				toast(paymentType + " app not installed. Please install it first.");
+				Log.d("Payment", paymentType + " app not installed");
+				return; // Don't start intent
+			}
+
+			// Create UPI URI
 			Uri uri = Uri.parse("upi://pay").buildUpon()
 					.appendQueryParameter("pa", upiId)
 					.appendQueryParameter("pn", name)
 					.appendQueryParameter("tn", "Add money to wallet")
 					.appendQueryParameter("am", amt)
-					// UPI spec uses 'tr' (transaction reference). Using 'tid' causes some apps to fail.
 					.appendQueryParameter("tr", transactionId)
 					.appendQueryParameter("cu", "INR")
 					.build();
 
 			Intent upiPayIntent = new Intent(Intent.ACTION_VIEW, uri);
 
-			// Target selected app package when known, try common variants
+			// Try specific app packages first
 			String[] candidatePackages = new String[0];
 			if ("PhonePe".equalsIgnoreCase(paymentType)) {
-				candidatePackages = new String[] { "com.phonepe.app" };
+				candidatePackages = new String[] { 
+					"com.phonepe.app", 
+					"com.phonepe.simapp",
+					"com.phonepe.apps"
+				};
 			} else if ("Google Pay".equalsIgnoreCase(paymentType)) {
-				candidatePackages = new String[] { "com.google.android.apps.nbu.paisa.user", "com.google.android.apps.walletnfcrel" };
+				candidatePackages = new String[] { 
+					"com.google.android.apps.nbu.paisa.user", 
+					"com.google.android.apps.walletnfcrel",
+					"com.google.android.apps.pay"
+				};
 			} else if ("Paytm".equalsIgnoreCase(paymentType)) {
-				candidatePackages = new String[] { "net.one97.paytm" };
+				candidatePackages = new String[] { 
+					"net.one97.paytm", 
+					"com.paytm.paytm",
+					"com.paytm.android"
+				};
 			}
 
+			// Try each package with proper UPI intent
 			for (String pkg : candidatePackages) {
 				try {
+					Log.d("Payment", "Trying package: " + pkg);
+					
 					upiPayIntent.setPackage(pkg);
-					if (upiPayIntent.resolveActivity(requireActivity().getPackageManager()) != null) {
-						startActivityForResult(upiPayIntent, 1);
-						return;
-					}
-				} catch (Exception ignored) {}
+					Log.d("Payment", "Starting activity for package: " + pkg);
+					startActivityForResult(upiPayIntent, 1);
+					Log.d("Payment", "Activity started successfully for: " + pkg);
+					return;
+				} catch (Exception e) {
+					Log.e("Payment", "Failed to start activity for package " + pkg + ": " + e.getMessage());
+				}
 			}
 
-			// Extra fallback for PhonePe: try phonepe:// intent (some builds require custom scheme)
-			if ("PhonePe".equalsIgnoreCase(paymentType)) {
+
+			// Special handling for Paytm with custom scheme
+			if ("Paytm".equalsIgnoreCase(paymentType)) {
+				// Prepare UPI Intent without package for Paytm
+				String paytmUri1 = "paytmmp://pay?pa=" + upiId + 
+					"&pn=" + Uri.encode(name) + 
+					"&tn=" + Uri.encode("Add money to wallet") + 
+					"&am=" + amt + 
+					"&cu=INR&tr=" + transactionId;
+				
+				String paytmUri2 = "paytm://pay?pa=" + upiId + 
+					"&pn=" + Uri.encode(name) + 
+					"&tn=" + Uri.encode("Add money to wallet") + 
+					"&am=" + amt + 
+					"&cu=INR&tr=" + transactionId;
+				
+				Intent paytmIntent1 = new Intent(Intent.ACTION_VIEW);
+				Intent paytmIntent2 = new Intent(Intent.ACTION_VIEW);
+				
 				try {
-				Intent pp = new Intent(Intent.ACTION_VIEW);
-				pp.setData(Uri.parse("phonepe://pay?pa=" + upiId + "&pn=" + Uri.encode(name) + "&tn=" + Uri.encode("Add money to wallet") + "&am=" + amt + "&cu=INR&tr=" + transactionId));
-					pp.setPackage("com.phonepe.app");
-					if (pp.resolveActivity(requireActivity().getPackageManager()) != null) {
-						startActivityForResult(pp, 1);
+					Log.d("Payment", "Trying Paytm scheme 1: " + paytmUri1);
+					paytmIntent1.setData(Uri.parse(paytmUri1));
+					startActivityForResult(paytmIntent1, 1);
+					Log.d("Payment", "Paytm scheme 1 launched successfully");
+					return;
+				} catch (Exception e1) {
+					Log.e("Payment", "Paytm scheme 1 failed: " + e1.getMessage());
+					try {
+						Log.d("Payment", "Trying Paytm scheme 2: " + paytmUri2);
+						paytmIntent2.setData(Uri.parse(paytmUri2));
+						startActivityForResult(paytmIntent2, 1);
+						Log.d("Payment", "Paytm scheme 2 launched successfully");
+						return;
+					} catch (Exception e2) {
+						Log.e("Payment", "Paytm scheme 2 also failed: " + e2.getMessage());
+						// fallback to chooser
+						Intent chooser = Intent.createChooser(upiPayIntent, "Choose UPI app");
+						startActivityForResult(chooser, 1);
+						Log.d("Payment", "Paytm fallback to UPI chooser");
 						return;
 					}
-				} catch (Exception ignored) {}
+				}
 			}
 
-			// Fallback: query all apps that can handle UPI and show a chooser
+			// Fallback: show UPI chooser
 			try {
 				upiPayIntent.setPackage(null);
-				android.content.pm.PackageManager pm = requireActivity().getPackageManager();
-				java.util.List<android.content.pm.ResolveInfo> handlers = pm.queryIntentActivities(upiPayIntent, 0);
-				if (handlers != null && !handlers.isEmpty()) {
-					Intent chooser = Intent.createChooser(upiPayIntent, "Pay with");
-					startActivityForResult(chooser, 1);
-					return;
-				}
-			} catch (Exception ignored) {}
-
-			Toast.makeText(getActivity(), "No UPI app found", Toast.LENGTH_SHORT).show();
+				Intent chooser = Intent.createChooser(upiPayIntent, "Select UPI App");
+				startActivityForResult(chooser, 1);
+				Log.d("Payment", "Launched UPI chooser as fallback");
+			} catch (Exception e) {
+				Log.e("Payment", "UPI chooser failed: " + e.getMessage());
+				Toast.makeText(getActivity(), "No UPI apps found. Please install PhonePe or Google Pay.", Toast.LENGTH_LONG).show();
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 			Toast.makeText(getActivity(), "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -343,37 +392,141 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 		super.onActivityResult(requestCode, resultCode, data);
 
 		if (requestCode == 1) {
-			if (resultCode == RESULT_OK || resultCode == 11) {
+			Log.d("Payment", "onActivityResult - requestCode: " + requestCode + ", resultCode: " + resultCode);
+			
+			// Only show cancelled if user explicitly cancelled (not for app launch failures)
+			if (resultCode == RESULT_CANCELED) {
+				Log.d("Payment", "Payment cancelled by user");
+				toast("Payment Cancelled");
+				return;
+			}
+			
+			// For result code 0, it might be app launch failure, not user cancellation
+			if (resultCode == 0) {
+				Log.d("Payment", "App launch may have failed, trying fallback");
+				// Don't show error immediately, try to open the app directly
+				openPaymentAppDirectly();
+				return;
+			}
+			
+			// For direct app launches (PhonePe/Paytm), don't process payment result
+			if ("PhonePe".equalsIgnoreCase(paymenttype) || "Paytm".equalsIgnoreCase(paymenttype)) {
+				Log.d("Payment", "Direct app launch detected, not processing payment result");
+				toast("Please complete payment in the app");
+				return;
+			}
+			
+			if (resultCode == RESULT_OK || resultCode == 11 || resultCode == -1) {
 				if (data != null) {
 					String response = data.getStringExtra("response");
-					Log.d("UPI Response", "Response: " + response);
+					String status = data.getStringExtra("Status");
+					String txnId = data.getStringExtra("txnId");
+					String responseCode = data.getStringExtra("responseCode");
+					
+					Log.d("Payment", "UPI Response: " + response);
+					Log.d("Payment", "Status: " + status);
+					Log.d("Payment", "TxnId: " + txnId);
+					Log.d("Payment", "ResponseCode: " + responseCode);
 
 					if (response != null) {
 						if (response.toLowerCase().contains("success") || response.contains("00")) {
 							// Payment successful
+							toast("Payment Successful! Processing...");
 							addMoney();
 						} else if (response.toLowerCase().contains("submitted")) {
 							// Payment pending
 							toast("Payment Pending | Submitted");
-							addMoney(); // You might want to handle this differently
-						} else {
+							addMoney();
+						} else if (response.toLowerCase().contains("failed")) {
 							// Payment failed
 							toast("Payment Failed");
+						} else {
+							// Unknown response - assume success for UPI apps
+							Log.d("Payment", "Unknown response, assuming success");
+							toast("Payment completed. Processing...");
+							addMoney();
 						}
 					} else {
-						// Check transaction status from server if needed
-						toast("Payment status unknown. Please check your transaction history.");
+						// No response data - common with custom schemes
+						Log.d("Payment", "No response data, assuming payment in progress");
+						toast("Payment initiated. Please complete in the payment app.");
 					}
+				} else {
+					// No data returned - common with custom schemes
+					Log.d("Payment", "No data returned, assuming payment in progress");
+					toast("Payment initiated. Please complete in the payment app.");
 				}
 			} else {
-				// User cancelled the payment
-				toast("Payment Cancelled");
+				// Unknown result code - might still be successful
+				Log.d("Payment", "Unknown result code: " + resultCode + ", assuming payment in progress");
+				toast("Payment initiated. Please complete in the payment app.");
 			}
 		}
 	}
 
 	private void toast(String message) {
 		Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
+	}
+
+	// Get package name for payment type
+	private String getPackageNameForPaymentType(String paymentType) {
+		switch (paymentType.toLowerCase()) {
+			case "phonepe":
+				return "com.phonepe.app";
+			case "paytm":
+				return "net.one97.paytm";
+			case "google pay":
+				return "com.google.android.apps.nbu.paisa.user";
+			default:
+				return null;
+		}
+	}
+
+	// Check if app is installed
+	private boolean isAppInstalled(String packageName) {
+		try {
+			requireActivity().getPackageManager().getPackageInfo(packageName, 0);
+			return true;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	private void openPaymentAppDirectly() {
+		try {
+			Log.d("Payment", "Opening payment app directly as fallback");
+			if ("PhonePe".equalsIgnoreCase(paymenttype)) {
+				Intent phonepeIntent = requireActivity().getPackageManager().getLaunchIntentForPackage("com.phonepe.app");
+				if (phonepeIntent != null) {
+					phonepeIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+					startActivity(phonepeIntent);
+					toast("Please complete payment in PhonePe app");
+				} else {
+					toast("PhonePe app not found. Please install it first.");
+				}
+			} else if ("Paytm".equalsIgnoreCase(paymenttype)) {
+				Intent paytmIntent = requireActivity().getPackageManager().getLaunchIntentForPackage("net.one97.paytm");
+				if (paytmIntent != null) {
+					paytmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+					startActivity(paytmIntent);
+					toast("Please complete payment in Paytm app");
+				} else {
+					toast("Paytm app not found. Please install it first.");
+				}
+			} else if ("Google Pay".equalsIgnoreCase(paymenttype)) {
+				Intent gpayIntent = requireActivity().getPackageManager().getLaunchIntentForPackage("com.google.android.apps.nbu.paisa.user");
+				if (gpayIntent != null) {
+					gpayIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+					startActivity(gpayIntent);
+					toast("Please complete payment in Google Pay app");
+				} else {
+					toast("Google Pay app not found. Please install it first.");
+				}
+			}
+		} catch (Exception e) {
+			Log.e("Payment", "Failed to open payment app directly: " + e.getMessage());
+			toast("Failed to open payment app. Please try again.");
+		}
 	}
 
 	public void tranId() {
@@ -388,14 +541,32 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 					String status = response.body().getStatus();
 					if (status.equalsIgnoreCase("success")) {
 						transactionId = response.body().getTransection_id();
+						Log.d("Payment", "Transaction ID: " + transactionId);
+						Log.d("Payment", "Type: " + type);
+						Log.d("Payment", "Google Pay UPI: " + googlepay_upi);
+						Log.d("Payment", "PhonePe UPI: " + phonpe_upi);
+						Log.d("Payment", "Paytm UPI: " + paytm_upi);
+						
 						if (type==1) {
-							makeUpiPayment(googlepay_upi, HomePageActivity.adminName, "Google Pay");
+							if (googlepay_upi != null && !googlepay_upi.trim().isEmpty()) {
+								makeUpiPayment(googlepay_upi, HomePageActivity.adminName, "Google Pay");
+							} else {
+								Toast.makeText(getActivity(), "Google Pay UPI ID not configured", Toast.LENGTH_SHORT).show();
+							}
 						}
 						else if (type==2) {
-							makeUpiPayment(phonpe_upi, HomePageActivity.adminName, "PhonePe");
+							if (phonpe_upi != null && !phonpe_upi.trim().isEmpty()) {
+								makeUpiPayment(phonpe_upi, HomePageActivity.adminName, "PhonePe");
+							} else {
+								Toast.makeText(getActivity(), "PhonePe UPI ID not configured", Toast.LENGTH_SHORT).show();
+							}
 						}
 						else if (type==3) {
-							makeUpiPayment(paytm_upi, HomePageActivity.adminName, "Paytm");
+							if (paytm_upi != null && !paytm_upi.trim().isEmpty()) {
+								makeUpiPayment(paytm_upi, HomePageActivity.adminName, "Paytm");
+							} else {
+								Toast.makeText(getActivity(), "Paytm UPI ID not configured", Toast.LENGTH_SHORT).show();
+							}
 						}
 					} else {
 						Toast.makeText(getActivity(), "Network Error", Toast.LENGTH_SHORT).show();
@@ -470,22 +641,16 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 				fieldAmount.setError("enter amount");
 			}
 		} else if (v.getId() == R.id.layoutGoogle) {
-			type=1;
-            if (radioGooglePay != null) radioGooglePay.setChecked(true);
-            if (radioPhonePe != null) radioPhonePe.setChecked(false);
-            if (radioPaytm != null) radioPaytm.setChecked(false);
+			Log.d("Payment", "Google Pay icon clicked");
+			type = 1;
 			updateSelectionUI();
 		} else if (v.getId() == R.id.layoutPhonepe) {
-			type=2;
-            if (radioPhonePe != null) radioPhonePe.setChecked(true);
-            if (radioGooglePay != null) radioGooglePay.setChecked(false);
-            if (radioPaytm != null) radioPaytm.setChecked(false);
+			Log.d("Payment", "PhonePe icon clicked");
+			type = 2;
 			updateSelectionUI();
 		} else if (v.getId() == R.id.layoutPaytm) {
-			type=3;
-            if (radioPaytm != null) radioPaytm.setChecked(true);
-            if (radioGooglePay != null) radioGooglePay.setChecked(false);
-            if (radioPhonePe != null) radioPhonePe.setChecked(false);
+			Log.d("Payment", "Paytm icon clicked");
+			type = 3;
 			updateSelectionUI();
 		}
 	}

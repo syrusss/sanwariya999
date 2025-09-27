@@ -103,32 +103,55 @@
             </RelativeLayout>
 
 
-            <RelativeLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="100dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
+                <!-- Marquee Text Container -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="#1a1a2e"
+                    android:padding="8dp">
 
+                    <TextView
+                        android:id="@+id/marqueeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:text="Welcome to Anna 999 – Bet Fearlessly, Win Limitlessly! | अन्ना 999 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
+                        android:textColor="#e4ac24"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:singleLine="true"
+                        android:ellipsize="marquee"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:scrollHorizontally="true" />
+
+                </RelativeLayout>
+
+                <!-- Banner Image Container -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_marginLeft="@dimen/five"
-                    android:layout_marginTop="@dimen/five"
-                    android:layout_marginRight="@dimen/five"
-                    android:layout_marginBottom="@dimen/five"
-                    android:visibility="visible"
-                    app:cardCornerRadius="@dimen/activity_margin"
-                    tools:ignore="MissingClass">
+                    android:layout_height="120dp"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp">
 
                     <ViewFlipper
                         android:id="@+id/imageSlider"
                         android:layout_width="match_parent"
-                        android:layout_height="80dp" />
+                        android:layout_height="match_parent" />
 
                 </androidx.cardview.widget.CardView>
 
-
-            </RelativeLayout>
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/offers"

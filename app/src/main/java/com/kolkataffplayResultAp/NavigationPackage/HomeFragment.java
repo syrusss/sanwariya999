@@ -773,6 +773,10 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             btnAddPoint.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.GONE);
         }
+        
+        // Setup marquee text after view is fully created
+        setupMarqueeText();
+        
         return view;
     }
 
@@ -1179,23 +1183,37 @@ public class HomeFragment extends Fragment implements View.OnClickListener
     }
 
     private void setupImageSlider() {
-        // Add images to ViewFlipper
-        int[] images = {R.drawable.slider, R.drawable.slider_two, R.drawable.slider_three};
+        // Add new Anna banner image to ViewFlipper
+        int[] images = {R.drawable.anna_banner};
 
         for (int image : images) {
             ImageView imageView = new ImageView(getContext());
             imageView.setImageResource(image);
-            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+            imageView.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 
+                ViewGroup.LayoutParams.MATCH_PARENT));
             imageSlideshow.addView(imageView);
         }
 
-        // Auto flip
-        imageSlideshow.setFlipInterval(3000);
-        imageSlideshow.startFlipping();
+        // Auto flip disabled - static display
+        // imageSlideshow.setFlipInterval(3000);
+        // imageSlideshow.startFlipping();
 
         // Add animations
-        imageSlideshow.setInAnimation(getContext(), android.R.anim.slide_in_left);
-        imageSlideshow.setOutAnimation(getContext(), android.R.anim.slide_out_right);
+        // imageSlideshow.setInAnimation(getContext(), android.R.anim.slide_in_left);
+        // imageSlideshow.setOutAnimation(getContext(), android.R.anim.slide_out_right);
+    }
+
+    private void setupMarqueeText() {
+        if (view != null) {
+            TextView marqueeText = view.findViewById(R.id.marqueeText);
+            if (marqueeText != null) {
+                marqueeText.setSelected(true);
+                marqueeText.setFocusable(true);
+                marqueeText.setFocusableInTouchMode(true);
+            }
+        }
     }
 
     private void swaipRefreshMethod()
