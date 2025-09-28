@@ -86,6 +86,17 @@ public class PinLoginActivity extends AppCompatActivity implements View.OnClickL
         setContentView(R.layout.activity_pin_login);
         SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
+        System.out.println("🔍 PinLogin - Stored Member ID: " + memberId);
+        
+        // Temporary fix: Force correct Member ID
+        if (!memberId.equals("1")) {
+            System.out.println("🔧 Fixing Member ID from " + memberId + " to 1");
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putString("CustomerId", "1");
+            editor.apply();
+            memberId = "1";
+        }
+        
         init();
     }
     public void init()

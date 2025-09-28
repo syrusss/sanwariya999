@@ -25,11 +25,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/sd" />
+            android:src="@drawable/single_digit" />
 
         <ImageView
             android:id="@+id/imgJodiDigit"
@@ -40,11 +39,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/jdd" />
+            android:src="@drawable/jodi_digit" />
 
         <ImageView
             android:id="@+id/imgSinglePanna"
@@ -52,11 +50,10 @@
             android:layout_height="140dp"
             android:layout_below="@+id/imgSingleDigit"
             android:layout_marginStart="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/spp" />
+            android:src="@drawable/single_paana" />
 
         <ImageView
             android:id="@+id/imgDoublePanna"
@@ -67,11 +64,10 @@
             android:layout_marginStart="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/dpp" />
+            android:src="@drawable/double_paana" />
 
         <ImageView
             android:id="@+id/imgTriplePanna"
@@ -83,11 +79,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/tpp" />
+            android:src="@drawable/triple_paana" />
 
         <ImageView
             android:id="@+id/imgHalfSangam"
@@ -98,11 +93,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/hss" />
+            android:src="@drawable/half_sangam" />
 
         <ImageView
             android:id="@+id/imgFullSangam"
@@ -114,11 +108,10 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/game_tile_bg"
             android:adjustViewBounds="true"
             android:scaleType="centerInside"
             android:padding="16dp"
-            android:src="@drawable/fss" />
+            android:src="@drawable/full_sangam" />
     </RelativeLayout>
     </ScrollView>
 </LinearLayout>

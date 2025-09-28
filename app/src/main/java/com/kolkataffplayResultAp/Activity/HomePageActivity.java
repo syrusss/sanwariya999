@@ -1,17 +1,20 @@
 package com.kolkataffplayResultAp.Activity;
 
 
+import android.Manifest;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
@@ -26,6 +29,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.kolkataffplayResultAp.Base.BaseActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -144,6 +149,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
 
 
         generateToken();
+        requestNotificationPermission();
         context = this;
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -187,9 +193,13 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                     @Override
                     public void onComplete(@NonNull Task<String> task) {
                         if (!task.isSuccessful()) {
+                            Log.w("FCM", "Fetching FCM registration token failed", task.getException());
                             return;
                         }
+                        
+                        // Get new FCM registration token
                         token = task.getResult();
+                        Log.d("FCM", "FCM Registration Token: " + token);
                         insertToken();
                     }
                 });
@@ -197,6 +207,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
 
     private void insertToken()
     {
+        Log.d("FCM", "Sending token to server: " + token);
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
         Call<DataResponse> call =  apiConfig.sendNotificationDetails(memberId,token);
         call.enqueue(new Callback<DataResponse>() {
@@ -207,25 +218,51 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 {
                     String status = response.body().getStatus();
                     String msg = response.body().getMessage();
+                    Log.d("FCM", "Token sent to server - Status: " + status + ", Message: " + msg);
                     if (status.equalsIgnoreCase("success"))
                     {
-
-
+                        Log.d("FCM", "Token successfully saved to server");
                     }
                     else
                     {
-
+                        Log.e("FCM", "Token save failed: " + msg);
                     }
                 }
-
+                else
+                {
+                    Log.e("FCM", "Token send failed - HTTP " + response.code());
+                }
             }
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
+                Log.e("FCM", "Token send network failure", t);
                 Toast.makeText(HomePageActivity.this, getString(R.string.toast_network_failure), Toast.LENGTH_SHORT).show();
             }
         });
     }
 
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) 
+                != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, 
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 
+                    1001);
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 1001) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Notification permission granted silently
+            } else {
+                // Notification permission denied silently
+            }
+        }
+    }
 
     public static void showDialog()
     {
@@ -815,3 +852,4 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
 
 
 }
+

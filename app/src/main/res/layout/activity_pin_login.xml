@@ -91,7 +91,7 @@
         android:layout_centerInParent="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#042246"
+        android:background="@drawable/rounded_passcode_form"
         android:orientation="vertical"
         android:paddingTop="20dp"
         android:paddingBottom="20dp">

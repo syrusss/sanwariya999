@@ -26,9 +26,12 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
-
+        Log.d(TAG, "From: " + remoteMessage.getFrom());
+        Log.d(TAG, "Message data payload: " + remoteMessage.getData());
+        
+        // Check if message contains a data payload
         if (remoteMessage.getData().size() > 0) {
-            Log.e(TAG, "Data Payload: " + remoteMessage.getData().toString());
+            Log.d(TAG, "Message data payload: " + remoteMessage.getData());
             try {
                 Map<String, String> params = remoteMessage.getData();
                 JSONObject object = new JSONObject(params);
@@ -36,15 +39,34 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             }
             catch (Exception e)
             {
-                Log.e(TAG, "Exception: " + e.getMessage());
+                Log.e(TAG, "Exception in onMessageReceived: " + e.getMessage());
+                e.printStackTrace();
             }
+        }
+
+        // Check if message contains a notification payload
+        if (remoteMessage.getNotification() != null) {
+            Log.d(TAG, "Message Notification Body: " + remoteMessage.getNotification().getBody());
+            // Handle notification payload here if needed
         }
     }
 
 
     @Override
+    public void onNewToken(String token) {
+        Log.d(TAG, "Refreshed token: " + token);
+        // Send token to server
+        sendRegistrationToServer(token);
+    }
+
+    @Override
     public void onDeletedMessages() {
         Log.e(TAG, "Data Payload: " + "Rahul");
+    }
+
+    private void sendRegistrationToServer(String token) {
+        // TODO: Implement this method to send token to your app server.
+        Log.d(TAG, "sendRegistrationTokenToServer: " + token);
     }
 
     private void sendPushNotification(JSONObject data) {
