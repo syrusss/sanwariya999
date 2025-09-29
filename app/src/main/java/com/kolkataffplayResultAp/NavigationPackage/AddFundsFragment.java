@@ -67,40 +67,31 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 	int minimumdepositamount=0,maximumdepositamount=0;
 	TextView txt_minamount;
     TextView txt_maxamount;
-	LinearLayout layoutGoogle,layoutPhonepe,layoutPaytm;
+    RelativeLayout layoutGoogle,layoutPhonepe,layoutPaytm;
 	int type=0;
 	TextView txt_othernote,txt_paytmnote,txt_phonepenote,txt_googlepaynote;
 	String paytm_upi,phonpe_upi,googlepay_upi,other_upi;
 	String paymenttype="";
 
+	// Checkmark overlays
+	android.widget.ImageView checkPhonePe, checkPaytm, checkGpay;
+
 	RadioGroup radiogropPaymetMode;
 	// Removed checkboxes - now using direct icon selection
 
 	private void updateSelectionUI() {
-		// Reset all icons to unselected state
-		if (layoutGoogle != null) {
-			layoutGoogle.setBackgroundColor(getResources().getColor(android.R.color.transparent));
-			layoutGoogle.setElevation(0f);
-		}
-		if (layoutPhonepe != null) {
-			layoutPhonepe.setBackgroundColor(getResources().getColor(android.R.color.transparent));
-			layoutPhonepe.setElevation(0f);
-		}
-		if (layoutPaytm != null) {
-			layoutPaytm.setBackgroundColor(getResources().getColor(android.R.color.transparent));
-			layoutPaytm.setElevation(0f);
-		}
+		// Hide all checkmarks first
+		if (checkGpay != null) checkGpay.setVisibility(View.GONE);
+		if (checkPhonePe != null) checkPhonePe.setVisibility(View.GONE);
+		if (checkPaytm != null) checkPaytm.setVisibility(View.GONE);
 
-		// Highlight selected icon
-		if (type == 1 && layoutGoogle != null) {
-			layoutGoogle.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
-			layoutGoogle.setElevation(8f);
-		} else if (type == 2 && layoutPhonepe != null) {
-			layoutPhonepe.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
-			layoutPhonepe.setElevation(8f);
-		} else if (type == 3 && layoutPaytm != null) {
-			layoutPaytm.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light));
-			layoutPaytm.setElevation(8f);
+		// Show checkmark on selected
+		if (type == 1 && checkGpay != null) {
+			checkGpay.setVisibility(View.VISIBLE);
+		} else if (type == 2 && checkPhonePe != null) {
+			checkPhonePe.setVisibility(View.VISIBLE);
+		} else if (type == 3 && checkPaytm != null) {
+			checkPaytm.setVisibility(View.VISIBLE);
 		}
 	}
 
@@ -170,6 +161,11 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 
 		layoutPaytm=view.findViewById(R.id.layoutPaytm);
 		layoutPaytm.setOnClickListener(this);
+
+		// Cache checkmark overlays
+		checkPhonePe = view.findViewById(R.id.check_phonepe);
+		checkPaytm = view.findViewById(R.id.check_paytm);
+		checkGpay = view.findViewById(R.id.check_gpay);
 
 		payButton.setOnClickListener(new View.OnClickListener() {
 			@Override

@@ -211,82 +211,112 @@
                 android:gravity="center">
 
                 <!-- PhonePe -->
-                <LinearLayout
+                <RelativeLayout
                     android:id="@+id/layoutPhonepe"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:orientation="vertical"
                     android:padding="12dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <LinearLayout
+                    <FrameLayout
+                        android:id="@+id/phonepeIconBox"
                         android:layout_width="64dp"
                         android:layout_height="64dp"
-                        android:gravity="center"
+                        android:layout_centerInParent="true"
                         android:background="@drawable/pill_phonepe"
                         android:elevation="2dp">
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
+                            android:layout_gravity="center"
                             android:src="@drawable/phonepe2"
                             android:contentDescription="@string/app_name"/>
-                    </LinearLayout>
-                </LinearLayout>
+                        <ImageView
+                            android:id="@+id/check_phonepe"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="end|top"
+                            android:layout_marginTop="-2dp"
+                            android:layout_marginEnd="-2dp"
+                            android:src="@drawable/ic_check_circle"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                </RelativeLayout>
 
                 <!-- Paytm -->
-                <LinearLayout
+                <RelativeLayout
                     android:id="@+id/layoutPaytm"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:orientation="vertical"
                     android:padding="12dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <LinearLayout
+                    <FrameLayout
+                        android:id="@+id/paytmIconBox"
                         android:layout_width="64dp"
                         android:layout_height="64dp"
-                        android:gravity="center"
+                        android:layout_centerInParent="true"
                         android:background="@drawable/pill_paytm"
                         android:elevation="2dp">
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
+                            android:layout_gravity="center"
                             android:src="@drawable/paytm_icon"
                             android:contentDescription="@string/app_name"/>
-                    </LinearLayout>
-                </LinearLayout>
+                        <ImageView
+                            android:id="@+id/check_paytm"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="end|top"
+                            android:layout_marginTop="-2dp"
+                            android:layout_marginEnd="-2dp"
+                            android:src="@drawable/ic_check_circle"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                </RelativeLayout>
 
                 <!-- GPay -->
-                <LinearLayout
+                <RelativeLayout
                     android:id="@+id/layoutGoogle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:orientation="vertical"
                     android:padding="12dp"
                     android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <LinearLayout
+                    <FrameLayout
+                        android:id="@+id/gpayIconBox"
                         android:layout_width="64dp"
                         android:layout_height="64dp"
-                        android:gravity="center"
+                        android:layout_centerInParent="true"
                         android:background="@drawable/pill_gpay"
                         android:elevation="2dp">
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
+                            android:layout_gravity="center"
                             android:src="@drawable/googlepay_icon"
                             android:contentDescription="@string/app_name"/>
-                    </LinearLayout>
-                </LinearLayout>
+                        <ImageView
+                            android:id="@+id/check_gpay"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="end|top"
+                            android:layout_marginTop="-2dp"
+                            android:layout_marginEnd="-2dp"
+                            android:src="@drawable/ic_check_circle"
+                            android:visibility="gone"/>
+                    </FrameLayout>
+                </RelativeLayout>
             </LinearLayout>
         </RelativeLayout>
 

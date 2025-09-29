@@ -25,18 +25,19 @@
 
             <View
                 android:id="@+id/nav_spacer"
-                android:layout_width="0dp"
+                android:layout_width="48dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentLeft="true"/>
 
             <TextView
                 android:id="@+id/toolbarTitle"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toRightOf="@id/nav_spacer"
                 android:layout_toLeftOf="@id/wallet"
-                android:gravity="center"
+                android:layout_marginLeft="16dp"
+                android:gravity="left"
                 android:fontFamily="@font/robotobold"
                 android:text=""
                 android:singleLine="true"
