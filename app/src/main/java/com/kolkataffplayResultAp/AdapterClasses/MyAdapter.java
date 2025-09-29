@@ -10,6 +10,7 @@ import com.kolkataffplayResultAp.Models.TabGameList;
 import com.kolkataffplayResultAp.TabFragments.CategoriesGameFragment;
 import com.kolkataffplayResultAp.TabFragments.JantariFragment;
 import com.kolkataffplayResultAp.TabFragments.OpenGameFragment;
+import com.kolkataffplayResultAp.TabFragments.NoGamesFragment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,12 @@ public class MyAdapter extends FragmentPagerAdapter {
     @Override
     public Fragment getItem(int position) {
         gameId = list.get(position).getMarket_game_id();
+        
+        // Handle fallback case for no games
+        if (gameId.equalsIgnoreCase("0")) {
+            return new NoGamesFragment(marketName);
+        }
+        
         if (gameId.equalsIgnoreCase("1")) {
             CategoriesGameFragment categoriesGameFragment = new CategoriesGameFragment(marketId, list.get(position).getMarket_game_id(), marketName, marketStatus);
             return categoriesGameFragment;
@@ -61,15 +68,9 @@ public class MyAdapter extends FragmentPagerAdapter {
 
     @Override
     public CharSequence getPageTitle(int position) {
-        String title = null;
-        if (position == 0)
-            title = list.get(position).getTab_game_name();
-        else if (position == 1)
-            title = list.get(position).getTab_game_name();
-        else if (position == 2)
-            title = list.get(position).getTab_game_name();
-        return title;
-
-
+        if (position >= 0 && position < list.size()) {
+            return list.get(position).getTab_game_name();
+        }
+        return "Tab " + (position + 1);
     }
 }

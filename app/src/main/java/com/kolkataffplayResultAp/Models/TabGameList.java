@@ -16,4 +16,12 @@ public class TabGameList{
     public String getTab_game_name() {
         return tab_game_name;
     }
+
+    public void setMarket_game_id(String market_game_id) {
+        this.market_game_id = market_game_id;
+    }
+
+    public void setTab_game_name(String tab_game_name) {
+        this.tab_game_name = tab_game_name;
+    }
 }

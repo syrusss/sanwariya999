@@ -52,6 +52,7 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
     int minimumwithdrwalamt=0,maximumwithdrawalamount=0;
     boolean iswithdrawalenabled=false;
     TextView withdrawTxttime;
+    TextView marqueeWithdrawText;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -73,6 +74,7 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
 
         withdrawBtn = view.findViewById(R.id.withdrawBtn);
         withdrawTxttime = view.findViewById(R.id.withdrawTxttime);
+        marqueeWithdrawText = view.findViewById(R.id.marqueeWithdrawText);
         withdrawBtn.setOnClickListener(this);
         childRelativeLayout = view.findViewById(R.id.childRelativeLayout);
         parentRelativeLayout = view.findViewById(R.id.parentRelativeLayout);
@@ -98,7 +100,16 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
                             maximumwithdrawalamount=Integer.parseInt(adminDetaisModels.get(0).getMax_withdrawal_rate());
                             txt_minamount.setText("Minimum Withdrawal Amount \u20B9"+minimumwithdrwalamt);
                             iswithdrawalenabled=adminDetaisModels.get(0).isIswithdrwaltenable();
-                            withdrawTxttime.setText("Withdrawal time:"+adminDetaisModels.get(0).getWithdrwalOpenTime()+" To "+adminDetaisModels.get(0).getWithdrwalCloseTime());
+                            withdrawTxttime.setText("Withdrawal time: "+adminDetaisModels.get(0).getWithdrwalOpenTime()+" to "+adminDetaisModels.get(0).getWithdrwalCloseTime());
+                            
+                            // Create marquee text with English and Hindi
+                            String openTime = adminDetaisModels.get(0).getWithdrwalOpenTime();
+                            String closeTime = adminDetaisModels.get(0).getWithdrwalCloseTime();
+                            String marqueeText = "Note: Withdrawals are allowed only between " + openTime + " and " + closeTime + " | नोट: निकासी केवल " + openTime + " से " + closeTime + " तक की अनुमति है";
+                            marqueeWithdrawText.setText(marqueeText);
+                            
+                            // Start marquee animation
+                            marqueeWithdrawText.setSelected(true);
                         }
                         catch (Exception e)
                         {

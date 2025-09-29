@@ -1,12 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
+    android:orientation="vertical"
     android:background="@color/background"
     tools:context=".NavigationPackage.WithdrawPointsFragment">
+
+    <!-- Marquee Text for Withdrawal Time Notice -->
+    <TextView
+        android:id="@+id/marqueeWithdrawText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FF0000"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:padding="8dp"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:scrollHorizontally="true"
+        android:text="Loading withdrawal time..." />
+
+<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:fillViewport="true">
 
 <RelativeLayout
     android:layout_width="match_parent"
@@ -20,16 +44,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:background="@drawable/edt_back"
         android:visibility="gone">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/successwWithdraBat"
             android:layout_width="match_parent"
-            android:layout_margin="@dimen/five"
             android:layout_height="270sp"
             android:layout_centerVertical="true"
-           >
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:background="@color/white"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -60,19 +86,22 @@
                     android:layout_below="@id/successWithdrawLable"
                     android:gravity="center"
                     android:textSize="15sp"
-                    android:textColor="@color/green_color" />
+                    android:textColor="@color/black" />
                 <Button
                     android:id="@+id/succesBtnWithdraw"
                     android:layout_width="150dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_below="@id/succesWithdrawDiscription"
-                    android:text="Done"
-                    android:textAllCaps="true"
                     android:layout_centerHorizontal="true"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:textColor="@color/white"
-                    android:background="@drawable/button" />
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="DONE"
+                    android:textAllCaps="true"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/green_color"
+                    android:background="@color/white"
+                    android:elevation="4dp" />
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
@@ -106,7 +135,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Withdraw time: 08:30 AM to 10:00 AM"
+                android:text="Withdraw time: Loading..."
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -252,18 +281,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Withdrawal Time Notice -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Note: Withdrawals are allowed only between 08:30 AM and 10:00 AM."
-                android:textColor="#FF0000"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:padding="12dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp" />
 
             <!-- Send Request Button -->
             <com.google.android.material.button.MaterialButton
@@ -284,3 +301,5 @@
 </RelativeLayout>
 
 </ScrollView>
+
+</LinearLayout>

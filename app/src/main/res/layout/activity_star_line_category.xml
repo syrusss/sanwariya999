@@ -29,7 +29,7 @@
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
                 android:padding="16dp"
-                android:src="@drawable/sd" />
+                android:src="@drawable/single_digit" />
 
             <ImageView
                 android:id="@+id/imgstarLineSinglePana"
@@ -44,7 +44,7 @@
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
                 android:padding="16dp"
-                android:src="@drawable/spp" />
+                android:src="@drawable/single_paana" />
 
             <ImageView
                 android:id="@+id/imgstarLineDoublePana"
@@ -56,7 +56,7 @@
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
                 android:padding="16dp"
-                android:src="@drawable/dpp" />
+                android:src="@drawable/double_paana" />
 
             <ImageView
                 android:id="@+id/imgstarLineTriplePana"
@@ -69,7 +69,7 @@
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
                 android:padding="16dp"
-                android:src="@drawable/tpp" />
+                android:src="@drawable/triple_paana" />
 
         </RelativeLayout>
 

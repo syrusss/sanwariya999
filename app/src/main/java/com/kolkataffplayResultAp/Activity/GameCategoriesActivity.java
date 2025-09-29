@@ -60,6 +60,9 @@ public class GameCategoriesActivity extends AppCompatActivity implements View.On
         marketName = intent.getStringExtra("marketName");
         marketId = intent.getStringExtra("marketId");
         marketStatus = intent.getStringExtra("marketStatus");
+        
+        System.out.println("🔍 GameCategoriesActivity: Market Data - ID: " + marketId + ", Name: " + marketName + ", Status: " + marketStatus);
+        
         getListTab();
         init();
         mutablelivedata();
@@ -127,23 +130,75 @@ public class GameCategoriesActivity extends AppCompatActivity implements View.On
                 progressBar.hideDiaolg();
                 if (response.isSuccessful()) {
                     String status = response.body().getStatus();
+                    System.out.println("🔍 GameCategoriesActivity: API Response Status - " + status);
                     if (status.equalsIgnoreCase("success")) {
-                        list = response.body().getTabGameLists();
+                        // Always use standard single 'GAME' tab regardless of API response
+                        list = getStandardGames();
+                        System.out.println("🔍 GameCategoriesActivity: Forcing standard single 'GAME' tab for all markets");
 
-                        if (list != null) {
+                        if (list != null && list.size() > 0) {
+                            System.out.println("🔍 GameCategoriesActivity: Creating adapter with " + list.size() + " tabs");
                             final MyAdapter adapter = new MyAdapter(getApplicationContext(), getSupportFragmentManager(), list.size(),list,marketId,marketName,marketStatus);
                             viewPager.setAdapter(adapter);
                             tabLayout.setupWithViewPager(viewPager);
+                            System.out.println("🔍 GameCategoriesActivity: Adapter set successfully");
+                        } else {
+                            System.out.println("❌ GameCategoriesActivity: Tab list is null or empty - Using standard games");
+                            
+                            // Use standard games when API returns empty list
+                            list = getStandardGames();
+                            
+                            if (list != null && list.size() > 0) {
+                                System.out.println("🔍 GameCategoriesActivity: Using standard games for empty response - " + list.size() + " tabs");
+                                final MyAdapter adapter = new MyAdapter(getApplicationContext(), getSupportFragmentManager(), list.size(), list, marketId, marketName, marketStatus);
+                                viewPager.setAdapter(adapter);
+                                tabLayout.setupWithViewPager(viewPager);
+                                System.out.println("🔍 GameCategoriesActivity: Standard games adapter set successfully");
+                            } else {
+                                System.out.println("❌ GameCategoriesActivity: Failed to create standard games for empty response");
+                                Toast.makeText(GameCategoriesActivity.this, "Failed to load standard games", Toast.LENGTH_LONG).show();
+                            }
                         }
                     } else {
-                        Toast.makeText(GameCategoriesActivity.this, "no any tab", Toast.LENGTH_SHORT).show();
+                        System.out.println("❌ GameCategoriesActivity: API returned failure status - Using standard games for all markets");
+                        
+                        // Use standard games for all markets instead of showing "no games"
+                        list = getStandardGames();
+                        
+                        if (list != null && list.size() > 0) {
+                            System.out.println("🔍 GameCategoriesActivity: Using standard games - " + list.size() + " tabs");
+                            final MyAdapter adapter = new MyAdapter(getApplicationContext(), getSupportFragmentManager(), list.size(), list, marketId, marketName, marketStatus);
+                            viewPager.setAdapter(adapter);
+                            tabLayout.setupWithViewPager(viewPager);
+                            System.out.println("🔍 GameCategoriesActivity: Standard games adapter set successfully");
+                        } else {
+                            System.out.println("❌ GameCategoriesActivity: Failed to create standard games");
+                            Toast.makeText(GameCategoriesActivity.this, "Failed to load standard games", Toast.LENGTH_LONG).show();
+                        }
                     }
+                } else {
+                    System.out.println("❌ GameCategoriesActivity: API response not successful - " + response.code());
+                    Toast.makeText(GameCategoriesActivity.this, "Server error: " + response.code(), Toast.LENGTH_LONG).show();
                 }
             }
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
                 progressBar.hideDiaolg();
-                Toast.makeText(GameCategoriesActivity.this, "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                System.out.println("❌ GameCategoriesActivity: Network failure - Using standard games");
+                
+                // Use standard games when network fails
+                list = getStandardGames();
+                
+                if (list != null && list.size() > 0) {
+                    System.out.println("🔍 GameCategoriesActivity: Using standard games for network failure - " + list.size() + " tabs");
+                    final MyAdapter adapter = new MyAdapter(getApplicationContext(), getSupportFragmentManager(), list.size(), list, marketId, marketName, marketStatus);
+                    viewPager.setAdapter(adapter);
+                    tabLayout.setupWithViewPager(viewPager);
+                    System.out.println("🔍 GameCategoriesActivity: Standard games adapter set successfully for network failure");
+                } else {
+                    System.out.println("❌ GameCategoriesActivity: Failed to create standard games for network failure");
+                    Toast.makeText(GameCategoriesActivity.this, "Network Connection Failure", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
@@ -172,6 +227,20 @@ public class GameCategoriesActivity extends AppCompatActivity implements View.On
     }
 
     public void setArguments(Bundle args) {
+    }
+
+    /**
+     * Provides standard games for all markets when API fails or returns no games
+     * Single fallback tab labelled 'GAME' to mirror working markets
+     */
+    private List<TabGameList> getStandardGames() {
+        List<TabGameList> standardGames = new ArrayList<>();
+        TabGameList gameTab = new TabGameList();
+        gameTab.setMarket_game_id("1");
+        gameTab.setTab_game_name("GAME");
+        standardGames.add(gameTab);
+        System.out.println("🔍 GameCategoriesActivity: Created standard fallback with single 'GAME' tab");
+        return standardGames;
     }
 
     public void mutablelivedata()

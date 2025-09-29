@@ -30,7 +30,7 @@
                 android:layout_centerHorizontal="true"
                 android:text="Start Line Game"
                 android:textColor="@color/white"
-                android:textSize="@dimen/chat"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:visibility="visible" />
 
@@ -102,18 +102,18 @@
             android:background="@drawable/market_closed_modern"
             android:orientation="horizontal"
             android:gravity="center"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp"
-            android:minWidth="60dp">
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:minWidth="50dp">
             
             <View
                 android:id="@+id/status_dot"
-                android:layout_width="6dp"
-                android:layout_height="6dp"
+                android:layout_width="4dp"
+                android:layout_height="4dp"
                 android:background="@drawable/status_dot_running"
-                android:layout_marginEnd="6dp" />
+                android:layout_marginEnd="4dp" />
             
             <TextView
                 android:id="@+id/status_text"
@@ -121,7 +121,7 @@
                 android:layout_height="wrap_content"
                 android:text="Running"
                 android:textColor="@android:color/white"
-                android:textSize="11sp"
+                android:textSize="9sp"
                 android:textStyle="bold"
                 android:fontFamily="@font/robotomedium"
                 android:maxLines="1"

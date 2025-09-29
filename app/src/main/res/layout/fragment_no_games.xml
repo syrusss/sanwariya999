@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/background">
+
+    <ImageView
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@drawable/warning_icon"
+        android:layout_marginBottom="24dp"
+        android:tint="@color/betting_hint" />
+
+    <TextView
+        android:id="@+id/noGamesMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No games are currently available for this market."
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textAlignment="center"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Please try another market or check back later."
+        android:textColor="@color/betting_hint"
+        android:textSize="14sp"
+        android:textAlignment="center"
+        android:lineSpacingExtra="2dp" />
+
+</LinearLayout>
