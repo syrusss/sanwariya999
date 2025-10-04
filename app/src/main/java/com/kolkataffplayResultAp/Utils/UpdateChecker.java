@@ -70,7 +70,7 @@ public class UpdateChecker {
                 // Build a custom content view with two equal buttons
                 final int padding = (int) (activity.getResources().getDisplayMetrics().density * 16);
                 final int buttonHeight = (int) (activity.getResources().getDisplayMetrics().density * 44);
-                final int darkBlue = android.graphics.Color.parseColor("#0D47A1");
+                final int darkBlue = android.graphics.Color.parseColor("#7B1FA2");
 
                 android.widget.LinearLayout root = new android.widget.LinearLayout(activity);
                 root.setOrientation(android.widget.LinearLayout.VERTICAL);
@@ -157,7 +157,7 @@ public class UpdateChecker {
 						@Override
 						public void onShow(DialogInterface d) {
 							try {
-								int bg = android.graphics.Color.parseColor("#0D47A1");
+								int bg = android.graphics.Color.parseColor("#7B1FA2");
 								android.widget.Button pos = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
 								android.widget.Button neg = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
 								if (pos != null) { pos.setBackgroundColor(bg); pos.setTextColor(android.graphics.Color.WHITE); }

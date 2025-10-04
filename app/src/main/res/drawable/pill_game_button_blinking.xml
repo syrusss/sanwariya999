@@ -8,7 +8,7 @@
             <corners android:radius="24dp" />
             <stroke 
                 android:width="2dp" 
-                android:color="#e4ac24" />
+                android:color="#FF0000" />
         </shape>
     </item>
     
@@ -19,7 +19,7 @@
             <corners android:radius="24dp" />
             <stroke 
                 android:width="3dp" 
-                android:color="#d4a017" />
+                android:color="#CC0000" />
         </shape>
     </item>
     

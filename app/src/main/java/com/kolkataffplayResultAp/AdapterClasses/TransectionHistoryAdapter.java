@@ -42,7 +42,7 @@ public class TransectionHistoryAdapter extends RecyclerView.Adapter<TransectionH
             holder.transection_title.setText(model.getTitle());
             String bat_amount = model.getTransaction_amount();
             holder.batAmount.setText("₹" + bat_amount + " Funds ");
-            holder.batAmount.setTextColor(Color.parseColor("#118ab2"));
+            holder.batAmount.setTextColor(Color.parseColor("#AB47BC"));
             holder.batNumber.setText(model.getBat_number());
             holder.batTransectionId.setText(model.getTransaction_id());
             holder.batDate.setText(model.getTransaction_update_date());

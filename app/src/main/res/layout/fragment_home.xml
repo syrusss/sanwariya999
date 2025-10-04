@@ -120,7 +120,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:text="Welcome to ANNA 999 – Bet Fearlessly, Win Limitlessly! | अन्ना 999 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
+                        android:text="Welcome to Kalyan786 – Bet Fearlessly, Win Limitlessly! | कल्याण 786 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
                         android:textColor="#e4ac24"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -190,6 +190,7 @@
 
             </LinearLayout>
 
+            <!-- ROW 1: Add Funds (left) + WhatsApp (right) -->
             <LinearLayout
                 android:id="@+id/layout_chat"
                 android:layout_width="match_parent"
@@ -200,13 +201,53 @@
                 android:weightSum="2"
                 android:orientation="horizontal">
 
-                <!-- WhatsApp Button -->
+                <!-- Add Funds Button (LEFT) -->
+                <LinearLayout
+                    android:id="@+id/layout_addpoint"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pill_game_button_blinking"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="10dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_wallet"
+                        app:tint="#FF0000" />
+
+                    <TextView
+                        android:id="@+id/gamename2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="none"
+                        android:includeFontPadding="false"
+                        android:text="Add Funds"
+                        android:textColor="#FF0000"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- WhatsApp Button (RIGHT) -->
                 <LinearLayout
                     android:id="@+id/linear_layoutWhatsapp"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
                     android:orientation="horizontal"
                     android:gravity="center"
                     android:paddingLeft="12dp"
@@ -242,7 +283,7 @@
                     android:layout_height="0dp"
                     android:visibility="gone" />
 
-                <!-- Telegram Button -->
+                <!-- Telegram Button - HIDDEN -->
                 <LinearLayout
                     android:id="@+id/layoutTelegram"
                     android:layout_width="0dp"
@@ -255,7 +296,8 @@
                     android:paddingRight="12dp"
                     android:background="@drawable/pill_telegram"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:visibility="gone">
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
@@ -324,6 +366,7 @@
             </LinearLayout>
 
 
+            <!-- ROW 2: Play Starline (left) + Kolkata Fatafat (right) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -333,6 +376,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginEnd="12dp">
 
+                <!-- Play Starline Button (LEFT) -->
                 <LinearLayout
                     android:id="@+id/startLineLayout"
                     android:layout_width="0dp"
@@ -355,7 +399,7 @@
                         android:adjustViewBounds="true"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_baseline_star_24"
-                        app:tint="#042246" />
+                        app:tint="@color/teal_200" />
 
                     <TextView
                         android:id="@+id/txt_gamename"
@@ -367,99 +411,12 @@
                         android:ellipsize="none"
                         android:includeFontPadding="false"
                         android:text="Play Starline"
-                        android:textColor="#042246"
+                        android:textColor="@color/teal_200"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/galideshwar"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/pill_game_button"
-                    android:paddingLeft="12dp"
-                    android:paddingRight="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="10dp"
-                        android:adjustViewBounds="true"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_heart"
-                        app:tint="#042246" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:singleLine="true"
-                        android:ellipsize="none"
-                        android:includeFontPadding="false"
-                        android:text="GALI DESAWAR"
-                        android:textColor="#042246"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:layout_marginTop="8dp"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp">
-
-                <LinearLayout
-                    android:id="@+id/layout_addpoint"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/pill_game_button_blinking"
-                    android:paddingLeft="12dp"
-                    android:paddingRight="12dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="10dp"
-                        android:adjustViewBounds="true"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_wallet"
-                        app:tint="#e4ac24" />
-
-                    <TextView
-                        android:id="@+id/gamename2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:singleLine="true"
-                        android:ellipsize="none"
-                        android:includeFontPadding="false"
-                        android:text="Add Funds"
-                        android:textColor="#e4ac24"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
+                <!-- Kolkata Fatafat Button (RIGHT) -->
                 <LinearLayout
                     android:id="@+id/btn_starline2"
                     android:layout_width="0dp"
@@ -482,7 +439,7 @@
                         android:adjustViewBounds="true"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_spades"
-                        app:tint="#042246" />
+                        app:tint="@color/teal_200" />
 
                     <TextView
                         android:id="@+id/gamename3"
@@ -494,11 +451,53 @@
                         android:ellipsize="none"
                         android:includeFontPadding="false"
                         android:text="Kolkata Fatafat"
-                        android:textColor="#042246"
+                        android:textColor="@color/teal_200"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Gali Desawar Button - HIDDEN -->
+                <LinearLayout
+                    android:id="@+id/galideshwar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pill_game_button"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="10dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_heart"
+                        app:tint="@color/teal_200" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:ellipsize="none"
+                        android:includeFontPadding="false"
+                        android:text="GALI DESAWAR"
+                        android:textColor="@color/teal_200"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
+
+
 
             <TextView
                 android:id="@+id/paddingUserText"

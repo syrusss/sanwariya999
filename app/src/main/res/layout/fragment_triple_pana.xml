@@ -279,7 +279,7 @@
             android:background="@drawable/total"
             android:gravity="center"
             android:text="Continue"
-            android:backgroundTint="#002844"
+            android:backgroundTint="@color/teal_200"
             android:textColor="@color/text_color"
             android:textStyle="bold" />
     </LinearLayout>

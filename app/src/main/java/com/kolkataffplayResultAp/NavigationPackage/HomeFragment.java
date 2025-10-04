@@ -129,7 +129,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.VISIBLE);
             startLineLayout.setVisibility(View.VISIBLE);
-            galideshwar.setVisibility(View.VISIBLE);
+            galideshwar.setVisibility(View.GONE); // HIDDEN as requested
             layout_addpoint.setVisibility(View.VISIBLE);
             fab.setVisibility(View.GONE);
             btn_starline2.setVisibility(View.VISIBLE);
@@ -140,7 +140,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         {
             txt_hometitle2.setVisibility(View.GONE);
             startLineLayout.setVisibility(View.GONE);
-            galideshwar.setVisibility(View.VISIBLE);
+            galideshwar.setVisibility(View.GONE); // HIDDEN as requested
             layout_addpoint.setVisibility(View.GONE);
             fab.setVisibility(View.GONE);
             btnAddPoint.setVisibility(View.GONE);
@@ -214,9 +214,27 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 if (marketDetailsListTables != null) {
                     if (marketDetailsListTables.size() > 0)
                     {
-                        marketList = marketDetailsListTables.get(0).getMarketListModels();
+                        List<MarketListModel> unsortedList = marketDetailsListTables.get(0).getMarketListModels();
+                        
+                        // Sort by market opening time (earliest first)
+                        Collections.sort(unsortedList, new Comparator<MarketListModel>() {
+                            @Override
+                            public int compare(MarketListModel a, MarketListModel b) {
+                                int timeA = parseTimeToMinutes(a.getMarketOpenTime());
+                                int timeB = parseTimeToMinutes(b.getMarketOpenTime());
+                                
+                                // Sort by time first (earliest first)
+                                if (timeA != timeB) {
+                                    return Integer.compare(timeA, timeB);
+                                }
+                                
+                                // If times are equal, sort by market name
+                                return a.getMarketName().compareToIgnoreCase(b.getMarketName());
+                            }
+                        });
+                        
+                        marketList = unsortedList;
                         adapter.setData(marketList);
-
                     }
                 }
             }
@@ -553,17 +571,41 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                     if(marketListModels.size()>0)
                     {
                         System.out.println("🔍 HomeFragment: Setting market list with " + marketListModels.size() + " items");
-                        // Sort: Active -> Betting -> Close/others
-                        Collections.sort(marketListModels, new Comparator<MarketListModel>() {
+                        // Create a copy of the list for sorting to avoid ConcurrentModificationException
+                        List<MarketListModel> sortedMarketList = new ArrayList<>(marketListModels);
+                        
+                        // Debug: Print times before sorting
+                        System.out.println("=== BEFORE SORTING ===");
+                        for (MarketListModel market : sortedMarketList) {
+                            int time = parseTimeToMinutes(market.getMarketOpenTime());
+                            System.out.println(market.getMarketName() + " - " + market.getMarketOpenTime() + " -> " + time + " minutes");
+                        }
+                        
+                        // Sort by market opening time (earliest first)
+                        Collections.sort(sortedMarketList, new Comparator<MarketListModel>() {
                             @Override
                             public int compare(MarketListModel a, MarketListModel b) {
-                                int pa = getStatusPriority(a.getMarketActiveStatus());
-                                int pb = getStatusPriority(b.getMarketActiveStatus());
-                                if (pa != pb) return Integer.compare(pa, pb);
+                                int timeA = parseTimeToMinutes(a.getMarketOpenTime());
+                                int timeB = parseTimeToMinutes(b.getMarketOpenTime());
+                                
+                                // Sort by time first (earliest first)
+                                if (timeA != timeB) {
+                                    return Integer.compare(timeA, timeB);
+                                }
+                                
+                                // If times are equal, sort by market name
                                 return a.getMarketName().compareToIgnoreCase(b.getMarketName());
                             }
                         });
-                        marketList = marketListModels;
+                        
+                        // Debug: Print times after sorting
+                        System.out.println("=== AFTER SORTING ===");
+                        for (MarketListModel market : sortedMarketList) {
+                            int time = parseTimeToMinutes(market.getMarketOpenTime());
+                            System.out.println(market.getMarketName() + " - " + market.getMarketOpenTime() + " -> " + time + " minutes");
+                        }
+                        
+                        marketList = sortedMarketList;
                         
                         // Update UI immediately
                         if (adapter != null) {
@@ -672,5 +714,52 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         if (status.equalsIgnoreCase("Removed")) return 2;
         if (status.equalsIgnoreCase("Close") || status.equalsIgnoreCase("Closed")) return 2; // bottom
         return 2;
+    }
+
+    /**
+     * Parse market open time and return time in minutes for comparison
+     * @param timeString Time string in format like "09:30 AM" or "21:30"
+     * @return Time in minutes since midnight, or 0 if parsing fails
+     */
+    private int parseTimeToMinutes(String timeString) {
+        if (timeString == null || timeString.trim().isEmpty()) {
+            return 9999; // Put invalid times at end
+        }
+        
+        try {
+            timeString = timeString.trim();
+            System.out.println("PARSING TIME: '" + timeString + "'");
+            
+            boolean isPM = timeString.toUpperCase().contains("PM");
+            boolean isAM = timeString.toUpperCase().contains("AM");
+            
+            // Remove AM/PM and extract time
+            String timeOnly = timeString.replaceAll("(?i)(AM|PM)", "").trim();
+            System.out.println("AFTER REMOVE AM/PM: '" + timeOnly + "'");
+            
+            String[] parts = timeOnly.split(":");
+            if (parts.length >= 2) {
+                int hours = Integer.parseInt(parts[0]);
+                int minutes = Integer.parseInt(parts[1]);
+                
+                System.out.println("HOURS: " + hours + ", MINUTES: " + minutes + ", isAM: " + isAM + ", isPM: " + isPM);
+                
+                // Convert to 24-hour format
+                if (isPM && hours != 12) {
+                    hours += 12;
+                } else if (isAM && hours == 12) {
+                    hours = 0;
+                }
+                
+                int result = hours * 60 + minutes;
+                System.out.println("FINAL RESULT: " + result + " minutes");
+                return result;
+            }
+        } catch (Exception e) {
+            System.out.println("ERROR PARSING: " + e.getMessage());
+        }
+        
+        System.out.println("RETURNING 9999 for: " + timeString);
+        return 9999; // Put invalid times at end
     }
 }

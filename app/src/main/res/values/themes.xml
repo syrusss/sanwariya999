@@ -3,7 +3,7 @@
 <!-- Base application theme. -->
 <style name="Theme.DisawarKing" parent="Theme.MaterialComponents.Light.NoActionBar">
     <!-- Primary brand color. -->
-    <item name="colorPrimary">@color/background</item>
+    <item name="colorPrimary">@color/teal_200</item>
     <item name="alertDialogTheme">@style/AlertDialogTheme</item>
     <item name="android:datePickerStyle">@style/DatePicker</item>
     <item name="android:navigationBarColor">@android:color/white</item>

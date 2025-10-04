@@ -16,8 +16,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class AppConfig
 {
-    public static String BASE_URL = "https://matkajunction.online/AdminPanel/adminkolkataff/api/";
-    public static String FALLBACK_BASE_URL = "https://kolkataffofficial.online/adminkolkataff/";
+    public static String BASE_URL = "https://matkajunction.online/Kalyan_AdminPanel/adminkolkataff/api/";
+    public static String FALLBACK_BASE_URL = "https://matkajunction.online/Kalyan_AdminPanel/adminkolkataff/";
     ;
     public static Retrofit getRetrofit()
     {

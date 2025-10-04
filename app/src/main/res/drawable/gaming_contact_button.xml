@@ -9,5 +9,5 @@
     <corners android:radius="20dp" />
     <stroke
         android:width="3dp"
-        android:color="#0d47a1" />
+        android:color="@color/iconback" />
 </shape>
