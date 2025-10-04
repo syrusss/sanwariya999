@@ -473,6 +473,8 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
             call.enqueue(new Callback<DataResponse>() {
                 @Override
                 public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                    // Re-enable button when API call completes
+                    submitSingleDigite.setEnabled(true);
                     if (response.isSuccessful()) {
                         progressBar.hideDiaolg();
                         String status = response.body().getStatus();
@@ -500,6 +502,8 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
 
                 @Override
                 public void onFailure(Call<DataResponse> call, Throwable t) {
+                    // Re-enable button when API call fails
+                    submitSingleDigite.setEnabled(true);
                     Toast.makeText(getContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
                     progressBar.hideDiaolg();
                 }
@@ -514,7 +518,13 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
     public void onClick(View v) {
         if (v.getId() == R.id.submitSingleDigite)
         {
-            singleValidation();
+            // Prevent multiple clicks
+            if (v.isEnabled()) {
+                v.setEnabled(false);
+                singleValidation();
+                // Re-enable after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
+            }
         }
         else if(v.getId() == R.id.succesBtnSingleDigite)
         {
@@ -655,6 +665,8 @@ public class SingleDigitFragment extends Fragment implements View.OnClickListene
 
                 @Override
                 public void onFailure(Call<DataResponse> call, Throwable t) {
+                    // Re-enable button when API call fails
+                    submitSingleDigite.setEnabled(true);
                     Toast.makeText(getContext(), "Network Connection Failure", Toast.LENGTH_SHORT).show();
                     progressBar.hideDiaolg();
                 }

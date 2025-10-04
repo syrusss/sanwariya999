@@ -23,6 +23,7 @@ import com.kolkataffplayResultAp.Classes.ProgressBar;
 import com.kolkataffplayResultAp.Connection.ApiConfig;
 import com.kolkataffplayResultAp.Connection.AppConfig;
 import com.kolkataffplayResultAp.Models.DataResponse;
+import com.kolkataffplayResultAp.Models.GameOfferNotificationModel;
 import com.kolkataffplayResultAp.Models.NotificationListModel;
 import com.kolkataffplayResultAp.Models.ProfileDetailsModal;
 import com.kolkataffplayResultAp.R;
@@ -91,8 +92,8 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
         setRecyclerview();
         addScrollerListener();
         
-        // Pre-load notifications immediately without delay
-        getNotificationList();
+        // Pre-load game offer notifications immediately without delay
+        getGameOfferNotificationList();
     }
 
     public void finds()
@@ -147,7 +148,7 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                         try {
                             int remainingRows = Integer.parseInt(remainingrows);
                             if (remainingRows > 0) {
-                                getNotificationList();
+                                getGameOfferNotificationList();
                             }
                         } catch (Exception e) {
                             // Ignore parsing errors
@@ -159,7 +160,7 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
     }
 
 
-    public    void getNotificationList()
+    public    void getGameOfferNotificationList()
     {
         // Prevent multiple simultaneous calls
         if (isLoading) {
@@ -174,7 +175,7 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
         isLoading = true;
 
         ApiConfig apiConfig = AppConfig.getRetrofit().create(ApiConfig.class);
-        Call<DataResponse> call = apiConfig.getNotificationList(memberId,lastid);
+        Call<DataResponse> call = apiConfig.getGameOfferNotification(memberId);
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
@@ -193,14 +194,12 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                             // Reset retry count on successful response
                             retryCount = 0;
                             
-                            List<NotificationListModel> newItems = response.body().getNotificationListModels();
-                            lastid = response.body().getLastId();
-                            remainingrows = response.body().getTotalRemainingrows();
-
+                            List<GameOfferNotificationModel> newItems = response.body().getGameOfferNotifications();
+                            
                             if (newItems != null && newItems.size() > 0) {
                                 layout_default.setVisibility(View.GONE);
                                 list_notification.setVisibility(View.VISIBLE);
-                                loadMore(newItems);
+                                loadGameOfferNotifications(newItems);
                             } else {
                                 // No items returned – show empty state
                                 layout_default.setVisibility(View.VISIBLE);
@@ -214,11 +213,6 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                                 layout_default.setVisibility(View.VISIBLE);
                                 list_notification.setVisibility(View.GONE);
                             }
-                            // Show specific error message
-                            String errorMsg = response.body().getMessage();
-                            if (errorMsg != null && !errorMsg.isEmpty()) {
-                                Toast.makeText(getApplicationContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
-                            }
                         }
                     } else {
                         // Empty response body
@@ -226,7 +220,6 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                             layout_default.setVisibility(View.VISIBLE);
                             list_notification.setVisibility(View.GONE);
                         }
-                        Toast.makeText(getApplicationContext(), "Empty response from server", Toast.LENGTH_LONG).show();
                     }
                 } else {
                     // HTTP error - handle different status codes
@@ -253,7 +246,6 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                         layout_default.setVisibility(View.VISIBLE);
                         list_notification.setVisibility(View.GONE);
                     }
-                    Toast.makeText(getApplicationContext(), errorMessage, Toast.LENGTH_LONG).show();
                 }
             }
 
@@ -264,15 +256,12 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                 // Retry mechanism for network failures
                 if (retryCount < MAX_RETRY_ATTEMPTS) {
                     retryCount++;
-                    Toast.makeText(getApplicationContext(), 
-                        "Retrying... (" + retryCount + "/" + MAX_RETRY_ATTEMPTS + ")", 
-                        Toast.LENGTH_SHORT).show();
                     
                     // Retry after 1 second (faster retry)
                     handler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            getNotificationList();
+                            getGameOfferNotificationList();
                         }
                     }, 1000);
                     return;
@@ -284,18 +273,31 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
                     list_notification.setVisibility(View.GONE);
                 }
                 
-                // Show detailed error message
-                String errorMessage = "Network Error: " + t.getMessage();
-                if (t.getMessage() != null && t.getMessage().contains("timeout")) {
-                    errorMessage = "Request timeout - Please check your internet connection";
-                } else if (t.getMessage() != null && t.getMessage().contains("UnknownHostException")) {
-                    errorMessage = "Cannot connect to server - Please check your internet connection";
-                }
-                
-                Toast.makeText(getApplicationContext(), errorMessage, Toast.LENGTH_LONG).show();
             }
         });
 
+    }
+
+    private void loadGameOfferNotifications(List<GameOfferNotificationModel> gameOfferNotifications)
+    {
+        // Clear existing notifications
+        notificationListModels.clear();
+        
+        // Convert GameOfferNotificationModel to NotificationListModel for display
+        for (GameOfferNotificationModel gameOffer : gameOfferNotifications) {
+            NotificationListModel notification = new NotificationListModel(gameOffer.getTitle());
+            // Map the fields appropriately
+            notification.setNotificationid(gameOffer.getId());
+            notification.setTitle(gameOffer.getTitle());
+            notification.setCotent(gameOffer.getSub_title()); // Only subtitle in orange
+            notification.setCreated_time(gameOffer.getMember_status_text()); // Member status in black
+            notification.setSeen_status("0"); // Default to unread
+            notificationListModels.add(notification);
+        }
+        
+        notificationListAdapter.setData(notificationListModels);
+        isLoading = false;
+        progressBar.hideDiaolg();
     }
 
     private void loadMore(List<NotificationListModel> tempnotificationListModels)

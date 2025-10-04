@@ -453,8 +453,13 @@ public class DoubleDigitFragment extends Fragment implements View.OnClickListene
     public void onClick(View v)
     {
         if (v.getId() == R.id.submitSingleDigite) {
-
-            jAnkValidation();
+            // Prevent multiple clicks
+            if (v.isEnabled()) {
+                v.setEnabled(false);
+                jAnkValidation();
+                // Re-enable after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
+            }
         }
         else if(v.getId() == R.id.succesBtnSingleDigite)
         {

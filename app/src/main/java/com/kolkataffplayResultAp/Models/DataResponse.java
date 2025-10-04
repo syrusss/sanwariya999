@@ -118,6 +118,9 @@ public class DataResponse
     @SerializedName("Notificationlist")
     private List<NotificationListModel> notificationListModels;
 
+    @SerializedName("data")
+    private List<GameOfferNotificationModel> gameOfferNotifications;
+
     public String getMemberId() { return memberId; }
 
     public String getStatus() {
@@ -231,6 +234,10 @@ public class DataResponse
 
     public List<NotificationListModel> getNotificationListModels() {
         return notificationListModels;
+    }
+
+    public List<GameOfferNotificationModel> getGameOfferNotifications() {
+        return gameOfferNotifications;
     }
 
     public String getLastId() {

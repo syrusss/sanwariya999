@@ -4,7 +4,7 @@ public final class AppConstants {
 	private AppConstants() {}
 
 	// Self-hosted update JSON endpoint (can be updated server-side)
-	public static final String UPDATE_CHECK_URL = "https://matkajunction.online/LandingPage/apk-update.json";
+	public static final String UPDATE_CHECK_URL = "https://matkajunction.online/Kalyan_AdminPanel/ApkVersionCheck.json";
 
 	// SharedPreferences files/keys
 	public static final String PREF_CUSTOMER_DETAILS = "CustomerDetails";

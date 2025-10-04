@@ -5,8 +5,7 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="@dimen/margin_fifteen"
-    android:background="@color/white"
+    android:background="@drawable/gradient_background"
     android:id="@+id/addMoneytopLayout"
     tools:context=".NavigationPackage.AddFundsFragment">
     <androidx.cardview.widget.CardView
@@ -63,11 +62,17 @@
                 android:background="@drawable/success_btn" />
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:fillViewport="true">
+
     <LinearLayout
         android:id="@+id/layout_addFunds"
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
 
         <TextView
             android:id="@+id/addFundsNote"
@@ -86,29 +91,32 @@
             android:layout_marginTop="@dimen/margin_fifteen"/>
 
         <TextView
-            android:layout_marginTop="@dimen/margin_fifteen"
+            android:layout_marginTop="24dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Enter Fund"
-            android:textSize="18sp"
-            android:textColor="@color/black"/>
+            android:text="Enter Amount"
+            android:textSize="16sp"
+            android:textColor="@color/black"
+            android:textStyle="bold"/>
 
         <EditText
             android:cursorVisible="true"
             android:textCursorDrawable="@null"
-            android:paddingLeft="@dimen/activity_margin"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
             android:id="@+id/wallet_amount_add"
             android:singleLine="true"
-            android:layout_marginTop="@dimen/five"
+            android:layout_marginTop="8dp"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:hint="Enter Fund"
+            android:layout_height="56dp"
+            android:hint="₹ 100"
             android:inputType="number"
             android:maxLength="10"
             android:maxLines="1"
             android:textColor="@color/black"
             android:textColorHint="@color/betting_hint"
-            android:background="@drawable/transfer_input_bg"/>
+            android:textSize="18sp"
+            android:background="@drawable/premium_input_bg"/>
 
         <!-- Quick amount buttons row -->
         <LinearLayout
@@ -116,226 +124,230 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center"
-            android:layout_marginTop="@dimen/margin_fifteen">
+            android:layout_marginTop="16dp">
 
             <TextView
                 android:id="@+id/quick_500"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
                 android:gravity="center"
-                android:text="500"
+                android:text="₹ 100"
                 android:textStyle="bold"
-                android:textColor="@color/btn_text"
-                android:background="@drawable/transfer_button_bg"
-                android:layout_marginRight="8dp"/>
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:background="@drawable/pill_button_bg"
+                android:layout_marginRight="12dp"/>
 
             <TextView
                 android:id="@+id/quick_1000"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
                 android:gravity="center"
-                android:text="1000"
+                android:text="₹ 500"
                 android:textStyle="bold"
-                android:textColor="@color/btn_text"
-                android:background="@drawable/transfer_button_bg"
-                android:layout_marginRight="8dp"/>
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:background="@drawable/pill_button_bg"
+                android:layout_marginRight="12dp"/>
 
             <TextView
                 android:id="@+id/quick_2000"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
                 android:gravity="center"
-                android:text="2000"
+                android:text="₹ 1000"
                 android:textStyle="bold"
-                android:textColor="@color/btn_text"
-                android:background="@drawable/transfer_button_bg"
-                android:layout_marginRight="8dp"/>
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:background="@drawable/pill_button_bg"
+                android:layout_marginRight="12dp"/>
 
             <TextView
                 android:id="@+id/quick_5000"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
                 android:gravity="center"
-                android:text="5000"
+                android:text="₹ 5000"
                 android:textStyle="bold"
-                android:textColor="@color/btn_text"
-                android:background="@drawable/transfer_button_bg"/>
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:background="@drawable/pill_button_bg"/>
         </LinearLayout>
+
 
         <TextView
             android:id="@+id/txt_minamount"
             android:textColor="@color/black"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:text="Minimum Deposit -: ₹0"
-            android:layout_marginTop="@dimen/five"
+            android:textSize="14sp"
+            android:text="Minimum Deposit ₹ 100"
+            android:layout_marginTop="24dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
         <TextView
             android:id="@+id/txt_maxamount"
             android:textColor="@color/black"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:text="Maximum Deposit -: ₹0"
+            android:textSize="14sp"
+            android:text="Maximum Deposit ₹ 5,00,000"
             android:layout_marginTop="4dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
-        <RelativeLayout
-            android:id="@+id/ralativeLayoutGroupViewSinglepana"
+        <!-- Payment method cards -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_fifteen"
-            android:background="@drawable/transfer_input_bg"
-            android:visibility="visible">
+            android:orientation="vertical"
+            android:layout_marginTop="16dp">
 
-            <!-- Deprecated radio labels removed; checkboxes placed near icons below -->
-            <View
-                android:id="@+id/radiogropPaymetMode"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"/>
-
-            <!-- Icon-style payment options -->
-            <LinearLayout
-                android:layout_below="@+id/radiogropPaymetMode"
+            <!-- Google Pay Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/layoutGoogle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:orientation="horizontal"
-                android:weightSum="3"
-                android:gravity="center">
-
-                <!-- PhonePe -->
-                <RelativeLayout
-                    android:id="@+id/layoutPhonepe"
-                    android:layout_width="0dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <FrameLayout
-                        android:id="@+id/phonepeIconBox"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_centerInParent="true"
-                        android:background="@drawable/pill_phonepe"
-                        android:elevation="2dp">
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/phonepe2"
-                            android:contentDescription="@string/app_name"/>
-                        <ImageView
-                            android:id="@+id/check_phonepe"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_gravity="end|top"
-                            android:layout_marginTop="-2dp"
-                            android:layout_marginEnd="-2dp"
-                            android:src="@drawable/ic_check_circle"
-                            android:visibility="gone"/>
-                    </FrameLayout>
-                </RelativeLayout>
-
-                <!-- Paytm -->
-                <RelativeLayout
-                    android:id="@+id/layoutPaytm"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <FrameLayout
-                        android:id="@+id/paytmIconBox"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_centerInParent="true"
-                        android:background="@drawable/pill_paytm"
-                        android:elevation="2dp">
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/paytm_icon"
-                            android:contentDescription="@string/app_name"/>
-                        <ImageView
-                            android:id="@+id/check_paytm"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_gravity="end|top"
-                            android:layout_marginTop="-2dp"
-                            android:layout_marginEnd="-2dp"
-                            android:src="@drawable/ic_check_circle"
-                            android:visibility="gone"/>
-                    </FrameLayout>
-                </RelativeLayout>
-
-                <!-- GPay -->
-                <RelativeLayout
-                    android:id="@+id/layoutGoogle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <FrameLayout
-                        android:id="@+id/gpayIconBox"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_centerInParent="true"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/googlepay_icon"
                         android:background="@drawable/pill_gpay"
-                        android:elevation="2dp">
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/googlepay_icon"
-                            android:contentDescription="@string/app_name"/>
-                        <ImageView
-                            android:id="@+id/check_gpay"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_gravity="end|top"
-                            android:layout_marginTop="-2dp"
-                            android:layout_marginEnd="-2dp"
-                            android:src="@drawable/ic_check_circle"
-                            android:visibility="gone"/>
-                    </FrameLayout>
-                </RelativeLayout>
-            </LinearLayout>
-        </RelativeLayout>
+                        android:padding="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Google Pay"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:layout_marginStart="12dp"/>
+                        
+                    <ImageView
+                        android:id="@+id/check_gpay"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_check_circle"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- PhonePe Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/layoutPhonepe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/phonepe2"
+                        android:background="@drawable/pill_phonepe"
+                        android:padding="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="PhonePe"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:layout_marginStart="12dp"/>
+                        
+                    <ImageView
+                        android:id="@+id/check_phonepe"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_check_circle"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Paytm Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/layoutPaytm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/paytm_icon"
+                        android:background="@drawable/pill_paytm"
+                        android:padding="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Paytm"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:layout_marginStart="12dp"/>
+                        
+                    <ImageView
+                        android:id="@+id/check_paytm"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_check_circle"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
 
 
         <TextView
             android:visibility="visible"
             android:id="@+id/addmoney"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="30dp"
-            android:layout_marginRight="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/transfer_button_bg"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/gradient_button_bg"
             android:gravity="center"
             android:maxLines="1"
-            android:padding="10dp"
+            android:padding="16dp"
             android:text="ADD FUND"
-            android:textColor="@color/btn_text"/>
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
 
         <!-- Note placeholders remain hidden -->
         <TextView android:id="@+id/txt_googlepaynote" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
@@ -344,4 +356,5 @@
         <TextView android:id="@+id/txt_othernote" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
 
     </LinearLayout>
+    </ScrollView>
 </RelativeLayout>

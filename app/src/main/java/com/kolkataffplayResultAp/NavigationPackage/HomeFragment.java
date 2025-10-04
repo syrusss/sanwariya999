@@ -119,33 +119,13 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         context = getActivity();
         init();
         txtWalletBalance.setText("Available Funds : ₹"+HomePageActivity.wallet_amt);
+        
         serRecycleView();
         mutablelivedata();
 //        roomdatabase();
         dail();
         chat();
         txt_hometitle1.setSelected(true);
-        if(HomePageActivity.member_status.equalsIgnoreCase("Active"))
-        {
-            txt_hometitle2.setVisibility(View.VISIBLE);
-            startLineLayout.setVisibility(View.VISIBLE);
-            galideshwar.setVisibility(View.GONE); // HIDDEN as requested
-            layout_addpoint.setVisibility(View.VISIBLE);
-            fab.setVisibility(View.GONE);
-            btn_starline2.setVisibility(View.VISIBLE);
-            btnAddPoint.setVisibility(View.VISIBLE);
-
-        }
-        else
-        {
-            txt_hometitle2.setVisibility(View.GONE);
-            startLineLayout.setVisibility(View.GONE);
-            galideshwar.setVisibility(View.GONE); // HIDDEN as requested
-            layout_addpoint.setVisibility(View.GONE);
-            fab.setVisibility(View.GONE);
-            btnAddPoint.setVisibility(View.GONE);
-            btn_starline2.setVisibility(View.GONE);
-        }
         
         // Setup marquee text after view is fully created
         setupMarqueeText();
@@ -208,9 +188,14 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         btn_starline2 = view.findViewById(R.id.btn_starline2);
         btn_starline2.setOnClickListener(this);
 
-        noteViewModel.getmAllMarketList().observe(getActivity(), new Observer<List<MarketDetailsListTable>>() {
+        noteViewModel.getmAllMarketList().observe(getViewLifecycleOwner(), new Observer<List<MarketDetailsListTable>>() {
             @Override
             public void onChanged(List<MarketDetailsListTable> marketDetailsListTables) {
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+                
                 if (marketDetailsListTables != null) {
                     if (marketDetailsListTables.size() > 0)
                     {
@@ -241,10 +226,15 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         });
 
         mainViewModel = new ViewModelProvider(this).get(DataViewModel.class);
-        mainViewModel.getReferEarnDetail().observe(getActivity(), new Observer<List<ReferDetailModel>>() {
+        mainViewModel.getReferEarnDetail().observe(getViewLifecycleOwner(), new Observer<List<ReferDetailModel>>() {
             @Override
             public void onChanged(List<ReferDetailModel> referDetailModels) {
-
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+                
+                // Handle refer detail models if needed
             }
         });
 
@@ -496,9 +486,14 @@ public class HomeFragment extends Fragment implements View.OnClickListener
 
     public void mutablelivedata()
     {
-        mainViewModel.fetchSavePaymentList().observe(getActivity(), new Observer<List<PaymentDetailsModel>>() {
+        mainViewModel.fetchSavePaymentList().observe(getViewLifecycleOwner(), new Observer<List<PaymentDetailsModel>>() {
             @Override
             public void onChanged(List<PaymentDetailsModel> paymentDetailsModels) {
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+                
                 if (paymentDetailsModels != null) {
                     if (paymentDetailsModels.size() > 0) {
                         list1 = paymentDetailsModels;
@@ -516,9 +511,14 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             }
         });
 
-        mainViewModel.getAdminDetailsall().observe(getActivity(), new Observer<List<AdminDetaisModel>>() {
+        mainViewModel.getAdminDetailsall().observe(getViewLifecycleOwner(), new Observer<List<AdminDetaisModel>>() {
             @Override
             public void onChanged(List<AdminDetaisModel> adminDetaisModels1) {
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+                
                 if(adminDetaisModels1!=null)
                 {
                     if(adminDetaisModels1.size()>0)
@@ -552,11 +552,14 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             }
         });
 
-        mainViewModel.getMarketlistmodel().observe(getActivity(), new Observer<List<MarketListModel>>() {
+        mainViewModel.getMarketlistmodel().observe(getViewLifecycleOwner(), new Observer<List<MarketListModel>>() {
             @Override
             public void onChanged(List<MarketListModel> marketListModels)
             {
-                System.out.println("🔍 HomeFragment: Market data received - " + (marketListModels != null ? marketListModels.size() : "null"));
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
                 
                 try {
                     progressBar.hideDiaolg();
@@ -570,16 +573,8 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 {
                     if(marketListModels.size()>0)
                     {
-                        System.out.println("🔍 HomeFragment: Setting market list with " + marketListModels.size() + " items");
                         // Create a copy of the list for sorting to avoid ConcurrentModificationException
                         List<MarketListModel> sortedMarketList = new ArrayList<>(marketListModels);
-                        
-                        // Debug: Print times before sorting
-                        System.out.println("=== BEFORE SORTING ===");
-                        for (MarketListModel market : sortedMarketList) {
-                            int time = parseTimeToMinutes(market.getMarketOpenTime());
-                            System.out.println(market.getMarketName() + " - " + market.getMarketOpenTime() + " -> " + time + " minutes");
-                        }
                         
                         // Sort by market opening time (earliest first)
                         Collections.sort(sortedMarketList, new Comparator<MarketListModel>() {
@@ -598,13 +593,6 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                             }
                         });
                         
-                        // Debug: Print times after sorting
-                        System.out.println("=== AFTER SORTING ===");
-                        for (MarketListModel market : sortedMarketList) {
-                            int time = parseTimeToMinutes(market.getMarketOpenTime());
-                            System.out.println(market.getMarketName() + " - " + market.getMarketOpenTime() + " -> " + time + " minutes");
-                        }
-                        
                         marketList = sortedMarketList;
                         
                         // Update UI immediately
@@ -622,18 +610,19 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                                 noteViewModel.InsertMarketDetailListTable(marketDetailsListTable);
                             }
                         });
-                    } else {
-                        System.out.println("❌ HomeFragment: Market list is empty");
                     }
-                } else {
-                    System.out.println("❌ HomeFragment: Market list is null");
                 }
             }
         });
 
-        mainViewModel.getwalletbalance().observe(getActivity(), new Observer<String>() {
+        mainViewModel.getwalletbalance().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String s) {
+                // Check if fragment is still attached to avoid crashes
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+                
                 if(s!=null)
                 {
                     txtWalletBalance.setText("Available Points :"+s);
@@ -728,21 +717,17 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         
         try {
             timeString = timeString.trim();
-            System.out.println("PARSING TIME: '" + timeString + "'");
             
             boolean isPM = timeString.toUpperCase().contains("PM");
             boolean isAM = timeString.toUpperCase().contains("AM");
             
             // Remove AM/PM and extract time
             String timeOnly = timeString.replaceAll("(?i)(AM|PM)", "").trim();
-            System.out.println("AFTER REMOVE AM/PM: '" + timeOnly + "'");
             
             String[] parts = timeOnly.split(":");
             if (parts.length >= 2) {
                 int hours = Integer.parseInt(parts[0]);
                 int minutes = Integer.parseInt(parts[1]);
-                
-                System.out.println("HOURS: " + hours + ", MINUTES: " + minutes + ", isAM: " + isAM + ", isPM: " + isPM);
                 
                 // Convert to 24-hour format
                 if (isPM && hours != 12) {
@@ -752,14 +737,12 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 }
                 
                 int result = hours * 60 + minutes;
-                System.out.println("FINAL RESULT: " + result + " minutes");
                 return result;
             }
         } catch (Exception e) {
-            System.out.println("ERROR PARSING: " + e.getMessage());
+            // Handle parsing error silently
         }
         
-        System.out.println("RETURNING 9999 for: " + timeString);
         return 9999; // Put invalid times at end
     }
 }

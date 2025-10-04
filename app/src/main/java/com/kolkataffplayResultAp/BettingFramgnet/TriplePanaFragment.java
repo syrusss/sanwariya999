@@ -585,7 +585,13 @@ public class TriplePanaFragment extends Fragment implements View.OnClickListener
         }
         else if (v.getId() == R.id.submitTriplePana)
         {
-            TriplePanaValidation();
+            // Prevent multiple clicks
+            if (v.isEnabled()) {
+                v.setEnabled(false);
+                TriplePanaValidation();
+                // Re-enable after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
+            }
         }
         else if(v.getId() == R.id.succesBtnDoublePana)
         {

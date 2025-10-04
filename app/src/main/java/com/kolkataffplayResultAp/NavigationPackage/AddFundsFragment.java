@@ -67,7 +67,7 @@ public class AddFundsFragment extends Fragment implements View.OnClickListener {
 	int minimumdepositamount=0,maximumdepositamount=0;
 	TextView txt_minamount;
     TextView txt_maxamount;
-    RelativeLayout layoutGoogle,layoutPhonepe,layoutPaytm;
+    androidx.cardview.widget.CardView layoutGoogle,layoutPhonepe,layoutPaytm;
 	int type=0;
 	TextView txt_othernote,txt_paytmnote,txt_phonepenote,txt_googlepaynote;
 	String paytm_upi,phonpe_upi,googlepay_upi,other_upi;

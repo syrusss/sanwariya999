@@ -546,7 +546,13 @@ public class DoublePanaFragment extends Fragment implements View.OnClickListener
                 numberListAdapter.setData(gameNumberModels,list);
             }
         } else if (v.getId() == R.id.submitDoublePana) {
-            doublePanaValidation();
+            // Prevent multiple clicks
+            if (v.isEnabled()) {
+                v.setEnabled(false);
+                doublePanaValidation();
+                // Re-enable after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
+            }
         }
         else if(v.getId() == R.id.okSingleDigit)
         {

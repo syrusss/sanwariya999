@@ -129,6 +129,8 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
                 @Override
                 public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
                     progressBar.hideDiaolg();
+                    // Re-enable button when API call completes
+                    openGameContinue.setEnabled(true);
                     if (response.isSuccessful()) {
                         if (response.body() != null) {
                             String status = response.body().getStatus();
@@ -160,6 +162,8 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
                 @Override
                 public void onFailure(Call<DataResponse> call, Throwable t) {
                     progressBar.hideDiaolg();
+                    // Re-enable button when API call fails
+                    openGameContinue.setEnabled(true);
                     if (t instanceof java.net.UnknownHostException) {
                         Toast.makeText(getContext(), "No internet connection", Toast.LENGTH_SHORT).show();
                     } else if (t instanceof java.net.SocketTimeoutException) {
@@ -350,8 +354,15 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
         openGameContinue.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Prevent multiple clicks
+                if (!v.isEnabled()) {
+                    return;
+                }
+                v.setEnabled(false);
+                
                 if (market_status.equalsIgnoreCase("Close")) {
                     Toast.makeText(getContext(), "Betting has been close on today", Toast.LENGTH_SHORT).show();
+                    v.setEnabled(true);
                 } else {
                     if (!(number_betting.getText().toString().trim().isEmpty() | number_amount.getText().toString().trim().isEmpty())) {
                         if (number_betting.length() != 0 | !number_amount.getText().toString().isEmpty()) {
@@ -389,7 +400,9 @@ public class OpenGameFragment extends Fragment implements View.OnClickListener {
                         Toast.makeText(getContext(), "Please enter valid details ", Toast.LENGTH_SHORT).show();
                     }
                 }
-
+                
+                // Re-enable button after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
             }
         });
 

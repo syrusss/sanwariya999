@@ -46,4 +46,28 @@ public class NotificationListModel
     {
         return seen_status;
     }
+
+    public void setNotificationid(String notificationid) {
+        this.notificationid = notificationid;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setCotent(String cotent) {
+        this.cotent = cotent;
+    }
+
+    public void setProfile_picture(String profile_picture) {
+        this.profile_picture = profile_picture;
+    }
+
+    public void setCreated_time(String created_time) {
+        this.created_time = created_time;
+    }
+
+    public void setSeen_status(String seen_status) {
+        this.seen_status = seen_status;
+    }
 }

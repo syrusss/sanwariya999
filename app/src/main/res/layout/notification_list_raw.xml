@@ -1,75 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="bottom"
-    android:orientation="vertical"
-    android:background="@color/white"
-    android:padding="16dp"
-    android:layout_margin="8dp"
-    android:elevation="2dp"
-    android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp"
-    android:layout_marginTop="4dp"
-    android:layout_marginBottom="4dp">
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="8dp"
+    app:cardBackgroundColor="@color/white">
 
-    <RelativeLayout
-        android:layout_marginTop="5dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-    <ImageView
-        android:layout_marginRight="15dp"
-        android:id="@+id/userProfile"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:src="@mipmap/ic_launcher"
-        android:background="@drawable/circle_background"
-        android:padding="8dp" />
-
-    <TextView
-        android:layout_marginTop="5dp"
-        android:layout_toRightOf="@+id/userProfile"
-        android:id="@+id/notificationtitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="User Name"
-        android:textColor="@color/black"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginEnd="10dp" />
-        
-    <TextView
-        android:layout_toRightOf="@+id/userProfile"
-        android:layout_below="@+id/notificationtitle"
-        android:id="@+id/notificationcontent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/details"
-        android:text="wallet amount"
-        android:textSize="14sp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="10dp" />
-        
-    <TextView
-        android:layout_toRightOf="@+id/userProfile"
-        android:id="@+id/notificationdate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="+911234567890"
-        android:textColor="@color/hint_color"
-        android:textSize="12sp"
-        android:layout_below="@+id/notificationcontent"
-        android:layout_marginTop="4dp" />
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:gravity="center_vertical">
 
-    </RelativeLayout>
-    
-    <!-- Divider line -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/hint_color"
-        android:layout_marginTop="8dp"
-        android:alpha="0.2" />
+        <!-- Modern Icon Container -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/toolbarback"
+            android:layout_marginEnd="16dp">
 
-</RelativeLayout>
+            <ImageView
+                android:id="@+id/userProfile"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@mipmap/ic_launcher"
+                android:scaleType="centerInside" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Content Container -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Title with modern styling -->
+            <TextView
+                android:id="@+id/notificationtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="WELCOME TO KALYAN786"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/robotobold"
+                android:lineSpacingExtra="2dp" />
+
+            <!-- Subtitle with accent color -->
+            <TextView
+                android:id="@+id/notificationcontent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="FREE 10 POINT AS WELCOME BONUS"
+                android:textColor="@color/text_color2"
+                android:textSize="15sp"
+                android:fontFamily="@font/robotomedium"
+                android:lineSpacingExtra="2dp" />
+
+            <!-- Status text with subtle styling -->
+            <TextView
+                android:id="@+id/notificationdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="For assistance, Contact our Admin via WhatsApp"
+                android:textColor="@color/black"
+                android:textSize="13sp"
+                android:fontFamily="@font/robotolight" />
+
+        </LinearLayout>
+
+        <!-- Modern indicator dot -->
+        <View
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/circle_background"
+            android:backgroundTint="@color/text_color2" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

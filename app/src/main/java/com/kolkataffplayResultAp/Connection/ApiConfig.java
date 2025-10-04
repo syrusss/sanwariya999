@@ -335,6 +335,10 @@ public interface ApiConfig
     @FormUrlEncoded
     Call<DataResponse> getNotificationList(@Field("memberid") String memberid,@Field("lastid") String lastid);
 
+    @POST("get_gameoffer_notification.php")
+    @FormUrlEncoded
+    Call<DataResponse> getGameOfferNotification(@Field("memberid") String memberid);
+
 
     @POST("getReferEarnDetail.php")
     @FormUrlEncoded

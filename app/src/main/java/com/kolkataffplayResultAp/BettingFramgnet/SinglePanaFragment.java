@@ -578,8 +578,13 @@ public class SinglePanaFragment extends Fragment implements View.OnClickListener
 
         }
         else if (v.getId() == R.id.submitSinglePana) {
-
-            singlePanaValidation();
+            // Prevent multiple clicks
+            if (v.isEnabled()) {
+                v.setEnabled(false);
+                singlePanaValidation();
+                // Re-enable after 3 seconds
+                new android.os.Handler().postDelayed(() -> v.setEnabled(true), 3000);
+            }
         } else if (v.getId() == R.id.succesBtnSingleDigite) {
             successSinglePanaBat.setVisibility(View.GONE);
             getActivity().finish();

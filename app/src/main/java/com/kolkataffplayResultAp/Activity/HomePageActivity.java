@@ -446,18 +446,10 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                             if (member_status.equalsIgnoreCase("Active"))
                             {
                                 setApprovedmembernavigation();
-                                navigationView.setVisibility(View.VISIBLE);
-                                walletAmountHeader.setVisibility(View.GONE);
-                                layoutWallettt.setVisibility(View.VISIBLE);
                             }
                             else
                             {
-                                navigationView.setVisibility(View.GONE);
-                                layoutWallettt.setVisibility(View.GONE);
-                                walletAmountHeader.setVisibility(View.GONE);
-
                                 setpendingmembernavigation();
-
                             }
                         }
                         isHomeFragment = true;
@@ -581,16 +573,8 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     @Override
     public void onClick(View view) {
         if (view.getId() == R.id.wallet_balanceToolbar) {
-            if(HomePageActivity.member_status.equalsIgnoreCase("pending"))
-            {
-//                    showToast(adminDetaisModels.get(0).getPending_account_message());
-                wallet_balanceToolbar.setVisibility(View.GONE);
-            }
-            else
-            {
-                Intent intent = new Intent(getApplicationContext(), WalletPageActivity.class);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(getApplicationContext(), WalletPageActivity.class);
+            startActivity(intent);
         } else if (view.getId() == R.id.notification_icon) {
             Intent intent=new Intent(getApplicationContext(),NotificationActivity.class);
             startActivity(intent);

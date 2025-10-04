@@ -24,13 +24,13 @@
 
         <TextView
             android:id="@+id/toolbarTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toRightOf="@id/nav_spacer"
-            android:layout_toLeftOf="@id/wallet"
-            android:layout_marginLeft="8dp"
-            android:gravity="left"
+            android:layout_centerHorizontal="true"
+            android:layout_toRightOf="@+id/nav_spacer"
+            android:layout_toLeftOf="@+id/wallet"
+            android:gravity="center"
             android:fontFamily="@font/robotobold"
             android:text=""
             android:singleLine="true"

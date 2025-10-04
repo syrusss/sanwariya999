@@ -26,6 +26,25 @@ public class UpdateChecker {
 		this.httpClient = new OkHttpClient.Builder().build();
 	}
 
+	/**
+	 * Parse version string like "1.0.0" to double like 1.0
+	 * Handles versions like 1.0.0, 1.1.0, 2.0.0, etc.
+	 */
+	private double parseVersionToDouble(String versionName) {
+		try {
+			// Split by dots and take first two parts (major.minor)
+			String[] parts = versionName.split("\\.");
+			if (parts.length >= 2) {
+				return Double.parseDouble(parts[0] + "." + parts[1]);
+			} else if (parts.length == 1) {
+				return Double.parseDouble(parts[0]);
+			}
+		} catch (Exception e) {
+			// If parsing fails, return 0.0
+		}
+		return 0.0;
+	}
+
 	public void checkAndPrompt() {
 		Request request = new Request.Builder()
 				.url(AppConstants.UPDATE_CHECK_URL)
@@ -45,19 +64,23 @@ public class UpdateChecker {
 				if (body == null || body.isEmpty()) return;
 				try {
 					JSONObject json = new JSONObject(body);
-					int latest = json.optInt("latest_version_code", -1);
-					int minSupported = json.optInt("min_supported_version_code", -1);
+					double latest = json.optDouble("latest_version_code", -1);
+					double minSupported = json.optDouble("min_supported_version_code", -1);
 					boolean force = json.optBoolean("force_update", false);
 					final String updateUrl = json.optString("update_url", null);
 
-					int current = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionCode;
+					// Get current version name (e.g., "1.0.0") and convert to double for comparison
+					String currentVersionName = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
+					double current = parseVersionToDouble(currentVersionName);
 
 					if ((force && latest > 0 && current < latest) || (minSupported > 0 && current < minSupported)) {
 						showForceDialog(updateUrl);
 					} else if (latest > 0 && current < latest) {
 						showSoftDialog(updateUrl);
 					}
-				} catch (Exception ignored) {
+				} catch (Exception e) {
+					// Log the error for debugging
+					e.printStackTrace();
 				}
 			}
 		});
