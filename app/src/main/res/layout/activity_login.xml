@@ -295,24 +295,6 @@
             android:gravity="center">
 
             <ImageView
-                android:id="@+id/imgLoginCall"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/contact_icon_background"
-                android:padding="12dp"
-                android:src="@drawable/call_login" />
-
-            <ImageView
-                android:id="@+id/imgLoginTelegram"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/contact_icon_background"
-                android:padding="12dp"
-                android:src="@drawable/telegram" />
-
-            <ImageView
                 android:id="@+id/imgLoginWhatsapp"
                 android:layout_width="50dp"
                 android:layout_height="50dp"

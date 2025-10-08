@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:916846064891:android:5e43dbd71d7f976e922c5e",
         "android_client_info": {
-          "package_name": "com.kolkataffplayResultAp"
+          "package_name": "com.kalyan786"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "916846064891-0p7k0iqc7t6p7o5hbbdgvqes1g1plnd5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.kolkataffplayResultAp",
+            "package_name": "com.kalyan786",
             "certificate_hash": "659c4d7d1cfa5292ac41a9ba59d5b753ef55d26d"
           }
         },

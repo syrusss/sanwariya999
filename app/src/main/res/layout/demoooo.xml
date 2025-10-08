@@ -98,7 +98,8 @@
                             android:singleLine="true"
                             android:textColor="@color/text_color"
                             android:textColorHint="@color/hint_color"
-                            android:textSize="@dimen/edit_text" />
+                            android:textSize="@dimen/edit_text"
+                            android:maxLength="15" />
                     </LinearLayout>
 
                     <LinearLayout

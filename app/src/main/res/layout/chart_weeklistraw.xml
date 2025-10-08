@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.kolkataffplayResultAp.Utility.NonScrollRecyclerView
+    <com.kalyan786.Utility.NonScrollRecyclerView
         android:layout_margin="@dimen/five"
         android:id="@+id/list_chartweek"
         android:layout_width="match_parent"

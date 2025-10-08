@@ -135,7 +135,8 @@
                             android:singleLine="true"
                             android:textColor="@color/txt_color_other"
                             android:textColorHint="@color/hint_color"
-                            android:textSize="@dimen/edit_text" />
+                            android:textSize="@dimen/edit_text"
+                            android:maxLength="15" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -501,31 +502,31 @@
             android:gravity="center">
 
             <ImageView
-                android:id="@+id/imgLoginCall"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/contact_icon_background"
-                android:padding="12dp"
-                android:src="@drawable/call_login"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/imgLoginTelegram"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginRight="20dp"
-                android:background="@drawable/contact_icon_background"
-                android:padding="12dp"
-                android:src="@drawable/telegram" />
-
-            <ImageView
                 android:id="@+id/imgLoginWhatsapp"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:background="@drawable/contact_icon_background"
                 android:padding="12dp"
                 android:src="@drawable/whatsaap_login" />
+
+            <!-- Added missing Call and Telegram icons to match Java references -->
+            <ImageView
+                android:id="@+id/imgLoginCall"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/contact_icon_background"
+                android:padding="12dp"
+                android:src="@drawable/call_regi" />
+
+            <ImageView
+                android:id="@+id/imgLoginTelegram"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/contact_icon_background"
+                android:padding="12dp"
+                android:src="@drawable/tele" />
 
         </LinearLayout>
 

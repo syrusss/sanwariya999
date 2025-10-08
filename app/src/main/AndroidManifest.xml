@@ -36,100 +36,101 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DisawarKing"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        android:name=".AppLifecycle">
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.MarketChartListActivity"
+            android:name="com.kalyan786.Activity.MarketChartListActivity"
             android:exported="false" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.WalletReplaceActivity"
+            android:name="com.kalyan786.Activity.WalletReplaceActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.WalletPageActivity"
+            android:name="com.kalyan786.Activity.WalletPageActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.GaliDeshwarActivity"
+            android:name="com.kalyan786.Activity.GaliDeshwarActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.NotificationActivity"
+            android:name="com.kalyan786.Activity.NotificationActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.HomePageActivity"
+            android:name="com.kalyan786.Activity.HomePageActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Fragments.RegistrationFragment"
+            android:name="com.kalyan786.Fragments.RegistrationFragment"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.RouletteWinnigNumberHistory"
+            android:name="com.kalyan786.Activity.RouletteWinnigNumberHistory"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.ForgatePasscodeActivity"
+            android:name="com.kalyan786.Activity.ForgatePasscodeActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Chat.ChatActivity"
+            android:name="com.kalyan786.Chat.ChatActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.PinLoginActivity"
+            android:name="com.kalyan786.Activity.PinLoginActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.GaliDeshawarWinningHistoryActivity"
+            android:name="com.kalyan786.Activity.GaliDeshawarWinningHistoryActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.GaliDeshawarBidHistoryActivity"
+            android:name="com.kalyan786.Activity.GaliDeshawarBidHistoryActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.PlayGaliDeshawarActivity"
+            android:name="com.kalyan786.Activity.PlayGaliDeshawarActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineChartActivity"
+            android:name="com.kalyan786.Activity.StarLineChartActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineRateActivity"
+            android:name="com.kalyan786.Activity.StarLineRateActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineWinningHistoryActivity"
+            android:name="com.kalyan786.Activity.StarLineWinningHistoryActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.RouletteTransactionHistoryActivity"
+            android:name="com.kalyan786.Activity.RouletteTransactionHistoryActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineTransectionHistoryAcitvity"
+            android:name="com.kalyan786.Activity.StarLineTransectionHistoryAcitvity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineCategoryActivity"
+            android:name="com.kalyan786.Activity.StarLineCategoryActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.StarLineMarketActivity"
+            android:name="com.kalyan786.Activity.StarLineMarketActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.BettingRouletteActivity"
+            android:name="com.kalyan786.Activity.BettingRouletteActivity"
             android:screenOrientation="portrait" />
-        <activity android:name="com.kolkataffplayResultAp.Activity.SpinnerGameActivity" />
+        <activity android:name="com.kalyan786.Activity.SpinnerGameActivity" />
         <activity
-            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManagePaytmActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManagePhonePayActivity"
+            android:name="com.kalyan786.ManagePaymentActivity.ManagePaytmActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.ManagePaymentActivity.ManageGooglePayActivity"
+            android:name="com.kalyan786.ManagePaymentActivity.ManagePhonePayActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.GameCategoriesActivity"
+            android:name="com.kalyan786.ManagePaymentActivity.ManageGooglePayActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.BettingNumberActivity"
+            android:name="com.kalyan786.Activity.GameCategoriesActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.ReplaceActivity"
+            android:name="com.kalyan786.Activity.BettingNumberActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.LoginActivity"
+            android:name="com.kalyan786.Activity.ReplaceActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.ChartActivity"
+            android:name="com.kalyan786.Activity.LoginActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.kolkataffplayResultAp.Activity.MainActivity"
+            android:name="com.kalyan786.Activity.ChartActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.kalyan786.Activity.MainActivity"
             android:clearTaskOnLaunch="true"
             android:screenOrientation="portrait"
             android:exported="true">
@@ -141,7 +142,7 @@
         </activity>
 
         <service
-            android:name="com.kolkataffplayResultAp.NotificationManager.MyFirebaseMessagingService"
+            android:name="com.kalyan786.NotificationManager.MyFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
