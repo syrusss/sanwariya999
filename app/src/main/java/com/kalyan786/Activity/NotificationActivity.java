@@ -81,6 +81,7 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notification);
         init();
+		// Do not reset unread counter on screen open; only update on actual read actions
     }
     public void init()
     {
@@ -283,20 +284,68 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
         notificationListModels.clear();
         
         // Convert GameOfferNotificationModel to NotificationListModel for display
-        for (GameOfferNotificationModel gameOffer : gameOfferNotifications) {
+        int maxId = 0;
+		for (GameOfferNotificationModel gameOffer : gameOfferNotifications) {
             NotificationListModel notification = new NotificationListModel(gameOffer.getTitle());
-            // Map the fields appropriately
             notification.setNotificationid(gameOffer.getId());
-            notification.setTitle(gameOffer.getTitle());
-            notification.setCotent(gameOffer.getSub_title()); // Only subtitle in orange
-            notification.setCreated_time(gameOffer.getMember_status_text()); // Member status in black
-            notification.setSeen_status("0"); // Default to unread
+            notification.setTitle(safe(gameOffer.getTitle()));
+            // Clean HTML from message
+            String body = android.text.Html.fromHtml(safe(gameOffer.getMessage()), android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim();
+            notification.setCotent(body);
+            notification.setCreated_time(safe(gameOffer.getCreated_at()));
+			// Per-user read flag; missing/null means UNREAD as per NotificationReadStatus logic
+			String readFlag = safe(gameOffer.getIs_read());
+			if (readFlag.length() == 0) {
+				readFlag = "0"; // treat no entry as unread
+			}
+			notification.setSeen_status(readFlag);
             notificationListModels.add(notification);
+            try {
+                int idVal = Integer.parseInt(safe(gameOffer.getId()));
+                if (idVal > maxId) maxId = idVal;
+            } catch (Exception ignored) {}
         }
         
-        notificationListAdapter.setData(notificationListModels);
+		// Sort strictly by created_time DESC (latest first)
+		try {
+			java.util.Collections.sort(notificationListModels, new java.util.Comparator<NotificationListModel>() {
+				@Override
+				public int compare(NotificationListModel a, NotificationListModel b) {
+					long ta = parseTime(a.getCreated_time());
+					long tb = parseTime(b.getCreated_time());
+					return Long.compare(tb, ta); // desc
+				}
+				private long parseTime(String s) {
+					try {
+						if (s == null) return 0L;
+						java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+						java.util.Date d = f.parse(s.trim());
+						return d != null ? d.getTime() : 0L;
+					} catch (Exception e) { return 0L; }
+				}
+			});
+		} catch (Exception ignored) {}
+		notificationListAdapter.setData(notificationListModels);
         isLoading = false;
         progressBar.hideDiaolg();
+
+		// Recalculate unread count based on per-item read status and update badge
+		try {
+			int unread = 0;
+			for (NotificationListModel model : notificationListModels) {
+				String seen = model.getSeen_status();
+				boolean isRead = "1".equalsIgnoreCase(seen) || "read".equalsIgnoreCase(seen);
+				if (!isRead) unread++;
+			}
+			android.content.SharedPreferences prefs = getSharedPreferences("Notifications", MODE_PRIVATE);
+			prefs.edit().putInt("unread_count", unread).apply();
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this)
+				.sendBroadcast(new android.content.Intent("com.kalyan786.NEW_NOTIFICATION"));
+		} catch (Exception ignored) {}
+    }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
     }
 
     private void loadMore(List<NotificationListModel> tempnotificationListModels)
@@ -327,7 +376,58 @@ public class NotificationActivity extends AppCompatActivity implements View.OnCl
 
     @Override
     public void onClick(View v) {
+        // Mark single item as read when user taps an item
+        try {
+            int position = list_notification.getChildAdapterPosition(v);
+            if (position != RecyclerView.NO_POSITION && position < notificationListModels.size()) {
+                NotificationListModel item = notificationListModels.get(position);
+                // Mark read visually and persist to memory
+                item.setSeen_status("read");
+                notificationListAdapter.notifyItemChanged(position);
+                // Persist last seen id so badge doesn't reappear on next app launch
+                try {
+                    int idVal = Integer.parseInt(item.getNotificationid());
+                    android.content.SharedPreferences prefs = getSharedPreferences("Notifications", MODE_PRIVATE);
+                    int lastSeen = prefs.getInt("last_seen_id", 0);
+                    if (idVal > lastSeen) {
+                        prefs.edit().putInt("last_seen_id", idVal).apply();
+                    }
+                    // Decrease unread_count if > 0
+                    int unread = prefs.getInt("unread_count", 0);
+                    if (unread > 0) prefs.edit().putInt("unread_count", unread - 1).apply();
+                    androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this)
+                        .sendBroadcast(new android.content.Intent("com.kalyan786.NEW_NOTIFICATION"));
+                } catch (Exception ignored) {}
 
+				// Call API to mark as read on server for persistence across restarts
+				try {
+					if (memberId == null || memberId.trim().isEmpty()) {
+						android.util.Log.e("NotificationRead", "memberId is empty; skipping markNotificationRead");
+						return;
+					}
+					String notifId = item.getNotificationid();
+					android.util.Log.d("NotificationRead", "Mark read API → member_id=" + memberId + ", notification_id=" + notifId);
+					com.kalyan786.Connection.ApiConfig api = com.kalyan786.Connection.AppConfig.getRetrofit().create(com.kalyan786.Connection.ApiConfig.class);
+					api.markNotificationRead(memberId, notifId).enqueue(new retrofit2.Callback<com.kalyan786.Models.DataResponse>(){
+						@Override public void onResponse(retrofit2.Call<com.kalyan786.Models.DataResponse> call, retrofit2.Response<com.kalyan786.Models.DataResponse> response) {
+							int code = response.code();
+							String bodyMsg = null;
+							boolean ok = false;
+							try {
+								ok = response.isSuccessful() && response.body() != null && ("success".equalsIgnoreCase(response.body().getStatus()) || response.body().isSuccess());
+								bodyMsg = response.body() != null ? (response.body().getMessage() != null ? response.body().getMessage() : response.body().getApiMessage()) : null;
+							} catch (Exception ignored) {}
+							android.util.Log.d("NotificationRead", "API response code=" + code + ", success=" + ok + ", message=" + bodyMsg);
+						}
+						@Override public void onFailure(retrofit2.Call<com.kalyan786.Models.DataResponse> call, Throwable t) {
+							android.util.Log.e("NotificationRead", "API failure: " + t.getMessage(), t);
+						}
+					});
+				} catch (Exception e) {
+					android.util.Log.e("NotificationRead", "Exception calling markNotificationRead: " + e.getMessage());
+				}
+            }
+        } catch (Exception ignored) {}
     }
 
 }

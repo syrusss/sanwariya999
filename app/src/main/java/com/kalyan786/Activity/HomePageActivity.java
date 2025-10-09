@@ -30,6 +30,10 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
 
 import com.kalyan786.Base.BaseActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -110,6 +114,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     String referstatus;
     private LanguageManager languageManager;
     ImageView notification_icon,chat_icon;
+    TextView notification_badge;
     String token;
     private AppUpdateManager mAppUpdateManager;
     private static final int RC_APP_UPDATE = 100;
@@ -140,6 +145,33 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         SharedPreferences sharedPreferences = getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
         progressBar = new ProgressBar(this);
+        
+        // Mark user as Online when app starts (if not already done)
+        if (!memberId.isEmpty()) {
+            try {
+                com.kalyan786.Connection.ApiConfig api = com.kalyan786.Connection.AppConfig.getRetrofit().create(com.kalyan786.Connection.ApiConfig.class);
+                api.setLoginStatus(memberId, "Online").enqueue(new retrofit2.Callback<com.kalyan786.Models.DataResponse>(){
+                    @Override 
+                    public void onResponse(retrofit2.Call<com.kalyan786.Models.DataResponse> call, retrofit2.Response<com.kalyan786.Models.DataResponse> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            if (response.body().isSuccess()) {
+                                android.util.Log.d("LoginStatus", "✅ User marked as Online successfully (App Start): " + response.body().getApiMessage());
+                            } else {
+                                android.util.Log.w("LoginStatus", "⚠️ Login status update failed (App Start): " + response.body().getApiMessage());
+                            }
+                        } else {
+                            android.util.Log.e("LoginStatus", "❌ HTTP error marking user as Online (App Start): " + (response.isSuccessful() ? "Response body null" : response.code()));
+                        }
+                    }
+                    @Override 
+                    public void onFailure(retrofit2.Call<com.kalyan786.Models.DataResponse> call, Throwable t) {
+                        android.util.Log.e("LoginStatus", "❌ Network error marking user as Online (App Start): " + t.getMessage());
+                    }
+                });
+            } catch (Exception e) {
+                android.util.Log.e("LoginStatus", "❌ Exception marking user as Online (App Start): " + e.getMessage());
+            }
+        }
         // Disable Play Core path if Play Store is not used; use custom checker instead
         // checkForUpdate();
         try {
@@ -160,6 +192,7 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         navigationView.setItemIconTintList(null);
         titleMarquee=findViewById(R.id.titleMarquee);
         notification_icon = findViewById(R.id.notification_icon);
+        notification_badge = findViewById(R.id.notification_badge);
         notification_icon.setOnClickListener(this);
 
 
@@ -174,6 +207,13 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         FetchDataRepository.getMessages(this);
         mutablelivedata();
 
+        // Update notification badge from stored count
+        updateNotificationBadge();
+        // Also fetch unread count from API as a fallback when no push is received
+        fetchUnreadCountFromApi();
+        // Ensure badge sits on top visually
+        try { if (notification_badge != null) notification_badge.bringToFront(); } catch (Exception ignored) {}
+
         // Set footer version text dynamically
         try {
             TextView footerVersion = findViewById(R.id.navFooterVersion);
@@ -185,6 +225,57 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
             }
         } catch (Exception ignored) { }
 
+    }
+
+    private void updateNotificationBadge() {
+        try {
+            SharedPreferences prefs = getSharedPreferences("Notifications", MODE_PRIVATE);
+            int count = prefs.getInt("unread_count", 0);
+            if (notification_badge != null) {
+                if (count > 0) {
+                    notification_badge.setText(String.valueOf(Math.min(count, 99)));
+                    notification_badge.setVisibility(View.VISIBLE);
+                } else {
+                    notification_badge.setVisibility(View.GONE);
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private void fetchUnreadCountFromApi() {
+        try {
+            if (memberId == null || memberId.isEmpty()) return;
+            ApiConfig api = AppConfig.getRetrofit().create(ApiConfig.class);
+            api.getGameOfferNotification(memberId).enqueue(new Callback<DataResponse>() {
+                @Override
+                public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
+                    if (!response.isSuccessful() || response.body() == null) return;
+                    int apiCount = 0;
+                    // Prefer server-provided NewNotificationCount if available
+                    try {
+                        Integer serverCount = response.body().getNewNotificationCount();
+                        if (serverCount != null) {
+                            apiCount = Math.max(0, serverCount);
+                        } else if (response.body().getGameOfferNotifications() != null) {
+                            for (com.kalyan786.Models.GameOfferNotificationModel item : response.body().getGameOfferNotifications()) {
+                                String isRead = item.getIs_read();
+                                boolean read = "1".equalsIgnoreCase(String.valueOf(isRead)) || "read".equalsIgnoreCase(String.valueOf(isRead));
+                                if (!read) {
+                                    apiCount++;
+                                }
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                    // Set unread count from API (server is source of truth)
+                    SharedPreferences prefs = getSharedPreferences("Notifications", MODE_PRIVATE);
+                    prefs.edit().putInt("unread_count", apiCount).apply();
+                    updateNotificationBadge();
+                }
+
+                @Override
+                public void onFailure(Call<DataResponse> call, Throwable t) { }
+            });
+        } catch (Exception ignored) {}
     }
 
     @Override
@@ -329,6 +420,12 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 context, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
         
+        // Show wallet amount in toolbar for active members
+        if (wallet_balanceToolbar != null && wallet_amt != null) {
+            wallet_balanceToolbar.setText("\u20B9" + wallet_amt);
+            wallet_balanceToolbar.setVisibility(View.VISIBLE);
+        }
+        
         // Set up custom navigation listener AFTER NavigationUI setup
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
@@ -361,6 +458,11 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
         NavigationUI.setupActionBarWithNavController(
                 context, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+        
+        // Hide wallet amount in toolbar for inactive members
+        if (wallet_balanceToolbar != null) {
+            wallet_balanceToolbar.setVisibility(View.GONE);
+        }
         
         // Set up custom navigation listener AFTER NavigationUI setup
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
@@ -435,7 +537,6 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         mobile = data.getMember_mobile();
                         wallet_amt = data.getMember_wallet_balance();
                         FetchDataRepository.walletbalance.setValue(wallet_amt);
-                        wallet_balanceToolbar.setText("\u20B9" + wallet_amt);
                         member_status = data.getMemberStatus();
                         navigationView.removeHeaderView(navigationView.getHeaderView(0));
                         View headerView = navigationView.inflateHeaderView(R.layout.navigation_view_header);
@@ -446,7 +547,15 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         SharedPreferences.Editor editor = sharedPreferences.edit();
                         editor.putString("CustomerStatus",member_status);
                         editor.commit();
-                        walletAmountHeader.setText("\u20B9 "+ wallet_amt);
+                        // Set wallet amount in header only for active members
+                        if (member_status != null && member_status.equalsIgnoreCase("Active")) {
+                            walletAmountHeader.setText("\u20B9 "+ wallet_amt);
+                            walletAmountHeader.setVisibility(View.VISIBLE);
+                        } else {
+                            // Hide wallet amount for inactive/banned members
+                            walletAmountHeader.setVisibility(View.GONE);
+                        }
+                        
                         headerMemberMobileNumber.setText(mobile);
                         try {
                             if (mobile != null && mobile.length() > 0) {
@@ -463,10 +572,22 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                             if (member_status.equalsIgnoreCase("Active"))
                             {
                                 setApprovedmembernavigation();
+                                // Show wallet amount in toolbar for active members
+                                wallet_balanceToolbar.setText("\u20B9" + wallet_amt);
+                                wallet_balanceToolbar.setVisibility(View.VISIBLE);
+                            }
+                            else if (member_status.equalsIgnoreCase("banned") || member_status.equalsIgnoreCase("suspended"))
+                            {
+                                // Member is banned/suspended, force logout
+                                android.util.Log.w("HomePageActivity", "⚠️ Member is " + member_status + ", forcing logout");
+                                forceLogout(member_status);
+                                return; // Exit early to prevent further processing
                             }
                             else
                             {
                                 setpendingmembernavigation();
+                                // Hide wallet amount in toolbar for inactive members
+                                wallet_balanceToolbar.setVisibility(View.GONE);
                             }
                         }
                         isHomeFragment = true;
@@ -563,6 +684,13 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
     @Override
     protected void onResume() {
         super.onResume();
+        // Always refresh badge in case count changed elsewhere
+        updateNotificationBadge();
+        // Listen for realtime updates from FCM service
+        try {
+            LocalBroadcastManager.getInstance(this).registerReceiver(newNotificationReceiver,
+                    new IntentFilter("com.kalyan786.NEW_NOTIFICATION"));
+        } catch (Exception ignored) {}
         if (mAppUpdateManager != null) {
             mAppUpdateManager.getAppUpdateInfo().addOnSuccessListener(new OnSuccessListener<AppUpdateInfo>() {
                 @Override
@@ -583,6 +711,21 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
 
 
 
+    }
+
+    private final BroadcastReceiver newNotificationReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            updateNotificationBadge();
+        }
+    };
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        try {
+            LocalBroadcastManager.getInstance(this).unregisterReceiver(newNotificationReceiver);
+        } catch (Exception ignored) {}
     }
 
 
@@ -676,9 +819,14 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 context.titleMarquee.setText(context.getString(R.string.string_marquee));
             }
 
-            // Update wallet balance text
+            // Update wallet balance text based on member status
             if (wallet_balanceToolbar != null) {
-                // This will be updated when data is refreshed
+                if (member_status != null && member_status.equalsIgnoreCase("Active") && wallet_amt != null) {
+                    wallet_balanceToolbar.setText("\u20B9" + wallet_amt);
+                    wallet_balanceToolbar.setVisibility(View.VISIBLE);
+                } else {
+                    wallet_balanceToolbar.setVisibility(View.GONE);
+                }
             }
 
             // Update all text views that use string resources
@@ -800,6 +948,40 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                 dialog.cancel();
             }
         });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    /**
+     * Force logout when member account is banned/inactive
+     * @param reason Reason for forced logout
+     */
+    public static void forceLogout(String reason) {
+        if (context == null) return;
+        
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage("Your account has been " + reason + ". You will be logged out.");
+        builder.setTitle("Account Status Changed");
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setCancelable(false);
+        
+        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                // Clear session data
+                SharedPreferences sharedPreferences = context.getSharedPreferences("CustomerDetails", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                editor.clear();
+                editor.apply();
+                
+                // Navigate to login
+                Intent intent = new Intent(context, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                context.startActivity(intent);
+                context.finishAffinity();
+            }
+        });
+        
         AlertDialog dialog = builder.create();
         dialog.show();
     }

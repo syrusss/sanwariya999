@@ -120,6 +120,17 @@ public class DataResponse
 
     @SerializedName("data")
     private List<GameOfferNotificationModel> gameOfferNotifications;
+    
+    // Server-provided new/unread notification count (per user)
+    @SerializedName("NewNotificationCount")
+    private Integer newNotificationCount;
+    
+    // For UpdateMemberLoginStatus API response
+    @SerializedName("success")
+    private boolean success;
+    
+    @SerializedName("message")
+    private String message;
 
     public String getMemberId() { return memberId; }
 
@@ -240,6 +251,10 @@ public class DataResponse
         return gameOfferNotifications;
     }
 
+    public Integer getNewNotificationCount() {
+        return newNotificationCount;
+    }
+
     public String getLastId() {
         return LastId;
     }
@@ -291,6 +306,14 @@ public class DataResponse
 
     public List<DelhiChartMainDayListModel> getDelhichartlistmodel() {
         return delhichartlistmodel;
+    }
+    
+    public boolean isSuccess() {
+        return success;
+    }
+    
+    public String getApiMessage() {
+        return message;
     }
 }
 
