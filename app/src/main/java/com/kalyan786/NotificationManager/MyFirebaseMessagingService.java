@@ -4,8 +4,10 @@ import android.app.ActivityManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Log;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
@@ -36,6 +38,12 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                 Map<String, String> params = remoteMessage.getData();
                 JSONObject object = new JSONObject(params);
                 sendPushNotification(object);
+                int pushedId = 0;
+                try {
+                    if (object.has("id")) pushedId = Integer.parseInt(object.optString("id","0"));
+                    else if (object.has("notificationid")) pushedId = Integer.parseInt(object.optString("notificationid","0"));
+                } catch (Exception ignored) {}
+                incrementUnreadCount(pushedId);
             }
             catch (Exception e)
             {
@@ -48,7 +56,24 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         if (remoteMessage.getNotification() != null) {
             Log.d(TAG, "Message Notification Body: " + remoteMessage.getNotification().getBody());
             // Handle notification payload here if needed
+            incrementUnreadCount(0);
         }
+    }
+
+    private void incrementUnreadCount(int pushedId) {
+        try {
+            SharedPreferences prefs = getSharedPreferences("Notifications", MODE_PRIVATE);
+            int current = prefs.getInt("unread_count", 0);
+            int lastSeen = prefs.getInt("last_seen_id", 0);
+            if (pushedId > 0 && pushedId <= lastSeen) {
+                // Already seen or equal, do not increment
+            } else {
+                prefs.edit().putInt("unread_count", current + 1).apply();
+            }
+            // Notify UI to update badge immediately
+            Intent intent = new Intent("com.kalyan786.NEW_NOTIFICATION");
+            LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
+        } catch (Exception ignored) {}
     }
 
 

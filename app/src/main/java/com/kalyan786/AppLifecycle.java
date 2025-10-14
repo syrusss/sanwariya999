@@ -51,13 +51,14 @@ public class AppLifecycle extends Application implements DefaultLifecycleObserve
             api.setLoginStatus(memberId, status).enqueue(new retrofit2.Callback<DataResponse>() {
                 @Override 
                 public void onResponse(retrofit2.Call<DataResponse> call, retrofit2.Response<DataResponse> response) {
-                    if (response.isSuccessful()) {
-                        android.util.Log.d("LoginStatus", "✅ User status updated to " + status + " successfully");
-                        if (response.body() != null) {
-                            android.util.Log.d("LoginStatus", "📊 Response: " + response.body().getMessage());
+                    if (response.isSuccessful() && response.body() != null) {
+                        if (response.body().isSuccess()) {
+                            android.util.Log.d("LoginStatus", "✅ User status updated to " + status + " successfully: " + response.body().getApiMessage());
+                        } else {
+                            android.util.Log.w("LoginStatus", "⚠️ User status update failed to " + status + ": " + response.body().getApiMessage());
                         }
                     } else {
-                        android.util.Log.e("LoginStatus", "❌ Failed to update user status to " + status + " - HTTP " + response.code() + ": " + response.message());
+                        android.util.Log.e("LoginStatus", "❌ HTTP error updating user status to " + status + ": " + (response.isSuccessful() ? "Response body null" : response.code()));
                     }
                 }
                 @Override 

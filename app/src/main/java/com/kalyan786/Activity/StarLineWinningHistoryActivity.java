@@ -61,8 +61,16 @@ public class StarLineWinningHistoryActivity extends AppCompatActivity {
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.title_win_history));
         str_markettype= getIntent().getStringExtra("MarketType");
+        
+        // Set immediate toolbar title based on MarketType
+        if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Kolkata Fatafat Win History");
+        } else if ("starline_market_two".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Win History");
+        } else {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Win History");
+        }
 
 
         recyclerView = findViewById(R.id.starLineWinningHistory);

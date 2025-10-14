@@ -547,14 +547,8 @@ public class HomePageActivity extends BaseActivity implements View.OnClickListen
                         SharedPreferences.Editor editor = sharedPreferences.edit();
                         editor.putString("CustomerStatus",member_status);
                         editor.commit();
-                        // Set wallet amount in header only for active members
-                        if (member_status != null && member_status.equalsIgnoreCase("Active")) {
-                            walletAmountHeader.setText("\u20B9 "+ wallet_amt);
-                            walletAmountHeader.setVisibility(View.VISIBLE);
-                        } else {
-                            // Hide wallet amount for inactive/banned members
-                            walletAmountHeader.setVisibility(View.GONE);
-                        }
+                        // Always hide wallet amount in the navigation drawer header
+                        walletAmountHeader.setVisibility(View.GONE);
                         
                         headerMemberMobileNumber.setText(mobile);
                         try {

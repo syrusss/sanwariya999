@@ -24,9 +24,13 @@ public class NotificationListAdapter extends RecyclerView.Adapter<RecyclerView.V
     public static final int VIEW_TYPE_DATA = 0;
     public static final int VIEW_TYPE_PROGRESS = 1;
 
+    private final View.OnClickListener onItemClickListener;
+
     public NotificationListAdapter(Context context, View.OnClickListener onClickListener) {
-        this.list = list;
+        // Initialize with an empty list; data will be supplied via setData
         this.context = context;
+        this.list = new ArrayList<>();
+        this.onItemClickListener = onClickListener;
     }
 
     @NonNull
@@ -36,7 +40,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<RecyclerView.V
         if(viewType == VIEW_TYPE_DATA)
         {
             View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.notification_list_raw,parent,false);
-            return new Holder(view);
+            return new Holder(view, onItemClickListener);
         }
         else
         {
@@ -55,6 +59,12 @@ public class NotificationListAdapter extends RecyclerView.Adapter<RecyclerView.V
             ((Holder) holder).notificationtitle.setText(list.get(position).getTitle());
             ((Holder) holder).notificationcontent.setText(list.get(position).getCotent());
             ((Holder) holder).notificationdate.setText(list.get(position).getCreated_time());
+            View dot = ((Holder) holder).unreadIndicator;
+            if (dot != null) {
+                String seen = list.get(position).getSeen_status();
+                boolean isRead = "1".equalsIgnoreCase(seen) || "read".equalsIgnoreCase(seen);
+                dot.setVisibility(isRead ? View.INVISIBLE : View.VISIBLE);
+            }
 
         }
 
@@ -67,28 +77,37 @@ public class NotificationListAdapter extends RecyclerView.Adapter<RecyclerView.V
     }
     public void setData(List<NotificationListModel> list)
     {
-       this.list=list;
-       this.amount=amount;
-       notifyDataSetChanged();
+        if (list == null) {
+            this.list = new ArrayList<>();
+        } else {
+            this.list = list;
+        }
+        notifyDataSetChanged();
     }
 
     static class Holder extends RecyclerView.ViewHolder
     {
         TextView notificationtitle,notificationcontent,notificationdate;
         ImageView userProfile;
-        public Holder(@NonNull View itemView) {
+        View unreadIndicator;
+        public Holder(@NonNull View itemView, View.OnClickListener onClickListener) {
             super(itemView);
             notificationtitle = itemView.findViewById(R.id.notificationtitle);
             notificationcontent = itemView.findViewById(R.id.notificationcontent);
             notificationdate = itemView.findViewById(R.id.notificationdate);
             userProfile= itemView.findViewById(R.id.userProfile);
+            unreadIndicator = itemView.findViewById(R.id.unread_indicator);
+            if (onClickListener != null) {
+                itemView.setOnClickListener(onClickListener);
+            }
         }
     }
 
     @Override
     public int getItemViewType(int position)
     {//if data is load, returns Progressbar viewtype.
-        return list.get(position).getTitle() == "load" ? VIEW_TYPE_PROGRESS : VIEW_TYPE_DATA;
+        String title = list.get(position).getTitle();
+        return "load".equals(title) ? VIEW_TYPE_PROGRESS : VIEW_TYPE_DATA;
     }
 
     class ProgressViewHolder extends RecyclerView.ViewHolder

@@ -61,8 +61,16 @@ public class StarLineRateActivity extends AppCompatActivity {
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.star_game_rate));
         str_markettype= getIntent().getStringExtra("MarketType");
+        
+        // Set immediate toolbar title based on MarketType
+        if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Kolkata Fatafat Game Rate");
+        } else if ("starline_market_two".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Rate");
+        } else {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Rate");
+        }
         recyclerView = findViewById(R.id.starRateRecycler);
         progressBar = new ProgressBar(this);
         getRateListStarLine();

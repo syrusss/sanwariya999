@@ -15,13 +15,13 @@
         android:layout_height="wrap_content"
         android:background="@drawable/toolhome"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="12dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Bank Details"
-            android:textSize="24sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@color/white"
             android:gravity="center" />
@@ -30,10 +30,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Manage your banking information for withdrawals"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="@color/white"
             android:gravity="center"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:alpha="0.9" />
 
     </LinearLayout>

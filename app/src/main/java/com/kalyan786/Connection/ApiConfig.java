@@ -343,6 +343,12 @@ public interface ApiConfig
     @FormUrlEncoded
     Call<DataResponse> getGameOfferNotification(@Field("memberid") String memberid);
 
+    // Mark a notification as read on the server
+    @POST("update_notification_read_status.php")
+    @FormUrlEncoded
+    Call<DataResponse> markNotificationRead(@Field("member_id") String memberId,
+                                            @Field("notification_id") String notificationId);
+
 
     @POST("getReferEarnDetail.php")
     @FormUrlEncoded

@@ -60,13 +60,14 @@ public class LogoutFragment extends Fragment {
                         api.setLoginStatus(memberId, "Offline").enqueue(new retrofit2.Callback<DataResponse>() {
                             @Override 
                             public void onResponse(retrofit2.Call<DataResponse> call, retrofit2.Response<DataResponse> response) {
-                                if (response.isSuccessful()) {
-                                    android.util.Log.d("LoginStatus", "✅ User marked as Offline successfully during logout");
-                                    if (response.body() != null) {
-                                        android.util.Log.d("LoginStatus", "📊 Response: " + response.body().getMessage());
+                                if (response.isSuccessful() && response.body() != null) {
+                                    if (response.body().isSuccess()) {
+                                        android.util.Log.d("LoginStatus", "✅ User marked as Offline successfully during logout: " + response.body().getApiMessage());
+                                    } else {
+                                        android.util.Log.w("LoginStatus", "⚠️ User status update failed during logout: " + response.body().getApiMessage());
                                     }
                                 } else {
-                                    android.util.Log.e("LoginStatus", "❌ Failed to mark user as Offline during logout - HTTP " + response.code() + ": " + response.message());
+                                    android.util.Log.e("LoginStatus", "❌ HTTP error marking user as Offline during logout: " + (response.isSuccessful() ? "Response body null" : response.code()));
                                 }
                             }
                             @Override 

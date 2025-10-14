@@ -77,26 +77,17 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dateFrom"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    android:background="@color/white">
-
-                    <TextView
-                        android:id="@+id/dateFrom"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:padding="16dp"
-                        android:text="2025-09-14"
-                        android:textColor="@color/white"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:background="@color/btn_back" />
-
-                </androidx.cardview.widget.CardView>
+                    android:layout_height="48dp"
+                    android:text="2025-09-14"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/btn_back"
+                    android:padding="8dp"
+                    app:cornerRadius="8dp" />
 
             </LinearLayout>
 
@@ -116,26 +107,17 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dateTo"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    android:background="@color/white">
-
-                    <TextView
-                        android:id="@+id/dateTo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:padding="16dp"
-                        android:text="2025-09-14"
-                        android:textColor="@color/white"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:background="@color/btn_back" />
-
-                </androidx.cardview.widget.CardView>
+                    android:layout_height="48dp"
+                    android:text="2025-09-14"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/btn_back"
+                    android:padding="8dp"
+                    app:cornerRadius="8dp" />
 
             </LinearLayout>
 
@@ -143,15 +125,15 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/showBidHistoryBtn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Submit"
+                android:layout_height="48dp"
+                android:text="SUBMIT"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:backgroundTint="#10A116"
-                android:padding="16dp"
+                android:padding="8dp"
                 android:layout_marginTop="8dp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="8dp" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

@@ -62,7 +62,7 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
     public static TextView wallet_balanceToolbar;
     TextView toolbarTitle,starlinemarket;
     ImageView chartStarline;
-    public  static String str_markettype;
+    public static String str_markettype;
     Toolbar toolbar;
     TextView txt_gamerate;
     @Override
@@ -94,6 +94,19 @@ public class StarLineMarketActivity extends AppCompatActivity implements View.On
             recyclerView = (RecyclerView) findViewById(R.id.starLineMarketRecyclerView);
         }
         str_markettype= getIntent().getStringExtra("MarketType");
+        
+        // Set immediate toolbar title and game-rate label based on MarketType
+        if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
+            toolbarTitle.setText("Kolkata Fatafat");
+            txt_gamerate.setText(getString(R.string.label_kolkata_game_rates));
+        } else if ("starline_market_two".equalsIgnoreCase(str_markettype)) {
+            toolbarTitle.setText("Starline Game");
+            txt_gamerate.setText(getString(R.string.label_starline_game_rates));
+        } else {
+            toolbarTitle.setText("Starline Game");
+            txt_gamerate.setText(getString(R.string.label_starline_game_rates));
+        }
+        
         starlinemarket= findViewById(R.id.starlinemarket);
         historyStarLineBid = findViewById(R.id.historyStarLineBid);
         starLineWinningNumberHistory = findViewById(R.id.starLineWinningNumberHistory);

@@ -24,16 +24,19 @@
 
         <TextView
             android:id="@+id/toolbarTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/nav_spacer"
             android:layout_toLeftOf="@+id/wallet"
             android:layout_marginLeft="16dp"
+            android:layout_marginRight="8dp"
             android:gravity="left"
             android:fontFamily="@font/robotobold"
             android:text=""
-            android:singleLine="true"
+            android:singleLine="false"
+            android:maxLines="2"
+            android:ellipsize="end"
             android:textColor="@color/white"
             android:textSize="@dimen/activity_vertical_margin"
             android:textStyle="bold" />

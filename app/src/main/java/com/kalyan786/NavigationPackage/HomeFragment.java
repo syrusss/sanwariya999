@@ -66,7 +66,7 @@ public class HomeFragment extends Fragment implements View.OnClickListener
     public static LinearLayoutManager llm;
     public static MarketListAdapter adapter;
     public static RecyclerView marketListRecycler;
-    public static ProgressBar progressBar;
+    public ProgressBar progressBar;
     public static  int position;
     public static  LinearLayout roulatteGame;
     public static String status;
@@ -114,10 +114,38 @@ public class HomeFragment extends Fragment implements View.OnClickListener
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences("CustomerDetails", MODE_PRIVATE);
         memberId = sharedPreferences.getString("CustomerId", "");
         memberStatus = sharedPreferences.getString("CustomerStatus", "");
-        progressBar = new ProgressBar(getActivity());
+        // Initialize ProgressBar with null check
+        if (getActivity() != null) {
+            progressBar = new ProgressBar(getActivity());
+        }
         context = getActivity();
         init();
-        txtWalletBalance.setText("Available Funds : \u20B9"+HomePageActivity.wallet_amt);
+        // Set wallet balance text only for active members
+        if (memberStatus != null && memberStatus.equalsIgnoreCase("Active")) {
+            txtWalletBalance.setText("Available Funds : \u20B9"+HomePageActivity.wallet_amt);
+            txtWalletBalance.setVisibility(View.VISIBLE);
+        } else {
+            // Hide wallet balance for inactive/banned members
+            txtWalletBalance.setVisibility(View.GONE);
+        }
+        
+        // Hide Add Funds buttons for inactive members
+        if (memberStatus != null && !memberStatus.equalsIgnoreCase("Active")) {
+            if (layout_addpoint != null) {
+                layout_addpoint.setVisibility(View.GONE);
+            }
+            if (btnAddPoint != null) {
+                btnAddPoint.setVisibility(View.GONE);
+            }
+        } else {
+            // Show Add Funds buttons for active members
+            if (layout_addpoint != null) {
+                layout_addpoint.setVisibility(View.VISIBLE);
+            }
+            if (btnAddPoint != null) {
+                btnAddPoint.setVisibility(View.VISIBLE);
+            }
+        }
         
         serRecycleView();
         mutablelivedata();
@@ -582,7 +610,9 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 }
                 
                 try {
-                    progressBar.hideDiaolg();
+                    if (progressBar != null) {
+                        progressBar.hideDiaolg();
+                    }
                 }
                 catch (Exception e)
                 {
@@ -645,15 +675,21 @@ public class HomeFragment extends Fragment implements View.OnClickListener
                 
                 if(s!=null)
                 {
-                    txtWalletBalance.setText("Available Points :"+s);
+                    // Only show wallet balance for active members
+                    if (memberStatus != null && memberStatus.equalsIgnoreCase("Active")) {
+                        txtWalletBalance.setText("Available Points :"+s);
+                        txtWalletBalance.setVisibility(View.VISIBLE);
+                    } else {
+                        txtWalletBalance.setVisibility(View.GONE);
+                    }
                 }
             }
         });
     }
 
     private void setupImageSlider() {
-        // Add new Anna banner image to ViewFlipper
-        int[] images = {R.drawable.anna_banner};
+        // Add banner and slider images to ViewFlipper
+        int[] images = {R.drawable.new_banner, R.drawable.slider1, R.drawable.slider2};
 
         for (int image : images) {
             ImageView imageView = new ImageView(getContext());
@@ -665,13 +701,14 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             imageSlideshow.addView(imageView);
         }
 
-        // Auto flip disabled - static display
-        // imageSlideshow.setFlipInterval(3000);
-        // imageSlideshow.startFlipping();
-
-        // Add animations
-        // imageSlideshow.setInAnimation(getContext(), android.R.anim.slide_in_left);
-        // imageSlideshow.setOutAnimation(getContext(), android.R.anim.slide_out_right);
+        // Enable auto flip with 3 second interval
+        imageSlideshow.setFlipInterval(3000);
+        
+        // Add sliding animations
+        imageSlideshow.setInAnimation(getContext(), android.R.anim.slide_in_left);
+        imageSlideshow.setOutAnimation(getContext(), android.R.anim.slide_out_right);
+        
+        imageSlideshow.startFlipping();
     }
 
     private void setupMarqueeText() {
@@ -698,14 +735,41 @@ public class HomeFragment extends Fragment implements View.OnClickListener
             @Override
             public void onRefresh()
             {
-                progressBar.showDialog();
+                // Add null check to prevent crash
+                if (progressBar != null) {
+                    progressBar.showDialog();
+                }
                 homePageSwipe.setRefreshing(false);
-                FetchDataRepository.getAdminDetails();
-                FetchDataRepository.getAdminDetailsall();
-                FetchDataRepository.getMemberDetail();
-                FetchDataRepository.marketListModel();
-                FetchDataRepository.getsliderimages();
-                FetchDataRepository.profileDetails();
+                
+                // Check member status before making API calls
+                if (memberStatus != null && !memberStatus.isEmpty()) {
+                    if (memberStatus.equalsIgnoreCase("Active")) {
+                        // Member is active, proceed with all API calls
+                        FetchDataRepository.getAdminDetails();
+                        FetchDataRepository.getAdminDetailsall();
+                        FetchDataRepository.getMemberDetail();
+                        FetchDataRepository.marketListModel();
+                        FetchDataRepository.getsliderimages();
+                        FetchDataRepository.profileDetails();
+                    } else {
+                        // Member is not active (banned/inactive/pending), only call essential APIs
+                        android.util.Log.w("HomeFragment", "⚠️ Member status is not Active: " + memberStatus + ", limiting API calls");
+                        FetchDataRepository.getAdminDetails();
+                        FetchDataRepository.profileDetails(); // This will update member status
+                        
+                        // Show message to user about account status
+                        if (getContext() != null) {
+                            android.widget.Toast.makeText(getContext(), 
+                                "Your account status: " + memberStatus + ". Some features may be limited.", 
+                                android.widget.Toast.LENGTH_LONG).show();
+                        }
+                    }
+                } else {
+                    // Member status unknown, proceed with limited calls
+                    android.util.Log.w("HomeFragment", "⚠️ Member status unknown, making limited API calls");
+                    FetchDataRepository.getAdminDetails();
+                    FetchDataRepository.profileDetails();
+                }
             }
         });
     }

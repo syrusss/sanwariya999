@@ -95,7 +95,15 @@ public class StarLineTransectionHistoryAcitvity extends AppCompatActivity implem
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.star_game_rate_history));
+        
+        // Set immediate toolbar title based on MarketType
+        if ("starline_market_one".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Kolkata Fatafat Bid History");
+        } else if ("starline_market_two".equalsIgnoreCase(str_markettype)) {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Bid History");
+        } else {
+            ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Starline Game Bid History");
+        }
         recyclerView = findViewById(R.id.starLineTransectionHistoryRecyclerView);
         SimpleDateFormat sdf  = new SimpleDateFormat("yyyy-MM-dd");
         getCurrentDate = sdf.format(new Date());
@@ -201,19 +209,15 @@ public class StarLineTransectionHistoryAcitvity extends AppCompatActivity implem
             DatePickerDialog datePickerDialog = new DatePickerDialog(this, new DatePickerDialog.OnDateSetListener() {
                 @Override
                 public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
-                    String monthnew="";
-                    String daynew="";
-                    if(String.valueOf(month).length()==1)
-                    {
-                        monthnew="0"+String.valueOf(month+1);
-                    }
-                    if(String.valueOf(dayOfMonth).length()==1)
-                    {
-                        daynew="0"+String.valueOf(dayOfMonth);
-                    }
+                    // Add 1 to month since Calendar.MONTH is 0-based
+                    int actualMonth = month + 1;
+                    int actualDay = dayOfMonth;
+                    
+                    // Format month and day with leading zeros if needed
+                    String monthStr = (actualMonth < 10) ? "0" + actualMonth : String.valueOf(actualMonth);
+                    String dayStr = (actualDay < 10) ? "0" + actualDay : String.valueOf(actualDay);
 
-                    dateFrom.setText(year + "-" + monthnew + "-" + daynew);
-
+                    dateFrom.setText(year + "-" + monthStr + "-" + dayStr);
                 }
             }, year, month, dayOfMonth);
 
@@ -231,7 +235,15 @@ public class StarLineTransectionHistoryAcitvity extends AppCompatActivity implem
                         @Override
                         public void onDateSet(DatePicker view, int year, int month, int dayOfMonth)
                         {
-                            dateTo.setText(year + "-" + (month + 1) + "-" + dayOfMonth);
+                            // Add 1 to month since Calendar.MONTH is 0-based
+                            int actualMonth = month + 1;
+                            int actualDay = dayOfMonth;
+                            
+                            // Format month and day with leading zeros if needed
+                            String monthStr = (actualMonth < 10) ? "0" + actualMonth : String.valueOf(actualMonth);
+                            String dayStr = (actualDay < 10) ? "0" + actualDay : String.valueOf(actualDay);
+
+                            dateTo.setText(year + "-" + monthStr + "-" + dayStr);
                         }
                     }, year, month, dayOfMonth);
             datePickerDialog.show();

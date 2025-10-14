@@ -139,19 +139,33 @@ public class FetchDataRepository {
         call.enqueue(new Callback<DataResponse>() {
             @Override
             public void onResponse(Call<DataResponse> call, Response<DataResponse> response) {
-                if (response.isSuccessful()) {
+                if (response.isSuccessful() && response.body() != null) {
                     String status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success"))
                     {
                         profiledetailmodel.setValue(response.body().getProfileDetailsModals());
+                    } else {
+                        // Handle non-success status (e.g., banned/inactive member)
+                        android.util.Log.w("FetchDataRepository", "⚠️ Profile details API returned non-success status: " + status);
+                        if (context != null) {
+                            Toast.makeText(context, "Account status issue. Please contact support.", Toast.LENGTH_SHORT).show();
+                        }
                     }
-
+                } else {
+                    // Handle unsuccessful response
+                    android.util.Log.e("FetchDataRepository", "❌ Profile details API failed: " + (response.isSuccessful() ? "Response body null" : response.code()));
+                    if (context != null) {
+                        Toast.makeText(context, "Unable to fetch account details. Please try again.", Toast.LENGTH_SHORT).show();
+                    }
                 }
-
             }
 
             @Override
             public void onFailure(Call<DataResponse> call, Throwable t) {
+                android.util.Log.e("FetchDataRepository", "❌ Network error fetching profile details: " + t.getMessage());
+                if (context != null) {
+                    Toast.makeText(context, "Network error. Please check your connection.", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }

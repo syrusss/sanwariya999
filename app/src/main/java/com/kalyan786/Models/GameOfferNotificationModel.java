@@ -9,11 +9,19 @@ public class GameOfferNotificationModel {
     @SerializedName("title")
     private String title;
     
-    @SerializedName("sub_title")
-    private String sub_title;
+    // API provides message body and created time
+    @SerializedName("message")
+    private String message;
     
-    @SerializedName("member_status_text")
-    private String member_status_text;
+    @SerializedName("created_at")
+    private String created_at;
+    
+    @SerializedName("status")
+    private String status;
+
+    // Per-user read state from API: 0 = unread, 1 = read
+    @SerializedName("is_read")
+    private String is_read;
 
     public GameOfferNotificationModel() {
     }
@@ -34,20 +42,36 @@ public class GameOfferNotificationModel {
         this.title = title;
     }
 
-    public String getSub_title() {
-        return sub_title;
+    public String getMessage() {
+        return message;
+    }
+    
+    public void setMessage(String message) {
+        this.message = message;
+    }
+    
+    public String getCreated_at() {
+        return created_at;
+    }
+    
+    public void setCreated_at(String created_at) {
+        this.created_at = created_at;
+    }
+    
+    public String getStatus() {
+        return status;
+    }
+    
+    public void setStatus(String status) {
+        this.status = status;
     }
 
-    public void setSub_title(String sub_title) {
-        this.sub_title = sub_title;
+    public String getIs_read() {
+        return is_read;
     }
 
-    public String getMember_status_text() {
-        return member_status_text;
-    }
-
-    public void setMember_status_text(String member_status_text) {
-        this.member_status_text = member_status_text;
+    public void setIs_read(String is_read) {
+        this.is_read = is_read;
     }
 }
 

@@ -88,14 +88,15 @@ public class PinLoginActivity extends AppCompatActivity implements View.OnClickL
         memberId = sharedPreferences.getString("CustomerId", "");
         System.out.println("Ã°Å¸â€Â PinLogin - Stored Member ID: " + memberId);
         
-        // Temporary fix: Force correct Member ID
-        if (!memberId.equals("1")) {
-            System.out.println("Ã°Å¸â€Â§ Fixing Member ID from " + memberId + " to 1");
-            SharedPreferences.Editor editor = sharedPreferences.edit();
-            editor.putString("CustomerId", "1");
-            editor.apply();
-            memberId = "1";
-        }
+        // REMOVED: This was causing login failures by forcing member ID to "1"
+        // REMOVED: This was causing login failures by forcing member ID to "1"
+        // if (!memberId.equals("1")) {
+        //     System.out.println("Ã°Å¸â€"Â§ Fixing Member ID from " + memberId + " to 1");
+        //     SharedPreferences.Editor editor = sharedPreferences.edit();
+        //     editor.putString("CustomerId", "1");
+        //     editor.apply();
+        //     memberId = "1";
+        // }
         
         init();
     }
@@ -331,6 +332,31 @@ public class PinLoginActivity extends AppCompatActivity implements View.OnClickL
                     String status = response.body().getStatus();
                     if (status.equalsIgnoreCase("success"))
                     {
+                        // Mark user as Online after successful PIN login
+                        try {
+                            com.kalyan786.Connection.ApiConfig api = com.kalyan786.Connection.AppConfig.getRetrofit().create(com.kalyan786.Connection.ApiConfig.class);
+                            api.setLoginStatus(memberId, "Online").enqueue(new retrofit2.Callback<com.kalyan786.Models.DataResponse>(){
+                                @Override 
+                                public void onResponse(retrofit2.Call<com.kalyan786.Models.DataResponse> call, retrofit2.Response<com.kalyan786.Models.DataResponse> response) {
+                                    if (response.isSuccessful() && response.body() != null) {
+                                        if (response.body().isSuccess()) {
+                                            android.util.Log.d("LoginStatus", "✅ User marked as Online successfully (PIN Login): " + response.body().getApiMessage());
+                                        } else {
+                                            android.util.Log.w("LoginStatus", "⚠️ Login status update failed (PIN Login): " + response.body().getApiMessage());
+                                        }
+                                    } else {
+                                        android.util.Log.e("LoginStatus", "❌ HTTP error marking user as Online (PIN Login): " + (response.isSuccessful() ? "Response body null" : response.code()));
+                                    }
+                                }
+                                @Override 
+                                public void onFailure(retrofit2.Call<com.kalyan786.Models.DataResponse> call, Throwable t) {
+                                    android.util.Log.e("LoginStatus", "❌ Network error marking user as Online (PIN Login): " + t.getMessage());
+                                }
+                            });
+                        } catch (Exception e) {
+                            android.util.Log.e("LoginStatus", "❌ Exception marking user as Online (PIN Login): " + e.getMessage());
+                        }
+                        
                         startActivity(new Intent(PinLoginActivity.this,HomePageActivity.class));
                     }
                     else {

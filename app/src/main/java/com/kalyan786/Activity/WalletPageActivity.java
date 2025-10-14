@@ -160,7 +160,7 @@ LinearLayout layout_phonepe,layout_paytm,layout_googlepay;
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_baseline_arrow_back_24);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText(getString(R.string.my_wallet));
+        ((TextView) toolbar.findViewById(R.id.toolbarTitle)).setText("Wallet History");
     }
 
     public void mutablelivedata() {

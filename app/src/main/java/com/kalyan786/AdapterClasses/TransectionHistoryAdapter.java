@@ -61,7 +61,7 @@ public class TransectionHistoryAdapter extends RecyclerView.Adapter<TransectionH
         holder.batAmount.setText("\u20B9" + bat_amount + " Funds ");
         
         if (trasectionType.equalsIgnoreCase("Add")) {
-            holder.batAmount.setTextColor(Color.parseColor("#AB47BC"));
+            holder.batAmount.setTextColor(Color.parseColor("#FFFFFF"));
         } else if (trasectionType.equalsIgnoreCase("Sub")) {
             holder.batAmount.setTextColor(Color.parseColor("#FF0000"));
         } else {

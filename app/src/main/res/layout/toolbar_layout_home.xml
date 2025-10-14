@@ -50,6 +50,22 @@
             android:layout_toLeftOf="@+id/wallet"
             android:src="@drawable/noti_yellow" />
 
+        <TextView
+            android:id="@+id/notification_badge"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_alignTop="@+id/notification_icon"
+            android:layout_alignRight="@+id/notification_icon"
+            android:layout_marginRight="-6dp"
+            android:layout_marginTop="-4dp"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:visibility="gone"
+            android:background="@drawable/circle_background"
+            android:backgroundTint="@color/text_color2" />
+
         <RelativeLayout
             android:id="@+id/layoutWallettt"
             android:layout_width="wrap_content"

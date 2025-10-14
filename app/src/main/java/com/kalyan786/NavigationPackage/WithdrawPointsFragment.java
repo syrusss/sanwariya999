@@ -27,6 +27,7 @@ import com.kalyan786.Connection.AppConfig;
 import com.kalyan786.Models.AdminDetaisModel;
 import com.kalyan786.Models.DataResponse;
 import com.kalyan786.Mvvm.DataViewModel;
+import com.kalyan786.Mvvm.FetchDataRepository;
 import com.kalyan786.R;
 
 import java.util.List;
@@ -86,6 +87,10 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
     public void mutablelivedata()
     {
         mainViewModel = new ViewModelProvider(this).get(DataViewModel.class);
+        
+        // Trigger API call to get admin details
+        FetchDataRepository.getAdminDetailsall();
+        
         mainViewModel.getAdminDetailsall().observe(getActivity(), new Observer<List<AdminDetaisModel>>() {
             @Override
             public void onChanged(List<AdminDetaisModel> adminDetaisModels)
@@ -105,7 +110,7 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
                             // Create marquee text with English and Hindi
                             String openTime = adminDetaisModels.get(0).getWithdrwalOpenTime();
                             String closeTime = adminDetaisModels.get(0).getWithdrwalCloseTime();
-                            String marqueeText = "Note: Withdrawals are allowed only between " + openTime + " and " + closeTime + " | à¤¨à¥‹à¤Ÿ: à¤¨à¤¿à¤•à¤¾à¤¸à¥€ à¤•à¥‡à¤µà¤² " + openTime + " à¤¸à¥‡ " + closeTime + " à¤¤à¤• à¤•à¥€ à¤…à¤¨à¥à¤®à¤¤à¤¿ à¤¹à¥ˆ";
+                            String marqueeText = "Note: Withdrawals are allowed only between " + openTime + " and " + closeTime + " | नोट: निकासी केवल " + openTime + " से " + closeTime + " तक की अनुमति है";
                             marqueeWithdrawText.setText(marqueeText);
                             
                             // Start marquee animation
@@ -113,9 +118,23 @@ public class WithdrawPointsFragment extends Fragment implements View.OnClickList
                         }
                         catch (Exception e)
                         {
-
+                            // Set default text if there's an error
+                            marqueeWithdrawText.setText("Note: Withdrawal time information is not available");
+                            withdrawTxttime.setText("Withdrawal time: Not available");
                         }
                     }
+                    else
+                    {
+                        // Set default text if no data
+                        marqueeWithdrawText.setText("Note: Withdrawal time information is not available");
+                        withdrawTxttime.setText("Withdrawal time: Not available");
+                    }
+                }
+                else
+                {
+                    // Set default text if null data
+                    marqueeWithdrawText.setText("Note: Withdrawal time information is not available");
+                    withdrawTxttime.setText("Withdrawal time: Not available");
                 }
             }
         });

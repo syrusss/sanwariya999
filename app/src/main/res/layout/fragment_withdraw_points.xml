@@ -204,45 +204,39 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="8dp" />
 
-                <androidx.cardview.widget.CardView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    android:background="@color/white">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/transfer_input_bg"
+                    android:padding="12dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:padding="16dp">
+                        android:text="₹"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="8dp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="₹"
-                            android:textColor="@color/black"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:layout_marginEnd="8dp" />
+                    <EditText
+                        android:id="@+id/edt_withdrawPoints"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="Enter amount"
+                        android:inputType="number"
+                        android:maxLength="6"
+                        android:maxLines="1"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/betting_hint"
+                        android:textSize="16sp"
+                        android:gravity="center_vertical" />
 
-                        <EditText
-                            android:id="@+id/edt_withdrawPoints"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="@null"
-                            android:hint="Enter amount"
-                            android:inputType="number"
-                            android:maxLength="6"
-                            android:maxLines="1"
-                            android:textColor="@color/black"
-                            android:textColorHint="@color/betting_hint"
-                            android:textSize="16sp" />
-
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -251,9 +245,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="8dp"
-                app:cardElevation="2dp"
-                android:background="@color/chartt"
-                android:layout_marginBottom="24dp">
+                app:cardElevation="1dp"
+                android:background="#FFF3CD"
+                android:layout_marginBottom="24dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#FFEAA7">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -267,7 +263,7 @@
                         android:layout_height="20dp"
                         android:src="@drawable/warning_icon"
                         android:layout_marginEnd="8dp"
-                        android:tint="@color/black" />
+                        android:tint="#856404" />
 
                     <TextView
                         android:id="@+id/txt_minamount"
@@ -275,8 +271,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Minimum Withdrawal Amount ₹3000"
-                        android:textColor="@color/black"
-                        android:textSize="14sp" />
+                        android:textColor="#000000"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -286,15 +283,15 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/withdrawBtn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Send Request"
+                android:layout_height="48dp"
+                android:text="SEND REQUEST"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:backgroundTint="#10A116"
-                android:padding="16dp"
+                android:padding="8dp"
                 android:layout_marginTop="8dp"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="8dp" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
