@@ -1,5 +1,9 @@
 <resources>
+<<<<<<< Updated upstream
     <string name="app_name">Kalyan786</string>
+=======
+    <string name="app_name">Sanwariya999</string>
+>>>>>>> Stashed changes
     <string name="notification">বিজ্ঞপ্তি</string>
     <string name="marketchart">মার্কেট চার্ট</string>
     <string name="gali_bid">গালি দেশাওয়ার বিড ইতিহাস</string>

@@ -35,10 +35,11 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DisawarKing"
+        android:theme="@style/Theme.MHMatka"
         android:usesCleartextTraffic="true"
         android:name=".AppLifecycle">
         <activity
+<<<<<<< Updated upstream
             android:name="com.kalyan786.Activity.MarketChartListActivity"
             android:exported="false" />
         <activity
@@ -131,6 +132,100 @@
             android:screenOrientation="portrait" />
         <activity
             android:name="com.kalyan786.Activity.MainActivity"
+=======
+            android:name="com.sanwariya999.Activity.MarketChartListActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.sanwariya999.Activity.WalletReplaceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.WalletPageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.GaliDeshwarActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.NotificationActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.HomePageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Fragments.RegistrationFragment"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.RouletteWinnigNumberHistory"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.ForgatePasscodeActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Chat.ChatActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.PinLoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.GaliDeshawarWinningHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.GaliDeshawarBidHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.PlayGaliDeshawarActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineChartActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineRateActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineWinningHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.RouletteTransactionHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineTransectionHistoryAcitvity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineCategoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.StarLineMarketActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.BettingRouletteActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.sanwariya999.Activity.SpinnerGameActivity" />
+        <activity
+            android:name="com.sanwariya999.ManagePaymentActivity.ManagePaytmActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.ManagePaymentActivity.ManagePhonePayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.ManagePaymentActivity.ManageGooglePayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.GameCategoriesActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.BettingNumberActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.ReplaceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.ChartActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.sanwariya999.Activity.MainActivity"
+>>>>>>> Stashed changes
             android:clearTaskOnLaunch="true"
             android:screenOrientation="portrait"
             android:exported="true">
@@ -142,7 +237,11 @@
         </activity>
 
         <service
+<<<<<<< Updated upstream
             android:name="com.kalyan786.NotificationManager.MyFirebaseMessagingService"
+=======
+            android:name="com.sanwariya999.NotificationManager.MyFirebaseMessagingService"
+>>>>>>> Stashed changes
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

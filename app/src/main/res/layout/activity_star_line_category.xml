@@ -72,6 +72,11 @@
                 android:src="@drawable/triple_paana" />
 
         </RelativeLayout>
+<<<<<<< Updated upstream
 
 <!--    </ScrollView>-->
 </RelativeLayout>
+=======
+    </ScrollView>
+</LinearLayout>
+>>>>>>> Stashed changes

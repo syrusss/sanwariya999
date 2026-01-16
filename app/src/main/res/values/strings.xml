@@ -1,5 +1,9 @@
 <resources>
+<<<<<<< Updated upstream
     <string name="app_name">Kalyan786</string>
+=======
+    <string name="app_name">Sanwariya999</string>
+>>>>>>> Stashed changes
     <string name="notification">Notifications</string>
     <string name="marketchart">Market Chart</string>
     <string name="gali_bid">Bid History</string>
@@ -171,7 +175,8 @@
     <string name="betting_closed">Betting Closed</string>
     <string name="telegram_not_installed">Telegram not Installed</string>
     <string name="whatsapp_not_installed">WhatsApp application not installed</string>
-    <string name="available_funds">Available Funds : ₹%1$s</string>
+    <string name="available_funds">Available Funds : ?%1$s</string>
     <string name="available_points">Available Points : %1$s</string>
+    <string name="withdrawal_time_note">Note: Withdrawals are allowed only between %1$s and %2$s | ???: ?????? ???? %1$s ?? %2$s ?? ?? ?????? ??</string>
 
 </resources>

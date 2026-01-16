@@ -4,12 +4,20 @@ plugins {
 }
 
 android {
+<<<<<<< Updated upstream
     namespace 'com.kalyan786'
+=======
+    namespace 'com.sanwariya999'
+>>>>>>> Stashed changes
     compileSdkVersion 34
     buildToolsVersion "34.0.0"
 
     defaultConfig {
+<<<<<<< Updated upstream
         applicationId "com.kalyan786"
+=======
+        applicationId "com.sanwariya999"
+>>>>>>> Stashed changes
         minSdkVersion 21
         targetSdkVersion 34
         versionCode 1

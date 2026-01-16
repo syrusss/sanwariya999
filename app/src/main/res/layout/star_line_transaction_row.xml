@@ -40,6 +40,7 @@
                 android:layout_marginEnd="8dp"
                 android:minHeight="48dp">
 
+<<<<<<< Updated upstream
                 <TextView
                     android:id="@+id/star_transection_title"
                     android:layout_width="match_parent"
@@ -50,6 +51,18 @@
                     android:textColor="@android:color/white"
                     android:lineSpacingExtra="2dp"
                     android:lineSpacingMultiplier="1.1" />
+=======
+            <TextView
+                android:id="@+id/star_transection_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Added to Wallet"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#f9840e"
+                android:lineSpacingExtra="2dp"
+                android:lineSpacingMultiplier="1.1" />
+>>>>>>> Stashed changes
             </LinearLayout>
 
             <TextView
@@ -74,7 +87,11 @@
                 android:layout_marginStart="12dp"
                 android:text="Type: Credit"
                 android:textSize="12sp"
+<<<<<<< Updated upstream
                 android:textColor="#CCFFFFFF" />
+=======
+                android:textColor="#f9840e" />
+>>>>>>> Stashed changes
 
             <TextView
                 android:id="@+id/star_history_trasection_id"
@@ -83,7 +100,11 @@
                 android:layout_alignParentEnd="true"
                 android:text="ID: TXN123456789"
                 android:textSize="12sp"
+<<<<<<< Updated upstream
                 android:textColor="#CCFFFFFF" />
+=======
+                android:textColor="#f9840e" />
+>>>>>>> Stashed changes
         </RelativeLayout>
 
         <TextView
@@ -93,7 +114,11 @@
             android:layout_marginStart="12dp"
             android:layout_marginTop="2dp"
             android:textSize="12sp"
+<<<<<<< Updated upstream
             android:textColor="#E6FFFFFF"
+=======
+            android:textColor="#f9840e"
+>>>>>>> Stashed changes
             android:text="12 Aug 2025 • Ref: TXN12345" />
 
     </LinearLayout>

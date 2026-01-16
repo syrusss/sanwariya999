@@ -31,7 +31,11 @@
             android:textColor="@color/black"
             android:textSize="20sp"
 
+<<<<<<< Updated upstream
 
             />
     </LinearLayout>
 </RelativeLayout>
+=======
+</androidx.cardview.widget.CardView>
+>>>>>>> Stashed changes

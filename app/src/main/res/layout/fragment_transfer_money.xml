@@ -98,6 +98,7 @@
             <EditText
                 android:id="@+id/transferMobileEdt"
                 android:layout_width="match_parent"
+<<<<<<< Updated upstream
                 android:layout_height="54dp"
                 android:layout_below="@+id/withdrawTxt"
                 android:layout_marginTop="@dimen/margin_fifteen"
@@ -126,6 +127,133 @@
                 android:textColorHint="@color/betting_hint"
                 android:layout_below="@+id/transferMobileEdt"
                 />
+=======
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF"
+                android:layout_marginBottom="20dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+                        
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_phone_modern"
+                            android:layout_marginEnd="10dp" />
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Phone Number"
+                            android:textColor="#f9840e"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.02" />
+                    </LinearLayout>
+                    
+                    <EditText
+                        android:id="@+id/transferMobileEdt"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:background="@drawable/modern_input_bg"
+                        android:hint="Enter phone number"
+                        android:inputType="phone"
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:textColor="#1F2937"
+                        android:textColorHint="#9CA3AF"
+                        android:textSize="16sp"
+                        android:textCursorDrawable="@null"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true" />
+                    
+                    <TextView
+                        android:id="@+id/txt_minamount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Minimum Deposit Amount ₹0"
+                        android:textColor="#6B7280"
+                        android:textSize="12sp" />
+                        
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Transfer Amount Card - Modern Design -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF"
+                android:layout_marginBottom="28dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+                        
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_money_modern"
+                            android:layout_marginEnd="10dp" />
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Transfer Amount"
+                            android:textColor="#f9840e"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.02" />
+                    </LinearLayout>
+                    
+                    <EditText
+                        android:id="@+id/transferPonitsEdt"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:background="@drawable/modern_input_bg"
+                        android:hint="Enter amount"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:maxLength="6"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:textColor="#1F2937"
+                        android:textColorHint="#9CA3AF"
+                        android:textSize="16sp"
+                        android:textCursorDrawable="@null"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true" />
+                        
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+>>>>>>> Stashed changes
 
             <TextView
                 android:id="@+id/transferPointsBtn"

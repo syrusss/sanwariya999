@@ -3,13 +3,21 @@
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="14dp" />
+<<<<<<< Updated upstream
             <solid android:color="@color/teal_200" />
+=======
+            <solid android:color="#FFF3E0" />
+>>>>>>> Stashed changes
         </shape>
     </item>
     <item android:top="2dp" android:bottom="2dp">
         <shape android:shape="rectangle">
             <corners android:radius="14dp" />
+<<<<<<< Updated upstream
             <gradient android:startColor="@color/iconback" android:endColor="@color/teal_200" android:angle="45" />
+=======
+            <gradient android:startColor="#FFF3E0" android:endColor="#FFE0B2" android:angle="45" />
+>>>>>>> Stashed changes
         </shape>
     </item>
 </layer-list>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="16dp" />
+<<<<<<< Updated upstream
     <gradient android:startColor="#7A49FF" android:endColor="#4C2FB6" android:angle="45" />
+=======
+    <gradient android:startColor="#f9840e" android:endColor="#FFB3B3" android:angle="45" />
+>>>>>>> Stashed changes
 </shape>
 

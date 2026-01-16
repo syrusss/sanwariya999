@@ -112,12 +112,79 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+<<<<<<< Updated upstream
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/activity_margin"
                     android:layout_marginTop="@dimen/margin_fifteen"
                     android:text="Select Open Pana"
                     android:textColor="@color/txt_color_other"
                     android:textSize="@dimen/fields_txt" />
+=======
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_baseline_calendar_today_24"
+                            android:tint="#f9840e" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="Date"
+                            android:textColor="#333333"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/todayDatefullSnagam"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/modern_input_bg"
+                        android:padding="16dp"
+                        android:text=""
+                        android:textColor="#2C3E50"
+                        android:textSize="15sp" />
+
+                    <LinearLayout
+                        android:id="@+id/fullSangamOpenLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/activity_margin"
+                    android:layout_marginTop="@dimen/margin_fifteen">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_baseline_numbers_24"
+                        android:tint="#f9840e" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Select Open Pana"
+                        android:textColor="#333333"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+>>>>>>> Stashed changes
 
                 <TextView
                     android:id="@+id/fullSangamOpenPana"
@@ -136,10 +203,28 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/activity_margin"
+<<<<<<< Updated upstream
                     android:layout_marginTop="@dimen/margin_fifteen"
                     android:text="Select Close Pana"
                     android:textColor="@color/txt_color_other"
                     android:textSize="@dimen/fields_txt" />
+=======
+                    android:layout_marginTop="@dimen/margin_fifteen">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_baseline_numbers_24"
+                        android:tint="#f9840e" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Select Close Pana"
+                        android:textColor="#333333"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+>>>>>>> Stashed changes
 
                 <TextView
                     android:id="@+id/fullSangmaClosePana"
@@ -159,10 +244,28 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/activity_margin"
+<<<<<<< Updated upstream
                     android:layout_marginTop="@dimen/margin_fifteen"
                     android:text="Enter Point"
                     android:textColor="@color/txt_color_other"
                     android:textSize="@dimen/fields_txt" />
+=======
+                    android:layout_marginTop="@dimen/margin_fifteen">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_baseline_attach_money_24"
+                        android:tint="#f9840e" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Enter Points"
+                        android:textColor="#333333"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+>>>>>>> Stashed changes
 
                 <EditText
                     android:id="@+id/fullSangamPoints"
@@ -210,7 +313,17 @@
         android:id="@+id/layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< Updated upstream
         android:layout_alignParentBottom="true">
+=======
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:cardBackgroundColor="#f9840e">
+>>>>>>> Stashed changes
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -225,10 +338,46 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
+<<<<<<< Updated upstream
                 android:paddingTop="5dp"
                 android:text="₹0/-"
                 android:textColor="@color/black"
                 android:textSize="15sp"
+=======
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/openGameTotalAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₹0/-"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Total Amount"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/submitFullSangam"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:background="@drawable/modern_button_bg"
+                android:text="Continue"
+                android:textAllCaps="false"
+                android:textColor="#f9840e"
+                android:textSize="16sp"
+>>>>>>> Stashed changes
                 android:textStyle="bold" />
 
             <TextView

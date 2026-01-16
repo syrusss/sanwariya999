@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+<<<<<<< Updated upstream
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@color/background"
@@ -87,10 +88,18 @@
       android:layout_marginLeft="@dimen/padding_twenty"
         android:layout_marginRight="@dimen/padding_twenty"
         android:layout_centerInParent="true"
+=======
+    android:fillViewport="true"
+    android:background="@drawable/activity_pin_login_bg"
+    tools:context=".Activity.PinLoginActivity">
+
+    <LinearLayout
+>>>>>>> Stashed changes
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/rounded_passcode_form"
         android:orientation="vertical"
+<<<<<<< Updated upstream
         android:paddingTop="20dp"
         android:paddingBottom="20dp">
         
@@ -356,3 +365,153 @@
             
     </LinearLayout>
 </RelativeLayout>
+=======
+        android:gravity="center"
+        android:padding="16dp">
+
+        <!-- Logo at Top -->
+        <LinearLayout
+            android:id="@+id/logooo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+            <ImageView
+                android:id="@+id/img_logo"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/finalizelogo" />
+        </LinearLayout>
+
+        <!-- Glassmorphism Card -->
+        <LinearLayout
+            android:id="@+id/passcodeCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginHorizontal="20dp"
+            android:background="@drawable/glass_card_bg"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <!-- Enter MPIN Title -->
+            <TextView
+                android:id="@+id/titleEnterPasscode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Enter MPIN"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/subtitlePasscode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp"
+                android:alpha="0.8"
+                android:text="Enter your MPIN to unlock the app"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <!-- Pin Input Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginBottom="40dp"
+                android:background="@drawable/pin_input_row_bg"
+                android:padding="16dp"
+                android:orientation="horizontal">
+
+                <!-- Lock Icon -->
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_lock"
+                    android:layout_marginEnd="12dp"
+                    app:tint="#f9840e" />
+
+                <!-- Pin Input Field -->
+                <com.poovam.pinedittextfield.CirclePinField
+                    android:id="@+id/edtPin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:inputType="number"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    app:circleRadius="10dp"
+                    app:distanceInBetween="12dp"
+                    app:fillerColor="#f9840e"
+                    app:highlightColor="#f9840e"
+                    app:highlightType="noFields"
+                    app:lineThickness="2dp"
+                    app:noOfFields="4" />
+            </LinearLayout>
+
+            <!-- Login Button -->
+            <TextView
+                android:id="@+id/btnLogin"
+                android:layout_width="220dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/white_pill_button"
+                android:gravity="center"
+                android:text="Login"
+                android:textColor="#f9840e"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- Links -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtChangeMPIN"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:text="Change MPIN?"
+                android:textColor="#f9840e"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <TextView
+                android:id="@+id/txtBackLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:padding="8dp"
+                android:text="Back to Login? Click Here"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:textStyle="normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+        </LinearLayout>
+
+        <!-- Hidden views for compatibility -->
+        <TextView android:id="@+id/paraLabel" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+        <ImageView android:id="@+id/fingerprintImage" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+        <TextView android:id="@+id/txtForgot" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+
+    </LinearLayout>
+</ScrollView>
+>>>>>>> Stashed changes

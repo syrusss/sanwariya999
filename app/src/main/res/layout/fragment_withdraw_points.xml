@@ -24,7 +24,8 @@
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:scrollHorizontally="true"
-        android:text="Loading withdrawal time..." />
+        android:fontFamily="sans-serif"
+        android:text="Note: Withdrawals are allowed only between 10:00 AM and 11:59 PM" />
 
 <ScrollView
     android:layout_width="match_parent"
@@ -299,4 +300,10 @@
 
 </ScrollView>
 
+<<<<<<< Updated upstream
 </LinearLayout>
+=======
+    </LinearLayout>
+
+</RelativeLayout>
+>>>>>>> Stashed changes

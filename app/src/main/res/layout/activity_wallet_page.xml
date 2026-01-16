@@ -53,7 +53,7 @@
                     android:layout_height="wrap_content"
                     android:text="ADD FUND"
                     android:textAllCaps="true"
-                    android:textColor="@color/white"
+                    android:textColor="@color/red"
                     android:textStyle="bold"
                     android:textSize="10sp"
                     android:paddingLeft="8dp"
@@ -121,12 +121,56 @@
                         android:gravity="center"
                         android:text="TRANSFER"
                         android:textStyle="bold"
+<<<<<<< Updated upstream
                         android:textSize="14sp"
                         android:textColor="@color/red"
                         android:background="@drawable/pill_transfer"
                         android:paddingLeft="12dp"
                         android:paddingRight="12dp"
                         android:letterSpacing="0.2" />
+=======
+                        android:fontFamily="@font/robotobold"
+                        android:layout_marginBottom="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="2">
+
+                        <TextView
+                            android:id="@+id/layout_transfer"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:layout_marginRight="@dimen/five"
+                            android:gravity="center"
+                            android:text="TRANSFER"
+                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:textColor="@color/red"
+                            android:background="@drawable/pill_transfer"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:letterSpacing="0.2" />
+
+                        <TextView
+                            android:id="@+id/layout_withdraw"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="@dimen/five"
+                            android:gravity="center"
+                            android:text="WITHDRAW"
+                            android:textStyle="bold"
+                            android:textSize="12sp"
+                            android:textColor="@color/red"
+                            android:background="@drawable/pill_withdraw"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:letterSpacing="0.2" />
+
+                    </LinearLayout>
+>>>>>>> Stashed changes
 
                     <TextView
                         android:id="@+id/layout_withdraw"

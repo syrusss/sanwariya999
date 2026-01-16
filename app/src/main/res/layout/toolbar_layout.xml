@@ -16,20 +16,15 @@
         android:layout_height="match_parent"
         android:padding="5dp">
 
-        <View
-            android:id="@+id/nav_spacer"
-            android:layout_width="48dp"
-            android:layout_height="match_parent"
-            android:layout_alignParentLeft="true"/>
-
         <TextView
             android:id="@+id/toolbarTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toRightOf="@+id/nav_spacer"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true"
             android:layout_toLeftOf="@+id/wallet"
-            android:layout_marginLeft="16dp"
+            android:layout_marginLeft="10dp"
             android:layout_marginRight="8dp"
             android:gravity="left"
             android:fontFamily="@font/robotobold"
@@ -54,10 +49,18 @@
 
             <ImageView
                 android:id="@+id/wallet_icon"
+<<<<<<< Updated upstream
                 android:layout_width="25dp"
                 android:layout_height="25dp"
                 android:layout_marginLeft="10dp"
                 android:src="@drawable/wh"/>
+=======
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_centerVertical="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_wallet_premium"/>
+>>>>>>> Stashed changes
 
             <TextView
                 android:id="@+id/wallet_balanceToolbar"

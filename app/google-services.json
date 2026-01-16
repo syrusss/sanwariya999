@@ -1,15 +1,27 @@
 {
   "project_info": {
+<<<<<<< Updated upstream
     "project_number": "916846064891",
     "project_id": "kolkata-ff-dk",
     "storage_bucket": "kolkata-ff-dk.appspot.com"
+=======
+    "project_number": "742618992178",
+    "project_id": "sanwariya999-31c12",
+    "storage_bucket": "sanwariya999-31c12.firebasestorage.app"
+>>>>>>> Stashed changes
   },
   "client": [
     {
       "client_info": {
+<<<<<<< Updated upstream
         "mobilesdk_app_id": "1:916846064891:android:5e43dbd71d7f976e922c5e",
         "android_client_info": {
           "package_name": "com.kalyan786"
+=======
+        "mobilesdk_app_id": "1:742618992178:android:1b07c2e639d471167af62b",
+        "android_client_info": {
+          "package_name": "com.sanwariya999"
+>>>>>>> Stashed changes
         }
       },
       "oauth_client": [
@@ -28,7 +40,11 @@
       ],
       "api_key": [
         {
+<<<<<<< Updated upstream
           "current_key": "AIzaSyAYdeNRmnkeGddMofA8Suib8cK7e5IX7jg"
+=======
+          "current_key": "AIzaSyDe9Ivwm0eDHF4ADDnUgcdfxS2bhkk8gTA"
+>>>>>>> Stashed changes
         }
       ],
       "services": {

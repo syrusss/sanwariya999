@@ -23,7 +23,11 @@
             android:layout_centerVertical="true"
             android:layout_marginLeft="10dp"
             android:gravity="left"
+<<<<<<< Updated upstream
             android:text="Kalyan786"
+=======
+            android:text="Sanwariya999"
+>>>>>>> Stashed changes
             android:singleLine="true"
             android:textColor="@color/white"
             android:textSize="@dimen/activity_vertical_margin"
@@ -48,7 +52,8 @@
             android:layout_centerVertical="true"
             android:layout_marginRight="10dp"
             android:layout_toLeftOf="@+id/wallet"
-            android:src="@drawable/noti_yellow" />
+            android:src="@drawable/noti_yellow"
+            android:tint="@color/white" />
 
         <TextView
             android:id="@+id/notification_badge"
@@ -64,7 +69,7 @@
             android:textSize="11sp"
             android:visibility="gone"
             android:background="@drawable/circle_background"
-            android:backgroundTint="@color/text_color2" />
+            android:backgroundTint="@color/status_red" />
 
         <RelativeLayout
             android:id="@+id/layoutWallettt"
@@ -86,10 +91,18 @@
 
             <ImageView
                 android:id="@+id/wallet_icon"
+<<<<<<< Updated upstream
                 android:layout_width="25dp"
                 android:layout_height="25dp"
                 android:layout_centerVertical="true"
                 android:src="@drawable/wh"/>
+=======
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_centerVertical="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_wallet_premium"/>
+>>>>>>> Stashed changes
 
             <TextView
                 android:id="@+id/wallet_balanceToolbar"

@@ -1,5 +1,9 @@
 <resources>
+<<<<<<< Updated upstream
     <string name="app_name">Kalyan786</string>
+=======
+    <string name="app_name">Sanwariya999</string>
+>>>>>>> Stashed changes
     <string name="notification">सूचनाएं</string>
     <string name="marketchart">मार्केट चार्ट</string>
     <string name="gali_bid">गली देशावर बोली इतिहास</string>
@@ -122,7 +126,11 @@
     <string name="betting_closed">बेटिंग बंद है</string>
     <string name="telegram_not_installed">टेलीग्राम इंस्टॉल नहीं है</string>
     <string name="whatsapp_not_installed">शायद आपके पास WhatsApp एप्लिकेशन नहीं है</string>
+<<<<<<< Updated upstream
     <string name="available_funds">उपलब्ध फंड्स : ₹%1$s</string>
+=======
+    <string name="available_funds">उपलब्ध फंड्स : ?%1$s</string>
+>>>>>>> Stashed changes
     <string name="available_points">उपलब्ध पॉइंट्स : %1$s</string>
 
 </resources>

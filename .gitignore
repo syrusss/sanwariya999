@@ -13,3 +13,17 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Keystore files
+*.jks
+*.keystore
+*.pepk
+
+# Log files
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Release build artifacts
+app/release/
+app/build/outputs/

@@ -2,7 +2,11 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
 
+<<<<<<< Updated upstream
     <solid android:color="#295c9b" />
+=======
+    <solid android:color="#f9840e" />
+>>>>>>> Stashed changes
 
 
 </shape>

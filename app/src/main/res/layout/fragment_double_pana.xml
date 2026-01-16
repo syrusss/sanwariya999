@@ -141,9 +141,31 @@
                             android:text="Open"
                             android:textColor="@color/betting_txt" />
 
+<<<<<<< Updated upstream
                         <RadioButton
                             android:id="@+id/radioBtnCloseDoublePana"
                             android:layout_width="wrap_content"
+=======
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_baseline_calendar_today_24"
+                                android:tint="#f9840e" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Date"
+                                android:textColor="#333333"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/todayDateDoublePana"
+                            android:layout_width="match_parent"
+>>>>>>> Stashed changes
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:background="@drawable/edt_back"
@@ -154,6 +176,7 @@
 
                 </RelativeLayout>
 
+<<<<<<< Updated upstream
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -163,6 +186,13 @@
                     android:text="Select Number"
                     android:textColor="@color/txt_color_other"
                     android:textSize="@dimen/fields_txt" />
+=======
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_baseline_access_time_24"
+                                android:tint="#f9840e" />
+>>>>>>> Stashed changes
 
                 <TextView
                     android:id="@+id/DoublePanaNumbertextView"
@@ -200,6 +230,7 @@
                     android:textColorHint="@color/betting_hint"
                     android:textSize="@dimen/game_title" />
 
+<<<<<<< Updated upstream
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -207,6 +238,22 @@
                     android:background="@drawable/banner_bg_dark_blue"
                     android:orientation="horizontal"
                     android:padding="10dp">
+=======
+                                <RadioButton
+                                    android:id="@+id/radioBtnOpenDoublePana"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/modern_radio_button_selected"
+                                    android:button="@android:color/transparent"
+                                    android:clickable="true"
+                                    android:focusable="false"
+                                    android:gravity="center"
+                                    android:text="OPEN"
+                                    android:textColor="#f9840e"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+>>>>>>> Stashed changes
 
                     <TextView
                         android:layout_width="match_parent"
@@ -227,11 +274,131 @@
 
                 <androidx.recyclerview.widget.RecyclerView
 
+<<<<<<< Updated upstream
                     android:id="@+id/game_list_recycler_double_pana"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/activity_margin" />
 
+=======
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_baseline_numbers_24"
+                                android:tint="#f9840e" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Select Number"
+                                android:textColor="#333333"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="@drawable/modern_input_bg"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="8dp"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/DoublePanaNumbertextView"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:hint="Select Bet Number"
+                                android:textColor="#2C3E50"
+                                android:textColorHint="#95A5A6"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/ic_baseline_expand_more_24"
+                                android:tint="#95A5A6" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="8dp">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_baseline_attach_money_24"
+                                android:tint="#f9840e" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Enter Points"
+                                android:textColor="#333333"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <EditText
+                            android:id="@+id/edtDoublePanaPoints"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/modern_input_bg"
+                            android:hint="Enter The Points"
+                            android:inputType="number"
+                            android:maxLength="5"
+                            android:maxLines="1"
+                            android:padding="16dp"
+                            android:textColor="#2C3E50"
+                            android:textColorHint="#95A5A6"
+                            android:textSize="16sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
+                            android:background="@drawable/modern_header_bg"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Number"
+                                android:textColor="#FFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Amount"
+                                android:gravity="end"
+                                android:textColor="#FFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/game_list_recycler_double_pana"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+>>>>>>> Stashed changes
 
             </LinearLayout>
 
@@ -248,10 +415,20 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+<<<<<<< Updated upstream
             android:layout_weight="1"
             android:gravity="center"
             android:background="@drawable/total"
             android:orientation="vertical">
+=======
+            android:layout_alignParentBottom="true"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="12dp"
+            app:cardBackgroundColor="#f9840e">
+>>>>>>> Stashed changes
 
             <TextView
                 android:id="@+id/openGameTotalAmount"
@@ -285,8 +462,28 @@
             android:gravity="center"
             android:text="Continue"
 
+<<<<<<< Updated upstream
             android:textStyle="bold" />
     </LinearLayout>
+=======
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/submitDoublePana"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:background="@drawable/modern_button_bg"
+                    android:text="Continue"
+                    android:textAllCaps="false"
+                    android:textColor="#f9840e"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+>>>>>>> Stashed changes
 
 
 </RelativeLayout>

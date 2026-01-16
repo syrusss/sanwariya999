@@ -205,6 +205,7 @@
                 android:id="@+id/layoutPhonepe"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+<<<<<<< Updated upstream
                 android:layout_marginBottom="12dp"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp"
@@ -212,6 +213,243 @@
                 android:focusable="true"
                 android:background="?android:attr/selectableItemBackground">
                 
+=======
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:background="@drawable/modern_card_gradient">
+
+                    <!-- Wallet Balance Display -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/wallet_icon"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Current Balance"
+                            android:textSize="14sp"
+                            android:textColor="#f9840e"
+                            android:fontFamily="@font/robotomedium" />
+
+                        <TextView
+                            android:id="@+id/txtWalletBalance"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="₹0"
+                            android:textSize="18sp"
+                            android:textColor="#f9840e"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/robotomedium"
+                            android:gravity="end" />
+
+                    </LinearLayout>
+
+                    <!-- Warning Note -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/warning_bg"
+                        android:padding="12dp"
+                        android:layout_marginTop="8dp">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_warning"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/addFundsNote"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Note: If you have any issues with automatic fund addition, please contact us on WhatsApp.  |  नोट : यदि आपके फंड ऑटोमैटिक जोड़ने में कोई परेशानी है, तो कृपया हमें व्हाट्सएप पर संपर्क करें।"
+                            android:textSize="12sp"
+                            android:textColor="#FF6B6B"
+                            android:singleLine="true"
+                            android:ellipsize="marquee"
+                            android:marqueeRepeatLimit="-1"
+                            android:scrollHorizontally="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="true"
+                            android:fontFamily="@font/robotomedium"
+                            android:lineSpacingExtra="2dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Amount Input Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Enter Amount"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/robotomedium"
+                        android:layout_marginBottom="12dp" />
+
+                    <EditText
+                        android:id="@+id/wallet_amount_add"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:hint="Enter amount"
+                        android:inputType="number"
+                        android:maxLength="10"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:textColorHint="#999999"
+                        android:background="@drawable/modern_input_field"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:fontFamily="@font/robotomedium" />
+
+                    <!-- Quick Amount Buttons -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp">
+
+                        <TextView
+                            android:id="@+id/quick_500"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="₹100"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:background="@drawable/modern_pill_button"
+                            android:layout_marginEnd="8dp"
+                            android:fontFamily="@font/robotomedium" />
+
+                        <TextView
+                            android:id="@+id/quick_1000"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="₹500"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:background="@drawable/modern_pill_button"
+                            android:layout_marginEnd="8dp"
+                            android:fontFamily="@font/robotomedium" />
+
+                        <TextView
+                            android:id="@+id/quick_2000"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="₹1000"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:background="@drawable/modern_pill_button"
+                            android:layout_marginEnd="8dp"
+                            android:fontFamily="@font/robotomedium" />
+
+                        <TextView
+                            android:id="@+id/quick_5000"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="₹5000"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:background="@drawable/modern_pill_button"
+                            android:fontFamily="@font/robotomedium" />
+
+                    </LinearLayout>
+
+                    <!-- Deposit Limits -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp">
+
+                        <TextView
+                            android:id="@+id/txt_minamount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Min: ₹100"
+                            android:textSize="12sp"
+                            android:textColor="#666666"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:paddingEnd="8dp"
+                            android:gravity="start"
+                            android:fontFamily="@font/robotomedium" />
+
+                        <TextView
+                            android:id="@+id/txt_maxamount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Max: ₹5,00,000"
+                            android:textSize="12sp"
+                            android:textColor="#666666"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:paddingStart="8dp"
+                            android:gravity="end"
+                            android:fontFamily="@font/robotomedium" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Payment Methods Section - Premium Design -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
+
+                <!-- Premium Section Header -->
+>>>>>>> Stashed changes
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

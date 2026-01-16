@@ -192,7 +192,11 @@
                             android:id="@+id/title4"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+<<<<<<< Updated upstream
                             android:text="About Kalyan786"
+=======
+                            android:text="About Sanwariya999"
+>>>>>>> Stashed changes
                             android:textStyle="bold"
                             android:textColor="@color/white"
                             android:textSize="15sp" />

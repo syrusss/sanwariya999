@@ -120,7 +120,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
+<<<<<<< Updated upstream
                         android:text="Welcome to Kalyan786 – Bet Fearlessly, Win Limitlessly! | कल्याण 786 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
+=======
+                        android:text="Welcome to Sanwariya999 – Bet Fearlessly, Win Limitlessly! | Sanwariya999 में आपका स्वागत है – निडर होकर बेट करें, असीमित जीतें!"
+>>>>>>> Stashed changes
                         android:textColor="#e4ac24"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -133,6 +137,7 @@
 
                 </RelativeLayout>
 
+<<<<<<< Updated upstream
                 <!-- Banner Image Container -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
@@ -141,14 +146,30 @@
                     android:layout_marginRight="8dp"
                     android:layout_marginTop="4dp"
                     android:layout_marginBottom="4dp"
+=======
+                <!-- Banner Slider -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_margin="12dp"
+>>>>>>> Stashed changes
                     app:cardCornerRadius="12dp"
                     app:cardElevation="4dp">
 
                     <ViewFlipper
                         android:id="@+id/imageSlider"
                         android:layout_width="match_parent"
+<<<<<<< Updated upstream
                         android:layout_height="match_parent" />
 
+=======
+                        android:layout_height="match_parent"
+                        android:autoStart="true"
+                        android:flipInterval="3000"
+                        android:inAnimation="@android:anim/slide_in_left"
+                        android:outAnimation="@android:anim/slide_out_right">
+                    </ViewFlipper>
+>>>>>>> Stashed changes
                 </androidx.cardview.widget.CardView>
 
             </LinearLayout>
@@ -190,24 +211,32 @@
 
             </LinearLayout>
 
+<<<<<<< Updated upstream
             <!-- ROW 1: Add Funds (left) + WhatsApp (right) -->
             <LinearLayout
                 android:id="@+id/layout_chat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/five"
+=======
+            <!-- NEW DESIGN: 4 Buttons in one Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+>>>>>>> Stashed changes
                 android:layout_marginStart="12dp"
                 android:layout_marginEnd="12dp"
-                android:weightSum="2"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:weightSum="4">
 
-                <!-- Add Funds Button (LEFT) -->
+                <!-- 1. Add Funds -->
                 <LinearLayout
                     android:id="@+id/layout_addpoint"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+<<<<<<< Updated upstream
                     android:background="@drawable/pill_game_button_blinking"
                     android:paddingLeft="12dp"
                     android:paddingRight="12dp"
@@ -225,29 +254,49 @@
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_wallet"
                         app:tint="#f5a442" />
+=======
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/dashboard_square_btn_bg">
+                        <ImageView
+                            android:id="@+id/addFundsIcon"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_wallet"
+                            app:tint="@color/white" />
+                    </FrameLayout>
+>>>>>>> Stashed changes
 
                     <TextView
                         android:id="@+id/gamename2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:singleLine="true"
-                        android:ellipsize="none"
-                        android:includeFontPadding="false"
+                        android:layout_marginTop="8dp"
                         android:text="Add Funds"
+<<<<<<< Updated upstream
                         android:textColor="#e4ac24"
                         android:textSize="12sp"
+=======
+                        android:textColor="#333333"
+                        android:textSize="11sp"
+>>>>>>> Stashed changes
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- WhatsApp Button (RIGHT) -->
+                <!-- 2. Play Starline -->
                 <LinearLayout
-                    android:id="@+id/linear_layoutWhatsapp"
+                    android:id="@+id/startLineLayout"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+<<<<<<< Updated upstream
                     android:orientation="horizontal"
                     android:gravity="center"
                     android:paddingLeft="12dp"
@@ -341,19 +390,30 @@
                         android:background="@drawable/gaming_icon_background"
                         android:gravity="center">
 
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ch"
-                            android:alpha="1.0"
-                            app:tint="@color/white" />
+=======
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                    </LinearLayout>
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/dashboard_square_btn_bg">
+>>>>>>> Stashed changes
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_baseline_star_24"
+                            app:tint="@color/white" />
+                    </FrameLayout>
 
                     <TextView
-                        android:id="@+id/dailNumber"
+                        android:id="@+id/txt_gamename"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+<<<<<<< Updated upstream
                         android:layout_gravity="center"
                         android:fontFamily="@font/robotomedium"
                         android:maxLines="2"
@@ -493,9 +553,92 @@
                         android:text="GALI DESAWAR"
                         android:textColor="@color/teal_200"
                         android:textSize="12sp"
+=======
+                        android:layout_marginTop="8dp"
+                        android:text="Starline"
+                        android:textColor="#333333"
+                        android:textSize="11sp"
+>>>>>>> Stashed changes
                         android:textStyle="bold" />
                 </LinearLayout>
+
+                <!-- 3. Play Jackpot -->
+                <LinearLayout
+                    android:id="@+id/btn_starline2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/dashboard_square_btn_bg">
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_dice_modern"
+                            app:tint="@color/white" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/gamename3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Jackpot"
+                        android:textColor="#333333"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 4. WhatsApp -->
+                <LinearLayout
+                    android:id="@+id/linear_layoutWhatsapp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/dashboard_square_btn_bg">
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_whatsapp" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="WhatsApp"
+                        android:textColor="#333333"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
             </LinearLayout>
+
+            <!-- Keep Hidden views and compatibility views here -->
+            <RelativeLayout android:id="@+id/layout_chat" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
+                <TextView android:id="@+id/chatWhatsappNumber" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                <LinearLayout android:id="@+id/layoutTelegram" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                <RelativeLayout android:id="@+id/dailPhoneNumberLinearLayout" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
+                    <TextView android:id="@+id/dailNumber" android:layout_width="0dp" android:layout_height="0dp" />
+                </RelativeLayout>
+                <LinearLayout android:id="@+id/galideshwar" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+            </RelativeLayout>
 
 
 
@@ -565,6 +708,12 @@
                     android:id="@+id/marketListRecycler"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+<<<<<<< Updated upstream
+=======
+                    android:layout_marginTop="12dp"
+                    android:paddingTop="0dp"
+                    android:clipToPadding="true"
+>>>>>>> Stashed changes
                     tools:listitem="@layout/game_list_raw" />
 
             </LinearLayout>

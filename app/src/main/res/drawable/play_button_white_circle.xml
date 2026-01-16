@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- White Circle Background -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+    <!-- Play Triangle - Red -->
+    <item
+        android:width="24dp"
+        android:height="24dp"
+        android:gravity="center">
+        <vector android:width="24dp" android:height="24dp"
+            android:viewportWidth="512" android:viewportHeight="512">
+            <path
+                android:fillColor="#f9840e"
+                android:pathData="M160.32,375.52V136.48L393.12,256L160.32,375.52z"/>
+        </vector>
+    </item>
+</layer-list>
+

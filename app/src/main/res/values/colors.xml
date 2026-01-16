@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+<<<<<<< Updated upstream
 <!--    <color name="teal_200">#333c45</color>-->
     <color name="teal_200">#4A148C</color>
     //for statusbar color
@@ -26,6 +27,28 @@
 
     <color name="btn_text">#FFFFFF</color>
     <color name="btn_back">#9C27B0</color>
+=======
+    <!-- Primary Orange Color Theme -->
+    <color name="teal_200">#f9840e</color>
+    <!-- for statusbar color -->
+    <color name="toolbarback">#f9840e</color>
+
+    <color name="icon_color">#FFFFFF</color>
+    <color name="icon_back">#f9840e</color>
+
+    <color name="background">#FFFFFF</color>
+    <color name="iconback">#f9840e</color>
+
+    <color name="backother">#f9840e</color>
+    <color name="details">#f9840e</color>
+
+    <color name="chartt">#FFF3E0</color>
+
+    <color name="text_color2">#f9840e</color>
+
+    <color name="btn_text">#FFFFFF</color>
+    <color name="btn_back">#f9840e</color>
+>>>>>>> Stashed changes
 
     <color name="time">#121111</color>
 
@@ -44,6 +67,7 @@
     <color name="betting_txt">#FF000000</color>
     <color name="betting_hint">#757171</color>
 
+<<<<<<< Updated upstream
 
 
 
@@ -58,6 +82,18 @@
     <color name="green_color">#4C8E4E</color>
     <color name="blue">#AB47BC</color>
 <!--    <color name="background">#333c45</color>-->
+=======
+    <color name="contact_btn">#f9840e</color>
+
+    <color name="green">#10A116</color>
+    <color name="red">#f9840e</color>
+    <color name="status_red">#DC2626</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="green_color">#10A116</color>
+    <color name="blue">#f9840e</color>
+>>>>>>> Stashed changes
 
     <color name="list_back">#FFFFFF</color>
 
@@ -74,6 +110,7 @@
     <color name="whatsapp_green">#25D366</color>
     <color name="telegram_blue">#8E24AA</color>
     
+<<<<<<< Updated upstream
     <!-- Neutrals for cards and tabs -->
     <color name="card_bg_light">#F5F7FA</color>
     <color name="card_bg_gradient_start">#F7FAFF</color>
@@ -85,5 +122,28 @@
     
     <!-- Orange color for navigation drawer icons -->
     <color name="orange">#FF6B35</color>
+=======
+    <!-- Neutrals for cards and tabs - Orange and White theme -->
+    <color name="card_bg_light">#FFFFFF</color>
+    <color name="card_bg_gradient_start">#FFFFFF</color>
+    <color name="card_bg_gradient_end">#FFF3E0</color>
+    <color name="tab_stroke">#FFE0B2</color>
+    <color name="tab_bg">#FFFFFF</color>
+    <color name="shadow_tint">#1A000000</color>
+    <color name="contact_icon_background">#f9840e</color>
+    
+    <!-- Orange color for navigation drawer icons -->
+    <color name="orange">#f9840e</color>
+    
+    <!-- Additional Orange theme colors -->
+    <color name="red_light">#FFB74D</color>
+    <color name="red_dark">#E65100</color>
+    <color name="red_primary">#f9840e</color>
+    
+    <!-- Light Orange colors for gradients -->
+    <color name="red_very_light">#FFF3E0</color>
+    <color name="red_light_gradient">#FFE0B2</color>
+    <color name="red_medium_light">#FFCC80</color>
+>>>>>>> Stashed changes
 
 </resources>

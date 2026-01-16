@@ -122,20 +122,27 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@+id/forgatePasswordTextView"
+<<<<<<< Updated upstream
             android:layout_alignParentEnd="true"
             android:layout_marginTop="@dimen/margin_fifteen"
             android:layout_marginEnd="8dp"
             android:background="@drawable/login_button_capsule"
+=======
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/white_pill_button"
+>>>>>>> Stashed changes
             android:text="Login"
-            android:textColor="@color/white"
+            android:textColor="#f9840e"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             android:drawableEnd="@drawable/ic_baseline_arrow_forward_24"
-            android:drawablePadding="6dp"
+            android:drawablePadding="8dp"
+            android:drawableTint="#f9840e"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center" />
@@ -283,7 +290,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Contact with us"
+<<<<<<< Updated upstream
             android:textColor="#295c9b"
+=======
+            android:textColor="#f9840e"
+>>>>>>> Stashed changes
             android:textSize="14sp"
             android:textStyle="bold"
             android:layout_marginBottom="15dp" />

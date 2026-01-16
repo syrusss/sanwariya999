@@ -83,7 +83,11 @@
                         android:layout_centerHorizontal="true"
                         android:layout_marginTop="20dp"
                         android:layout_marginBottom="20dp"
+<<<<<<< Updated upstream
                         android:text="Welcome to Kalyan786"
+=======
+                        android:text="Welcome to Sanwariya999"
+>>>>>>> Stashed changes
                         android:textColor="@color/white"
                         android:textSize="24sp"
                         android:textStyle="bold"
@@ -258,21 +262,35 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/layoutPasscode"
+<<<<<<< Updated upstream
                         android:layout_alignParentRight="true"
                         android:layout_gravity="right"
                         android:layout_marginTop="@dimen/margin_fifteen"
                         android:layout_marginEnd="8dp"
                         android:background="@drawable/login_button_capsule"
+=======
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/white_pill_button"
+>>>>>>> Stashed changes
                         android:text="Sign Up"
-                        android:textColor="@color/white"
+                        android:textColor="#f9840e"
                         android:textSize="14sp"
                         android:textStyle="bold"
+<<<<<<< Updated upstream
                         android:paddingStart="20dp"
                         android:paddingEnd="20dp"
                         android:paddingTop="10dp"
                         android:paddingBottom="10dp"
+=======
+                        android:paddingStart="32dp"
+                        android:paddingEnd="32dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+>>>>>>> Stashed changes
                         android:drawableEnd="@drawable/ic_baseline_arrow_forward_24"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#f9840e"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center" />
